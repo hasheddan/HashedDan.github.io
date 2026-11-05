@@ -6,7 +6,17 @@
     <description>Recent content in Posts on Daniel Mangum</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <lastBuildDate>Wed, 21 Oct 2026 01:41:34 -0600</lastBuildDate><atom:link href="https://danielmangum.com/posts/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 05 Nov 2026 01:41:34 -0600</lastBuildDate><atom:link href="https://danielmangum.com/posts/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Tragedy of the Oxide Root of Trust</title>
+      <link>https://danielmangum.com/posts/tragedy-oxide-rot/</link>
+      <pubDate>Thu, 05 Nov 2026 01:41:34 -0600</pubDate>
+      
+      <guid>https://danielmangum.com/posts/tragedy-oxide-rot/</guid>
+      <description>I have spent a significant portion of my career focused on helping folks securely manufacture, deploy, and manage the lifecycle of connected devices. I don&amp;rsquo;t think it would be an overstatement to say that my professional mission in life is to dramatically improve the status quo of device security. I recently changed jobs in service of that mission.
+While there is a fair amount of essential complexity in Public Key Infrastructure (PKI), which underpins many of the components of a secure device, a significant reason why securely manufacturing devices is so hard is because no one talks about it.</description>
+    </item>
+    
     <item>
       <title>Your MCU Likely Escaped the eMudhra Intermediate CA Compromise</title>
       <link>https://danielmangum.com/posts/mcu-emudhra-intermediate-ca-compromise/</link>
