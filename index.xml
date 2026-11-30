@@ -6,7 +6,22 @@
     <description>Recent content on Daniel Mangum</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 05 Nov 2026 01:41:34 -0600</lastBuildDate><atom:link href="https://danielmangum.com/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Mon, 30 Nov 2026 01:41:34 -0600</lastBuildDate><atom:link href="https://danielmangum.com/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How Immutable is Your Immutable Root of Trust?</title>
+      <link>https://danielmangum.com/posts/how-immutable-rot/</link>
+      <pubDate>Mon, 30 Nov 2026 01:41:34 -0600</pubDate>
+      
+      <guid>https://danielmangum.com/posts/how-immutable-rot/</guid>
+      <description>When I was growing up, one of my favorite movies was The Pink Panther (2006). Though there are quite a few classic exchanges in the film, one in particular has stuck with me over the years.
+Ponton: He was just found dead in the training facility locker room. Shot in the head.
+Clouseau: Was it fatal?
+Ponton: Yes.
+Clouseau: How fatal?
+Ponton: (confused) Completely.
+Clouseau: I want to talk to him now.</description>
+    </item>
+    
     <item>
       <title>The Tragedy of the Oxide Root of Trust</title>
       <link>https://danielmangum.com/posts/tragedy-oxide-rot/</link>
