@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>
+
+<head>
+  <title>
   How Immutable is Your Immutable Root of Trust? · Daniel Mangum
 </title>
-    <meta charset="utf-8">
+  <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 
@@ -12,39 +13,56 @@
 
 
 <meta name="author" content="Daniel Mangum">
-<meta name="description" content="When I was growing up, one of my favorite movies was The Pink Panther (2006). Though there are quite a few classic exchanges in the film, one in particular has stuck with me over the years.
+<meta name="description" content="When I was growing up, one of my favorite movies was The Pink Panther
+(2006). Though there are quite a few
+classic exchanges in the film, one in
+particular has stuck
+with me over the years.
+
 Ponton: He was just found dead in the training facility locker room. Shot in the head.
 Clouseau: Was it fatal?
 Ponton: Yes.
 Clouseau: How fatal?
 Ponton: (confused) Completely.
-Clouseau: I want to talk to him now.">
+Clouseau: I want to talk to him now.
+Ponton: He&rsquo;s dead.
+Clouseau: Ah!
+">
 <meta name="keywords" content="blog,developer,personal">
 
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png"/>
 
-<meta name="twitter:title" content="How Immutable is Your Immutable Root of Trust?"/>
-<meta name="twitter:description" content="When I was growing up, one of my favorite movies was The Pink Panther (2006). Though there are quite a few classic exchanges in the film, one in particular has stuck with me over the years.
+
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png">
+	<meta name="twitter:title" content="How Immutable is Your Immutable Root of Trust?">
+	<meta name="twitter:description" content="When I was growing up, one of my favorite movies was The Pink Panther (2006). Though there are quite a few classic exchanges in the film, one in particular has stuck with me over the years.
 Ponton: He was just found dead in the training facility locker room. Shot in the head.
 Clouseau: Was it fatal?
 Ponton: Yes.
 Clouseau: How fatal?
 Ponton: (confused) Completely.
-Clouseau: I want to talk to him now."/>
+Clouseau: I want to talk to him now.
+Ponton: He’s dead.
+Clouseau: Ah!">
 
-<meta property="og:title" content="How Immutable is Your Immutable Root of Trust?" />
-<meta property="og:description" content="When I was growing up, one of my favorite movies was The Pink Panther (2006). Though there are quite a few classic exchanges in the film, one in particular has stuck with me over the years.
+<meta property="og:url" content="https://danielmangum.com/posts/how-immutable-rot/">
+	<meta property="og:site_name" content="Daniel Mangum">
+	<meta property="og:title" content="How Immutable is Your Immutable Root of Trust?">
+	<meta property="og:description" content="When I was growing up, one of my favorite movies was The Pink Panther (2006). Though there are quite a few classic exchanges in the film, one in particular has stuck with me over the years.
 Ponton: He was just found dead in the training facility locker room. Shot in the head.
 Clouseau: Was it fatal?
 Ponton: Yes.
 Clouseau: How fatal?
 Ponton: (confused) Completely.
-Clouseau: I want to talk to him now." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://danielmangum.com/posts/how-immutable-rot/" /><meta property="og:image" content="https://danielmangum.com/images/twitter-card.png"/><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2026-11-30T01:41:34-06:00" />
-<meta property="article:modified_time" content="2026-11-30T01:41:34-06:00" />
+Clouseau: I want to talk to him now.
+Ponton: He’s dead.
+Clouseau: Ah!">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-11-30T01:41:34-06:00">
+		<meta property="article:modified_time" content="2026-11-30T01:41:34-06:00">
+		<meta property="og:image" content="https://danielmangum.com/images/twitter-card.png">
 
 
 
@@ -52,12 +70,14 @@ Clouseau: I want to talk to him now." />
 <link rel="canonical" href="https://danielmangum.com/posts/how-immutable-rot/">
 
 
-<link rel="preload" href="https://danielmangum.com/fonts/forkawesome-webfont.woff2?v=1.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.36f76aaf39a14ecf5c3a3c6250dcaf06c238b3d8365d17d646f95cb1874e852b.css" integrity="sha256-NvdqrzmhTs9cOjxiUNyvBsI4s9g2XRfWRvlcsYdOhSs=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.99567d92fecf5fea9cb7334988cf143f47317b7af46c0b00d9d2f887406436ff.css" integrity="sha256-mVZ9kv7PX&#43;qctzNJiM8UP0cxe3r0bAsA2dL4h0BkNv8=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -67,7 +87,7 @@ Clouseau: I want to talk to him now." />
   
     
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.216e36d3eaf6f4cdfd67dc1200c49a8169e6478102977b3e9ac51a064c57054c.css" integrity="sha256-IW420&#43;r29M39Z9wSAMSagWnmR4ECl3s&#43;msUaBkxXBUw=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.18009bfd4d743e18b114540e52f4779776386464bc365c00d3717af96f8936b2.css" integrity="sha256-GACb/U10PhixFFQOUvR3l3Y4ZGS8NlwA03F6&#43;W&#43;JNrI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -75,13 +95,14 @@ Clouseau: I want to talk to him now." />
  
   
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.7eb906735c986306997653e3c0f049b4c53e1ab1f240f25728f2c1c67d31cd61.css" integrity="sha256-frkGc1yYYwaZdlPjwPBJtMU&#43;GrHyQPJXKPLBxn0xzWE=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.0a323dfbe34c80271fad4482c4dfdc3cf4cfba74fb483668b41b610b2319f58a.css" integrity="sha256-CjI9&#43;&#43;NMgCcfrUSCxN/cPPTPunT7SDZotBthCyMZ9Yo=" crossorigin="anonymous" media="screen" />
   
 
 
 
 
 
+<link rel="icon" type="image/svg+xml" href="https://danielmangum.com/images/favicon.svg" sizes="any">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-16x16.png" sizes="16x16">
 
@@ -94,13 +115,12 @@ Clouseau: I want to talk to him now." />
 
 
 
-<meta name="generator" content="Hugo 0.111.3">
 
 
 
 
 
-  </head>
+</head>
 
 
 
@@ -111,7 +131,7 @@ Clouseau: I want to talk to him now." />
   
 <div class="float-container">
     <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
     </a>
 </div>
 
@@ -119,31 +139,50 @@ Clouseau: I want to talk to him now." />
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
+    
     <a class="navigation-title" href="https://danielmangum.com/">
       Daniel Mangum
     </a>
     
+    
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa fa-bars fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
       <ul class="navigation-list">
         
+        
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/categories/risc-v-bytes/">[RISC-V Bytes]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/categories/risc-v-bytes/">
+                [RISC-V Bytes]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/risc-v-tips/">[RISC-V Tips]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/risc-v-tips/">
+                [RISC-V Tips]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/posts/">[Blog]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/posts/">
+                [Blog]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/about/">[About]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/about/">
+                [About]
+	            </a>
             </li>
           
         
@@ -169,13 +208,13 @@ Clouseau: I want to talk to him now." />
         <div class="post-meta">
           <div class="date">
             <span class="posted-on">
-              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2026-11-30T01:41:34-06:00">
                 November 30, 2026
               </time>
             </span>
             <span class="reading-time">
-              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
               8-minute read
             </span>
           </div>
@@ -185,11 +224,14 @@ Clouseau: I want to talk to him now." />
         </div>
       </header>
 
+      
+
+
       <div class="post-content">
         
-        <p>When I was growing up, one of my favorite movies was <a href="https://www.imdb.com/title/tt0383216/">The Pink Panther
+        <p>When I was growing up, one of my favorite movies was <a href="https://www.imdb.com/title/tt0383216/"  class="external-link" target="_blank" rel="noopener">The Pink Panther
 (2006)</a>. Though there are quite a few
-classic exchanges in the film, <a href="https://youtu.be/eu-afVml4MM?si=XQFJFq_fygs3QyN4&amp;t=111">one in
+classic exchanges in the film, <a href="https://youtu.be/eu-afVml4MM?si=XQFJFq_fygs3QyN4&amp;t=111"  class="external-link" target="_blank" rel="noopener">one in
 particular</a> has stuck
 with me over the years.</p>
 <blockquote>
@@ -208,7 +250,7 @@ context; there is no scenario in our universe in which a human can survive or
 return to life from a fatal event. Therein lies the comedy of Clouseau&rsquo;s
 clarification. However, sometimes clarification is required in the use of a
 non-gradable adjective.</p>
-<p>In my <a href="https://danielmangum.com/posts/tragedy-oxide-rot/">most recent post</a>, I
+<p>In my <a href="https://danielmangum.com/posts/tragedy-oxide-rot/"  class="external-link" target="_blank" rel="noopener">most recent post</a>, I
 wrote about the complexity of secure manufacturing and device provisioning. A
 key component to building a secure system is establishing a root of trust (RoT).
 In order for a RoT to be trusted, there needs to be some mechanism that enforces
@@ -219,7 +261,7 @@ referred to as an <strong>Immutable Root of Trust (IRoT)</strong>.</p>
 <p>In order for any system to offer immutable qualities, the underlying substrate
 must expose features to configure the mutability of data. For example, many
 programming languages support immutable data types or bindings. In Rust, for
-example, all variables are <a href="https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html">immutable by
+example, all variables are <a href="https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html"  class="external-link" target="_blank" rel="noopener">immutable by
 default</a>.
 Depending on whether the language is compiled or interpreted, immutability
 properties may be enforced by the compiler or the runtime.</p>
@@ -234,11 +276,11 @@ understanding how each behaves is important when performing threat modeling.</p>
 <h2 id="the-mechanisms-of-hardware-enforced-immutability">
   The Mechanisms of Hardware-Enforced Immutability
   <a class="heading-link" href="#the-mechanisms-of-hardware-enforced-immutability">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
-<p>The first, and perhaps most intuitive, mechanism is <strong>mask ROM</strong>. <a href="https://en.wikipedia.org/wiki/Read-only_memory#Solid-state_ROM">Mask
+<p>The first, and perhaps most intuitive, mechanism is <strong>mask ROM</strong>. <a href="https://en.wikipedia.org/wiki/Read-only_memory#Solid-state_ROM"  class="external-link" target="_blank" rel="noopener">Mask
 ROM</a> encodes
 data into the circuitry of silicon at time of fabrication. Just like the
 instruction set architecture of a CPU, or the registers of a peripheral, it is
@@ -249,19 +291,19 @@ units.</p>
 <p>Though mask ROM is technically fixed, the ramifications of shipping code that
 contains a bug frequently causes silicon vendors to offer the ability to patch
 the ROM code at runtime. This is a good example of a threat vector that may be
-overlooked without a deep understanding of a part. In fact, in the <a href="https://www.nxp.com/products/LPC55S6x">NXP
+overlooked without a deep understanding of a part. In fact, in the <a href="https://www.nxp.com/products/LPC55S6x"  class="external-link" target="_blank" rel="noopener">NXP
 LPC55S69</a> MCU that
-<a href="https://oxide.computer/">Oxide</a>, the company I wrote about in the
+<a href="https://oxide.computer/"  class="external-link" target="_blank" rel="noopener">Oxide</a>, the company I wrote about in the
 aforementioned post, uses for its hardware RoT, there is a ROM patching
-capability that <a href="https://oxide.computer/blog/exploiting-undocumented-hardware-blocks-in-the-lpc55s69">Oxide engineers
+capability that <a href="https://oxide.computer/blog/exploiting-undocumented-hardware-blocks-in-the-lpc55s69"  class="external-link" target="_blank" rel="noopener">Oxide engineers
 discovered</a>
 could leave the part vulnerable to attack because it was exposed to the
-<a href="https://www.arm.com/technologies/trustzone-for-cortex-m">TrustZone-M</a>
-<a href="https://danielmangum.com/posts/arm-cortex-m-security-state-gdb/">non-secure processing environment
+<a href="https://www.arm.com/technologies/trustzone-for-cortex-m"  class="external-link" target="_blank" rel="noopener">TrustZone-M</a>
+<a href="https://danielmangum.com/posts/arm-cortex-m-security-state-gdb/"  class="external-link" target="_blank" rel="noopener">non-secure processing environment
 (NSPE)</a>.</p>
 <p><strong>One time programmable (OTP)</strong> memory is a slightly more flexible option for
 hardware-enforced immutability. Rather than being fixed across every unit, OTP,
-which is typically implemented as <a href="https://semiengineering.com/the-benefits-of-antifuse-otp/">antifuses or
+which is typically implemented as <a href="https://semiengineering.com/the-benefits-of-antifuse-otp/"  class="external-link" target="_blank" rel="noopener">antifuses or
 eFuses</a>, can be
 written once, causing a physical change to the circuitry that cannot be
 reversed<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>. This makes it a natural candidate for storing something like a
@@ -270,11 +312,11 @@ to verify that the next code to execute is signed by the silicon vendor&rsquo;s
 customer. It could also be used by a silicon vendor to program values that
 differ from one unit to the next after fabrication (e.g. a unique identifier).</p>
 <p>The term OTP is used fairly liberally in datasheets, and it may not always mean
-that you are literally blowing fuses. For example, at <a href="https://www.nordicsemi.com/">Nordic
+that you are literally blowing fuses. For example, at <a href="https://www.nordicsemi.com/"  class="external-link" target="_blank" rel="noopener">Nordic
 Semiconductor</a><sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup>, we use the term <strong>emulated
-OTP</strong> to describe the common <a href="https://docs.nordicsemi.com/r/bundle/ps_nrf54lm20a/page/uicr.html">User Information Configuration Registers
+OTP</strong> to describe the common <a href="https://docs.nordicsemi.com/r/bundle/ps_nrf54lm20a/page/uicr.html"  class="external-link" target="_blank" rel="noopener">User Information Configuration Registers
 (UICR)</a> that
-are present in many of our products and allow the customer to configure <a href="https://danielmangum.com/posts/whats-on-that-access-port/">access
+are present in many of our products and allow the customer to configure <a href="https://danielmangum.com/posts/whats-on-that-access-port/"  class="external-link" target="_blank" rel="noopener">access
 port</a> protection,
 erase protection, signing keys, immutable bootloader regions, and more. In this
 case, programming the registers does not physically change the hardware, but
@@ -299,9 +341,9 @@ hardware.</p>
 general <strong>configurable immutability</strong><sup id="fnref:4"><a href="#fn:4" class="footnote-ref" role="doc-noteref">4</a></sup>. While the memory addresses of the
 UICRs themselves are always enforced as an immutable region by the hardware, the
 addresses programmed by the customer into that region, such as the value stored
-in the <a href="https://docs.nordicsemi.com/r/bundle/ps_nrf54lm20a/page/uicr.html-register.bootconf"><code>BOOTCONF</code>
+in the <a href="https://docs.nordicsemi.com/r/bundle/ps_nrf54lm20a/page/uicr.html-register.bootconf"  class="external-link" target="_blank" rel="noopener"><code>BOOTCONF</code>
 UICR</a>
-on the <a href="https://www.nordicsemi.com/Products/nRF54LM20B">nRF54LM20</a>, may cause
+on the <a href="https://www.nordicsemi.com/Products/nRF54LM20B"  class="external-link" target="_blank" rel="noopener">nRF54LM20</a>, may cause
 the hardware to enforce immutability of a region before the device comes out of
 reset (i.e. before the first instruction is executed). In the case of the
 nRF54LM20, the <em>emulated OTP</em> of the <code>BOOTCONF</code> UICR and the <em>configurable
@@ -316,23 +358,23 @@ immutable regions at, well, runtime. This sounds a lot like configurable
 immutability, with the primary difference being that any immutability configured
 at runtime is cleared on device reset. A common use case for this functionality
 is protection of a second stage bootloader. Looking at the nRF54LM20 again, the
-<a href="https://docs.nordicsemi.com/r/bundle/ps_nrf54lm20a/page/rramc.html">RRAMC</a>
+<a href="https://docs.nordicsemi.com/r/bundle/ps_nrf54lm20a/page/rramc.html"  class="external-link" target="_blank" rel="noopener">RRAMC</a>
 (resistive random access memory controller) includes <code>REGION[n].ADDRESS</code> and
 <code>REGION[n].CONFIG</code>
-<a href="https://docs.nordicsemi.com/r/bundle/ps_nrf54lm20a/page/rramc.html-rram_region_protection">registers</a>.
-If using the standard <a href="https://academy.nordicsemi.com/courses/nrf54l-series-express-course/lessons/lesson-4-security-features/topic/secure-boot-and-secure-attestation/">nRF Secure Immutable Bootloader (NSIB or
+<a href="https://docs.nordicsemi.com/r/bundle/ps_nrf54lm20a/page/rramc.html-rram_region_protection"  class="external-link" target="_blank" rel="noopener">registers</a>.
+If using the standard <a href="https://academy.nordicsemi.com/courses/nrf54l-series-express-course/lessons/lesson-4-security-features/topic/secure-boot-and-secure-attestation/"  class="external-link" target="_blank" rel="noopener">nRF Secure Immutable Bootloader (NSIB or
 <code>b0</code>)</a>,
-<a href="https://docs.mcuboot.com/">MCUboot</a>, and
-<a href="https://www.trustedfirmware.org/projects/tf-m/">TrustedFirmware-M</a> setup, NSIB,
+<a href="https://docs.mcuboot.com/"  class="external-link" target="_blank" rel="noopener">MCUboot</a>, and
+<a href="https://www.trustedfirmware.org/projects/tf-m/"  class="external-link" target="_blank" rel="noopener">TrustedFirmware-M</a> setup, NSIB,
 which is immutable due to prior provisioning of the <code>BOOTCONF</code> register, will
 validate the MCUboot image, then can configure additional read and execute
 protection to its own region, before finally applying write protection to the
 MCUboot region. The protections in both of these cases are necessary to be
 applied at runtime. The CPU must be able to read and execute the NSIB code on
 reset, and only the active MCUboot slot should be locked for writing. The
-<a href="https://github.com/nrfconnect/sdk-nrf/blob/c94d45d77c68cdaee17091b4fc31aedad0b89235/subsys/bootloader/bl_boot/bl_boot.c#L79-L114">latter</a>
+<a href="https://github.com/nrfconnect/sdk-nrf/blob/c94d45d77c68cdaee17091b4fc31aedad0b89235/subsys/bootloader/bl_boot/bl_boot.c#L79-L114"  class="external-link" target="_blank" rel="noopener">latter</a>
 is shown below.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">static</span> <span style="color:#fff;font-weight:bold">int</span> disable_next_w(<span style="color:#fff;font-weight:bold">const</span> <span style="color:#fff;font-weight:bold">uint32_t</span> address)
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">static</span> <span style="color:#fff;font-weight:bold">int</span> disable_next_w(<span style="color:#fff;font-weight:bold">const</span> <span style="color:#fff;font-weight:bold">uint32_t</span> address)
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>	<span style="color:#fff;font-weight:bold">uint32_t</span> region_size_kb = <span style="color:#ff0;font-weight:bold">0</span>;
 </span></span><span style="display:flex;"><span>
@@ -371,14 +413,14 @@ is shown below.</p>
 </span></span></code></pre></div><h2 id="navigating-the-complexity">
   Navigating the Complexity
   <a class="heading-link" href="#navigating-the-complexity">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>While there are good reasons why each of these mechanisms are leveraged, the
 complexity they introduce can sometimes get in the way of accomplishing the
 ultimate goal: building a secure system. Reiterating the call to action from my
-<a href="https://danielmangum.com/posts/tragedy-oxide-rot/">last post</a>, it is not enough
+<a href="https://danielmangum.com/posts/tragedy-oxide-rot/"  class="external-link" target="_blank" rel="noopener">last post</a>, it is not enough
 for those of us working in the semiconductor industry to make it possible for
 customers to build secure systems. We must make building securely easier than
 not. On our way there, join me in sharing more publicly about how these
@@ -393,12 +435,12 @@ of a silicon vendor. The customer of the silicon vendor&rsquo;s customer (i.e. t
 purchaser of the final good) is referred to as the &ldquo;end user&rdquo;.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 <li id="fn:2">
-<p>With enough time and money, <a href="https://www.ioactive.com/raspberry-pi-2350-hacking-challenge/">almost anything can be
+<p>With enough time and money, <a href="https://www.ioactive.com/raspberry-pi-2350-hacking-challenge/"  class="external-link" target="_blank" rel="noopener">almost anything can be
 compromised</a>
 when it comes to hardware security.&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 <li id="fn:3">
-<p>Disclaimer: I <a href="https://danielmangum.com/posts/farewell-golioth-hello-nordic/">work
+<p>Disclaimer: I <a href="https://danielmangum.com/posts/farewell-golioth-hello-nordic/"  class="external-link" target="_blank" rel="noopener">work
 here</a>!&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
 </li>
 <li id="fn:4">
@@ -427,6 +469,10 @@ constitutes a large portion of RoT threat modeling.&#160;<a href="#fnref:5" clas
         
         
         
+        
+        
+        
+        
       </footer>
     </article>
 
@@ -443,7 +489,7 @@ constitutes a large portion of RoT threat modeling.&#160;<a href="#fnref:5" clas
      Daniel Mangum 
     ·
     
-    Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>
@@ -454,24 +500,34 @@ constitutes a large portion of RoT threat modeling.&#160;<a href="#fnref:5" clas
 
   
   
-  <script src="https://danielmangum.com/js/coder.min.27afce394fb6284f521b3fbc9f6a8326342333c3092267f3944d770489876fed.js" integrity="sha256-J6/OOU&#43;2KE9SGz&#43;8n2qDJjQjM8MJImfzlE13BImHb&#43;0="></script>
+  <script src="https://danielmangum.com/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
   
 
   
 
   
-<script type="application/javascript">
-var doNotTrack = false;
-if (!doNotTrack) {
-	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-	ga('create', 'UA-116820283-1', 'auto');
-	
-	ga('send', 'pageview');
-}
-</script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 

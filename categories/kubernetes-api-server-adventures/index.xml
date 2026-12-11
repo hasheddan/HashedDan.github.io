@@ -1,41 +1,38 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Kubernetes API Server Adventures on Daniel Mangum</title>
-    <link>https://danielmangum.com/categories/kubernetes-api-server-adventures/</link>
-    <description>Recent content in Kubernetes API Server Adventures on Daniel Mangum</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en</language>
-    <lastBuildDate>Mon, 13 Feb 2023 00:10:34 -0600</lastBuildDate><atom:link href="https://danielmangum.com/categories/kubernetes-api-server-adventures/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>K8s ASA: Watching and Caching</title>
-      <link>https://danielmangum.com/posts/k8s-asa-watching-and-caching/</link>
-      <pubDate>Mon, 13 Feb 2023 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/k8s-asa-watching-and-caching/</guid>
-      <description>In our most recent post in the Kubernetes API Server Adventures series we took a look at the storage interface and explored the only in-tree implementation: etcd3. However, a careful read of the footnotes in that post revealed I wasn&amp;rsquo;t being completely honest about etcd3 being the only implementation.
-This could be disputed as Cacher is technically an implementation as well. However, it requires an underlying implementation in order to perform its operations.</description>
-    </item>
-    
-    <item>
-      <title>K8s ASA: The Storage Interface</title>
-      <link>https://danielmangum.com/posts/k8s-asa-the-storage-interface/</link>
-      <pubDate>Mon, 23 Jan 2023 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/k8s-asa-the-storage-interface/</guid>
-      <description>Like most API servers, a, if not the, primary function of the Kubernetes API Server is to ingest data, store it, then return it when requested. Today we are going to be focusing on how the API Server stores data.
-Table of Contents:
-The apiserver Module (👈 &amp;ldquo;I want all the details.&amp;rdquo;) The storage Package Our Good Friend etcd The API Server and etcd Calling storage.Interface Directly (👈 &amp;ldquo;Can we skip the background info?</description>
-    </item>
-    
-    <item>
-      <title>Welcome to Kubernetes API Server Adventures</title>
-      <link>https://danielmangum.com/posts/k8s-asa-welcome/</link>
-      <pubDate>Mon, 16 Jan 2023 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/k8s-asa-welcome/</guid>
-      <description>Kubernetes is comprised of a variety of components, yet most end-user interaction with the system flows through the API Server. It is the entrypoint to many of the features that the project has built up over its lifetime, and can be extended to support arbitrary additional functionality. Because of this, the API Server has proved to be a bottleneck in some cases that it was not originally designed to accommodate, or at least accommodate well.</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Kubernetes API Server Adventures on Daniel Mangum</title>
+		<link>https://danielmangum.com/categories/kubernetes-api-server-adventures/</link>
+		<description>Recent content in Kubernetes API Server Adventures on Daniel Mangum</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 13 Feb 2023 00:10:34 -0600</lastBuildDate>
+		
+			<atom:link href="https://danielmangum.com/categories/kubernetes-api-server-adventures/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>K8s ASA: Watching and Caching</title>
+				<link>https://danielmangum.com/posts/k8s-asa-watching-and-caching/</link>
+				<pubDate>Mon, 13 Feb 2023 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/k8s-asa-watching-and-caching/</guid>
+				<description>&lt;p&gt;In our &lt;a href=&#34;https://danielmangum.com/posts/k8s-asa-the-storage-interface/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;most recent&#xA;post&lt;/a&gt; in the&#xA;&lt;a href=&#34;https://danielmangum.com/categories/kubernetes-api-server-adventures/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Kubernetes API Server Adventures&#xA;series&lt;/a&gt;&#xA;we took a look at the &lt;a href=&#34;https://github.com/kubernetes/kubernetes/blob/3154010eec3488dd64110e3ca6c4ba0b5ac61310/staging/src/k8s.io/apiserver/pkg/storage/interfaces.go#L159&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;&lt;code&gt;storage&lt;/code&gt;&#xA;interface&lt;/a&gt;&#xA;and explored the only in-tree implementation:&#xA;&lt;a href=&#34;https://github.com/kubernetes/kubernetes/blob/2fba771792023756b539501cdabdb19a32bb9536/staging/src/k8s.io/apiserver/pkg/storage/etcd3/store.go#L74&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;&lt;code&gt;etcd3&lt;/code&gt;&lt;/a&gt;.&#xA;However, a careful &lt;a href=&#34;https://danielmangum.com/posts/k8s-asa-the-storage-interface/#fn:6&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;read of the&#xA;footnotes&lt;/a&gt;&#xA;in that post revealed I wasn&amp;rsquo;t being &lt;em&gt;completely&lt;/em&gt; honest about &lt;code&gt;etcd3&lt;/code&gt; being the&#xA;only implementation.&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;This could be disputed as&#xA;&lt;a href=&#34;https://github.com/kubernetes/apiserver/blob/f928c72a9f84c5422dc1ea70919ded7570a99d12/pkg/storage/cacher/cacher.go#L241&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;&lt;code&gt;Cacher&lt;/code&gt;&lt;/a&gt;&#xA;is technically an implementation as well. However, it requires an underlying&#xA;implementation in order to perform its operations. We&amp;rsquo;ll be looking at caching&#xA;extensively in a future post.&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+			</item>
+			<item>
+				<title>K8s ASA: The Storage Interface</title>
+				<link>https://danielmangum.com/posts/k8s-asa-the-storage-interface/</link>
+				<pubDate>Mon, 23 Jan 2023 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/k8s-asa-the-storage-interface/</guid>
+				<description>&lt;p&gt;Like most API servers, a, if not the, primary function of the Kubernetes API Server is to ingest data, store it, then return it when requested. Today we are going to be focusing on how the API Server stores data.&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;../../static/k8s-asa-storage-interface.png&#34; alt=&#34;cover-image&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;Table of Contents:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#the-apiserver-module&#34; &gt;The &lt;code&gt;apiserver&lt;/code&gt; Module&lt;/a&gt; (👈 &amp;ldquo;I want all the details.&amp;rdquo;)&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#the-storage-package&#34; &gt;The &lt;code&gt;storage&lt;/code&gt; Package&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#our-good-friend-etcd&#34; &gt;Our Good Friend &lt;code&gt;etcd&lt;/code&gt;&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#the-api-server-and-etcd&#34; &gt;The API Server and &lt;code&gt;etcd&lt;/code&gt;&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#calling-the-storageinterface-directly&#34; &gt;Calling &lt;code&gt;storage.Interface&lt;/code&gt; Directly&lt;/a&gt; (👈 &amp;ldquo;Can we skip the background info?&amp;rdquo;)&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#devising-a-runtimescheme&#34; &gt;Devising a &lt;code&gt;runtime.Scheme&lt;/code&gt;&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#encoding-and-decoding&#34; &gt;Encoding and Decoding&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#undergoing-transformation&#34; &gt;Undergoing Transformation&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#finding-our-configmap&#34; &gt;Finding Our &lt;code&gt;ConfigMap&lt;/code&gt;&lt;/a&gt; (👈 &amp;ldquo;I am a busy person.&amp;rdquo;)&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#closing-thoughts&#34; &gt;Closing Thoughts&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;the-apiserver-module&#34;&gt;&#xA;  The &lt;code&gt;apiserver&lt;/code&gt; Module&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#the-apiserver-module&#34;&gt;&#xA;    &lt;i class=&#34;fa-solid fa-link&#34; aria-hidden=&#34;true&#34; title=&#34;Link to heading&#34;&gt;&lt;/i&gt;&#xA;    &lt;span class=&#34;sr-only&#34;&gt;Link to heading&lt;/span&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;For the first few posts in this series, we are going to be focusing on a single module in the Kubernetes code base. The &lt;a href=&#34;https://github.com/kubernetes/kubernetes/tree/master/staging/src/k8s.io/apiserver&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;&lt;code&gt;apiserver&lt;/code&gt; module&lt;/a&gt; is a self-described &lt;a href=&#34;https://github.com/kubernetes/kubernetes/tree/master/staging/src/k8s.io/apiserver#apiserver&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;&amp;ldquo;generic library for building a Kubernetes aggregated API server.&amp;rdquo;&lt;/a&gt; It includes a set of packages that provide generic&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; functionality that you would expect for an API server: &lt;code&gt;audit&lt;/code&gt;, &lt;code&gt;authentication&lt;/code&gt;, &lt;code&gt;authorization&lt;/code&gt;, and more. Some of these packages nest additional packages, following the familiar pattern of offering an interface, then one or more concrete implementations of the interface. One such example is the &lt;a href=&#34;https://github.com/kubernetes/kubernetes/tree/master/staging/src/k8s.io/apiserver/pkg/storage&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;&lt;code&gt;storage&lt;/code&gt; package&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Welcome to Kubernetes API Server Adventures</title>
+				<link>https://danielmangum.com/posts/k8s-asa-welcome/</link>
+				<pubDate>Mon, 16 Jan 2023 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/k8s-asa-welcome/</guid>
+				<description>&lt;p&gt;Kubernetes is comprised of a &lt;a href=&#34;https://kubernetes.io/docs/concepts/overview/components/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;variety of&#xA;components&lt;/a&gt;, yet most&#xA;end-user interaction with the system flows through the &lt;a href=&#34;https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;API&#xA;Server&lt;/a&gt;.&#xA;It is the entrypoint to many of the features that the project has built up over&#xA;its lifetime, and &lt;a href=&#34;https://kubernetes.io/docs/tasks/extend-kubernetes/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;can be&#xA;extended&lt;/a&gt; to support&#xA;arbitrary additional functionality. Because of this, the API Server has &lt;a href=&#34;https://blog.upbound.io/scaling-kubernetes-to-thousands-of-crds/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;proved&#xA;to be a&#xA;bottleneck&lt;/a&gt; in&#xA;some cases that it was not originally designed to accommodate, or at least&#xA;accommodate well.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

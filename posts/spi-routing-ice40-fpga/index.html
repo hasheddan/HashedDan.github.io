@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>
+
+<head>
+  <title>
   Interesting SPI Routing with iCE40 FPGAs · Daniel Mangum
 </title>
-    <meta charset="utf-8">
+  <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 
@@ -12,24 +13,53 @@
 
 
 <meta name="author" content="Daniel Mangum">
-<meta name="description" content="A few weeks ago I posted about how much fun I was having with the Fomu FPGA development board while travelling. This project from Tim &lsquo;mithro&rsquo; Ansell and Sean &lsquo;xobs&rsquo; Cross is not new, but remains a favorite of mine because of how portable it is — the entire board can fit in your USB port!
-The Fomu includes a Lattice Semiconductor iCE40 UltraPlus 5K, which has been a popular FPGA option over the past few years due to the reverse engineered bitstream format and ability to program it with a fully open source toolchain (see updated repository here).">
+<meta name="description" content="A few weeks ago I
+posted
+about how much fun I was having with the Fomu FPGA
+development board while travelling. This project from Tim &lsquo;mithro&rsquo;
+Ansell and Sean &lsquo;xobs&rsquo;
+Cross is not new, but remains a favorite of mine
+because of how portable it is — the entire board can fit in your USB port!
+
+
+
+
+  
+
+The Fomu includes a Lattice Semiconductor iCE40 UltraPlus
+5K, which has
+been a popular FPGA option over the past few years due to the reverse
+engineered bitstream format and ability to
+program it with a fully open source
+toolchain (see updated repository
+here). One of the more recent
+production uses I have heard about is in the Oxide
+Computer, which I discussed with Nathanael
+Huffman on an episode
+of Microarch Club and has also come up on
+the Oxide &amp; Friends
+podcast.">
 <meta name="keywords" content="blog,developer,personal">
 
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png"/>
 
-<meta name="twitter:title" content="Interesting SPI Routing with iCE40 FPGAs"/>
-<meta name="twitter:description" content="A few weeks ago I posted about how much fun I was having with the Fomu FPGA development board while travelling. This project from Tim &lsquo;mithro&rsquo; Ansell and Sean &lsquo;xobs&rsquo; Cross is not new, but remains a favorite of mine because of how portable it is — the entire board can fit in your USB port!
-The Fomu includes a Lattice Semiconductor iCE40 UltraPlus 5K, which has been a popular FPGA option over the past few years due to the reverse engineered bitstream format and ability to program it with a fully open source toolchain (see updated repository here)."/>
 
-<meta property="og:title" content="Interesting SPI Routing with iCE40 FPGAs" />
-<meta property="og:description" content="A few weeks ago I posted about how much fun I was having with the Fomu FPGA development board while travelling. This project from Tim &lsquo;mithro&rsquo; Ansell and Sean &lsquo;xobs&rsquo; Cross is not new, but remains a favorite of mine because of how portable it is — the entire board can fit in your USB port!
-The Fomu includes a Lattice Semiconductor iCE40 UltraPlus 5K, which has been a popular FPGA option over the past few years due to the reverse engineered bitstream format and ability to program it with a fully open source toolchain (see updated repository here)." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://danielmangum.com/posts/spi-routing-ice40-fpga/" /><meta property="og:image" content="https://danielmangum.com/images/twitter-card.png"/><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2025-11-07T01:41:34-06:00" />
-<meta property="article:modified_time" content="2025-11-07T01:41:34-06:00" />
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png">
+	<meta name="twitter:title" content="Interesting SPI Routing with iCE40 FPGAs">
+	<meta name="twitter:description" content="A few weeks ago I posted about how much fun I was having with the Fomu FPGA development board while travelling. This project from Tim ‘mithro’ Ansell and Sean ‘xobs’ Cross is not new, but remains a favorite of mine because of how portable it is — the entire board can fit in your USB port!
+The Fomu includes a Lattice Semiconductor iCE40 UltraPlus 5K, which has been a popular FPGA option over the past few years due to the reverse engineered bitstream format and ability to program it with a fully open source toolchain (see updated repository here). One of the more recent production uses I have heard about is in the Oxide Computer, which I discussed with Nathanael Huffman on an episode of Microarch Club and has also come up on the Oxide &amp; Friends podcast.">
+
+<meta property="og:url" content="https://danielmangum.com/posts/spi-routing-ice40-fpga/">
+	<meta property="og:site_name" content="Daniel Mangum">
+	<meta property="og:title" content="Interesting SPI Routing with iCE40 FPGAs">
+	<meta property="og:description" content="A few weeks ago I posted about how much fun I was having with the Fomu FPGA development board while travelling. This project from Tim ‘mithro’ Ansell and Sean ‘xobs’ Cross is not new, but remains a favorite of mine because of how portable it is — the entire board can fit in your USB port!
+The Fomu includes a Lattice Semiconductor iCE40 UltraPlus 5K, which has been a popular FPGA option over the past few years due to the reverse engineered bitstream format and ability to program it with a fully open source toolchain (see updated repository here). One of the more recent production uses I have heard about is in the Oxide Computer, which I discussed with Nathanael Huffman on an episode of Microarch Club and has also come up on the Oxide &amp; Friends podcast.">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2025-11-07T01:41:34-06:00">
+		<meta property="article:modified_time" content="2025-11-07T01:41:34-06:00">
+		<meta property="og:image" content="https://danielmangum.com/images/twitter-card.png">
 
 
 
@@ -37,12 +67,14 @@ The Fomu includes a Lattice Semiconductor iCE40 UltraPlus 5K, which has been a p
 <link rel="canonical" href="https://danielmangum.com/posts/spi-routing-ice40-fpga/">
 
 
-<link rel="preload" href="https://danielmangum.com/fonts/forkawesome-webfont.woff2?v=1.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.36f76aaf39a14ecf5c3a3c6250dcaf06c238b3d8365d17d646f95cb1874e852b.css" integrity="sha256-NvdqrzmhTs9cOjxiUNyvBsI4s9g2XRfWRvlcsYdOhSs=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.99567d92fecf5fea9cb7334988cf143f47317b7af46c0b00d9d2f887406436ff.css" integrity="sha256-mVZ9kv7PX&#43;qctzNJiM8UP0cxe3r0bAsA2dL4h0BkNv8=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -52,7 +84,7 @@ The Fomu includes a Lattice Semiconductor iCE40 UltraPlus 5K, which has been a p
   
     
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.216e36d3eaf6f4cdfd67dc1200c49a8169e6478102977b3e9ac51a064c57054c.css" integrity="sha256-IW420&#43;r29M39Z9wSAMSagWnmR4ECl3s&#43;msUaBkxXBUw=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.18009bfd4d743e18b114540e52f4779776386464bc365c00d3717af96f8936b2.css" integrity="sha256-GACb/U10PhixFFQOUvR3l3Y4ZGS8NlwA03F6&#43;W&#43;JNrI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -60,13 +92,14 @@ The Fomu includes a Lattice Semiconductor iCE40 UltraPlus 5K, which has been a p
  
   
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.7eb906735c986306997653e3c0f049b4c53e1ab1f240f25728f2c1c67d31cd61.css" integrity="sha256-frkGc1yYYwaZdlPjwPBJtMU&#43;GrHyQPJXKPLBxn0xzWE=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.0a323dfbe34c80271fad4482c4dfdc3cf4cfba74fb483668b41b610b2319f58a.css" integrity="sha256-CjI9&#43;&#43;NMgCcfrUSCxN/cPPTPunT7SDZotBthCyMZ9Yo=" crossorigin="anonymous" media="screen" />
   
 
 
 
 
 
+<link rel="icon" type="image/svg+xml" href="https://danielmangum.com/images/favicon.svg" sizes="any">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-16x16.png" sizes="16x16">
 
@@ -79,13 +112,12 @@ The Fomu includes a Lattice Semiconductor iCE40 UltraPlus 5K, which has been a p
 
 
 
-<meta name="generator" content="Hugo 0.111.3">
 
 
 
 
 
-  </head>
+</head>
 
 
 
@@ -96,7 +128,7 @@ The Fomu includes a Lattice Semiconductor iCE40 UltraPlus 5K, which has been a p
   
 <div class="float-container">
     <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
     </a>
 </div>
 
@@ -104,31 +136,50 @@ The Fomu includes a Lattice Semiconductor iCE40 UltraPlus 5K, which has been a p
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
+    
     <a class="navigation-title" href="https://danielmangum.com/">
       Daniel Mangum
     </a>
     
+    
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa fa-bars fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
       <ul class="navigation-list">
         
+        
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/categories/risc-v-bytes/">[RISC-V Bytes]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/categories/risc-v-bytes/">
+                [RISC-V Bytes]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/risc-v-tips/">[RISC-V Tips]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/risc-v-tips/">
+                [RISC-V Tips]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/posts/">[Blog]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/posts/">
+                [Blog]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/about/">[About]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/about/">
+                [About]
+	            </a>
             </li>
           
         
@@ -154,13 +205,13 @@ The Fomu includes a Lattice Semiconductor iCE40 UltraPlus 5K, which has been a p
         <div class="post-meta">
           <div class="date">
             <span class="posted-on">
-              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2025-11-07T01:41:34-06:00">
                 November 7, 2025
               </time>
             </span>
             <span class="reading-time">
-              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
               9-minute read
             </span>
           </div>
@@ -170,13 +221,16 @@ The Fomu includes a Lattice Semiconductor iCE40 UltraPlus 5K, which has been a p
         </div>
       </header>
 
+      
+
+
       <div class="post-content">
         
         <p>A few weeks ago I
-<a href="https://www.linkedin.com/posts/danielmangum_ive-been-seeing-a-lot-of-posts-about-vicharak-activity-7384882523102781440-lpeS">posted</a>
-about how much fun I was having with the <a href="https://tomu.im/fomu.html">Fomu</a> FPGA
-development board while travelling. This project from <a href="https://github.com/mithro">Tim &lsquo;mithro&rsquo;
-Ansell</a> and <a href="https://github.com/xobs">Sean &lsquo;xobs&rsquo;
+<a href="https://www.linkedin.com/posts/danielmangum_ive-been-seeing-a-lot-of-posts-about-vicharak-activity-7384882523102781440-lpeS"  class="external-link" target="_blank" rel="noopener">posted</a>
+about how much fun I was having with the <a href="https://tomu.im/fomu.html"  class="external-link" target="_blank" rel="noopener">Fomu</a> FPGA
+development board while travelling. This project from <a href="https://github.com/mithro"  class="external-link" target="_blank" rel="noopener">Tim &lsquo;mithro&rsquo;
+Ansell</a> and <a href="https://github.com/xobs"  class="external-link" target="_blank" rel="noopener">Sean &lsquo;xobs&rsquo;
 Cross</a> is not new, but remains a favorite of mine
 because of how portable it is — the entire board can fit in your USB port!</p>
 
@@ -188,30 +242,30 @@ because of how portable it is — the entire board can fit in your USB port!</p>
     alt="ice40-spi-routing-1"
   />
 </div>
-<p>The Fomu includes a <a href="https://www.latticesemi.com/Products/FPGAandCPLD/iCE40UltraPlus">Lattice Semiconductor iCE40 UltraPlus
+<p>The Fomu includes a <a href="https://www.latticesemi.com/Products/FPGAandCPLD/iCE40UltraPlus"  class="external-link" target="_blank" rel="noopener">Lattice Semiconductor iCE40 UltraPlus
 5K</a>, which has
-been a popular FPGA option over the past few years due to the <a href="https://github.com/YosysHQ/icestorm">reverse
+been a popular FPGA option over the past few years due to the <a href="https://github.com/YosysHQ/icestorm"  class="external-link" target="_blank" rel="noopener">reverse
 engineered bitstream format</a> and ability to
-program it with a <a href="https://github.com/YosysHQ/fpga-toolchain">fully open source
+program it with a <a href="https://github.com/YosysHQ/fpga-toolchain"  class="external-link" target="_blank" rel="noopener">fully open source
 toolchain</a> (see updated repository
-<a href="https://github.com/YosysHQ/oss-cad-suite-build">here</a>). One of the more recent
-production uses I have heard about is in the <a href="https://oxide.computer/">Oxide
-Computer</a>, which I discussed with <a href="https://www.linkedin.com/in/nathanael-huffman-5128024a/">Nathanael
-Huffman</a> on an <a href="https://microarch.club/episodes/100/">episode
+<a href="https://github.com/YosysHQ/oss-cad-suite-build"  class="external-link" target="_blank" rel="noopener">here</a>). One of the more recent
+production uses I have heard about is in the <a href="https://oxide.computer/"  class="external-link" target="_blank" rel="noopener">Oxide
+Computer</a>, which I discussed with <a href="https://www.linkedin.com/in/nathanael-huffman-5128024a/"  class="external-link" target="_blank" rel="noopener">Nathanael
+Huffman</a> on an <a href="https://microarch.club/episodes/100/"  class="external-link" target="_blank" rel="noopener">episode
 of Microarch Club</a> and has also come up on
-the <a href="https://github.com/oxidecomputer/oxide-and-friends/blob/e4810be34181e915b47dafd817722d78e661f933/2021_12_06.md">Oxide &amp; Friends
+the <a href="https://github.com/oxidecomputer/oxide-and-friends/blob/e4810be34181e915b47dafd817722d78e661f933/2021_12_06.md"  class="external-link" target="_blank" rel="noopener">Oxide &amp; Friends
 podcast</a>.</p>
 <p>One of the most interesting attributes of the Fomu is that, despite the fact
 that it is programmed over USB, it doesn&rsquo;t actually include any USB peripheral
 hardware. Instead, in order to make the board small enough to fit in the USB
 port, the USB core is implemented in RTL (Fomu uses
-<a href="https://github.com/im-tomu/valentyusb">ValentyUSB</a>) and is included in the
-<a href="https://github.com/im-tomu/foboot">Foboot</a> bootloader. Most FPGAs support
+<a href="https://github.com/im-tomu/valentyusb"  class="external-link" target="_blank" rel="noopener">ValentyUSB</a>) and is included in the
+<a href="https://github.com/im-tomu/foboot"  class="external-link" target="_blank" rel="noopener">Foboot</a> bootloader. Most FPGAs support
 writing bitstreams directly into SRAM, meaning that it will have to be
 reprogrammed after a power cycle, or storing a bistream in a separate flash IC
 that the FPGA will read from when powered on. iCE40 FPGAs are no different, but
 also include a Non-Volatile Configuration Memory (NVCM), which allows for
-one-time programming of a bitstream in high-volume applications. From the <a href="https://github.com/im-tomu/fomu-hardware/blob/master/archive/pvt/reference/FPGA-TN-02001-3-1-iCE40-Programming-Configuration.pdf">iCE40
+one-time programming of a bitstream in high-volume applications. From the <a href="https://github.com/im-tomu/fomu-hardware/blob/master/archive/pvt/reference/FPGA-TN-02001-3-1-iCE40-Programming-Configuration.pdf"  class="external-link" target="_blank" rel="noopener">iCE40
 Programming and Configuration Technical
 Note</a>:</p>
 <blockquote>
@@ -227,11 +281,11 @@ microcontroller, or DSP using an SPI-like serial interface.</p>
 </blockquote>
 <p>Given that the Fomu is primarily intended for prototyping and education,
 utilizing the NVCM is unnecessary. However, it does include a
-<a href="https://www.digikey.com/en/products/detail/gigadevice-semiconductor-hk-limited/GD25Q16CEIGR/9484676">GD25Q16CEIGR</a>
-flash chip for persistent bitstream storage. Despite the Fomu hardware <a href="https://github.com/im-tomu/fomu-hardware">also
+<a href="https://www.digikey.com/en/products/detail/gigadevice-semiconductor-hk-limited/GD25Q16CEIGR/9484676"  class="external-link" target="_blank" rel="noopener">GD25Q16CEIGR</a>
+flash chip for persistent bitstream storage. Despite the Fomu hardware <a href="https://github.com/im-tomu/fomu-hardware"  class="external-link" target="_blank" rel="noopener">also
 being open source</a>, I hadn&rsquo;t spent
 much time looking at the
-<a href="https://github.com/im-tomu/fomu-hardware/blob/9fdebede731c1d963335d65d25c7663cb934f925/archive/pvt/releases/pvt1/tomu-fpga-pvt1.pdf">schematic</a>
+<a href="https://github.com/im-tomu/fomu-hardware/blob/9fdebede731c1d963335d65d25c7663cb934f925/archive/pvt/releases/pvt1/tomu-fpga-pvt1.pdf"  class="external-link" target="_blank" rel="noopener">schematic</a>
 when developing with it in the past. However, while on the plane ride back from
 my travels, I was reading some of the documentation for the device and became
 curious about how the device supported both loading bitstreams into SRAM on the
@@ -245,15 +299,15 @@ iCE40 and into the external flash.</p>
     alt="ice40-spi-routing-0"
   />
 </div>
-<p>Other FPGA development boards, such as the <a href="https://digilent.com/reference/programmable-logic/arty-a7/start">Arty
+<p>Other FPGA development boards, such as the <a href="https://digilent.com/reference/programmable-logic/arty-a7/start"  class="external-link" target="_blank" rel="noopener">Arty
 A7</a> I have
-<a href="https://danielmangum.com/posts/when-vivado-infer-bram/">previously written
+<a href="https://danielmangum.com/posts/when-vivado-infer-bram/"  class="external-link" target="_blank" rel="noopener">previously written
 about</a>, support
 configuring the FPGA&rsquo;s SRAM by including a USB to Serial IC (the Arty A7 uses
-the <a href="https://ftdichip.com/products/ft2232hq/">FTDI FT2232HQ</a>) that can be used
+the <a href="https://ftdichip.com/products/ft2232hq/"  class="external-link" target="_blank" rel="noopener">FTDI FT2232HQ</a>) that can be used
 to configure the FPGA directly, or configure the FPGA with a bitstream that
 allows it to talk to the SPI flash, which is subsequently used to store the user
-bitstream in flash. From the <a href="https://digilent.com/reference/programmable-logic/arty-a7/reference-manual">Arty A7 reference
+bitstream in flash. From the <a href="https://digilent.com/reference/programmable-logic/arty-a7/reference-manual"  class="external-link" target="_blank" rel="noopener">Arty A7 reference
 manual</a>:</p>
 <blockquote>
 <p>When programming a nonvolatile flash device, a bitstream file is transferred
@@ -268,20 +322,20 @@ power-on or reset event as determined by the mode jumper setting.</p>
 which presents a few challenges. Namely, the FPGA needs to be &ldquo;bootstrapped&rdquo; —
 we cannot configure the FPGA or the SPI flash via USB without the USB core
 already running on the FPGA. Fomu uses a bootloader,
-<a href="https://github.com/im-tomu/foboot">Foboot</a>, which includes gateware for a
+<a href="https://github.com/im-tomu/foboot"  class="external-link" target="_blank" rel="noopener">Foboot</a>, which includes gateware for a
 RISC-V core
-(<a href="https://github.com/im-tomu/foboot/blob/dfa09fc84b0acb4d9a2d409f3a381274a1551e9f/hw/rtl/VexRiscv_Fomu.v">VexRiscv</a>)
+(<a href="https://github.com/im-tomu/foboot/blob/dfa09fc84b0acb4d9a2d409f3a381274a1551e9f/hw/rtl/VexRiscv_Fomu.v"  class="external-link" target="_blank" rel="noopener">VexRiscv</a>)
 and various peripherals, as well as
-<a href="https://github.com/im-tomu/foboot/blob/dfa09fc84b0acb4d9a2d409f3a381274a1551e9f/sw/src/main.c">software</a>
+<a href="https://github.com/im-tomu/foboot/blob/dfa09fc84b0acb4d9a2d409f3a381274a1551e9f/sw/src/main.c"  class="external-link" target="_blank" rel="noopener">software</a>
 for USB and DFU suppport. If you buy a Fomu, Foboot will already be present on
 the device. You can update Foboot using the
-<a href="https://github.com/im-tomu/foboot/tree/dfa09fc84b0acb4d9a2d409f3a381274a1551e9f/booster">Booster</a>
+<a href="https://github.com/im-tomu/foboot/tree/dfa09fc84b0acb4d9a2d409f3a381274a1551e9f/booster"  class="external-link" target="_blank" rel="noopener">Booster</a>
 program, but if you somehow perform a faulty update, you could find yourself
 with a bricked device that cannot be accesed over USB. In that case, you&rsquo;ll need
 to be able to access the components by some other means. Or, if you&rsquo;re like me,
 you might just be interested in loading alternative gateware and software onto
 the device.</p>
-<p>The <a href="https://github.com/im-tomu/fomu-hardware">Fomu hardware repository</a> has a
+<p>The <a href="https://github.com/im-tomu/fomu-hardware"  class="external-link" target="_blank" rel="noopener">Fomu hardware repository</a> has a
 nice image with some of the board&rsquo;s test points labeled.</p>
 
 
@@ -296,7 +350,7 @@ nice image with some of the board&rsquo;s test points labeled.</p>
 (<code>SPI_CS</code>) test point. Both the FPGA and the flash IC can act as SPI
 peripherals, and typically a <code>CS</code> line is required from the controller to each
 peripheral in a multidrop configuration, or peripherals can be
-<a href="https://www.analog.com/en/resources/technical-articles/daisychaining-spi-devices.html">daisy-chained</a>
+<a href="https://www.analog.com/en/resources/technical-articles/daisychaining-spi-devices.html"  class="external-link" target="_blank" rel="noopener">daisy-chained</a>
 if supported. The iCE40 is particularly interesting in this scenario because, as
 previously mentioned, it can act as a controller when reading from the flash IC,
 or as a peripheral when being configured directly. When supplying power, the
@@ -321,16 +375,16 @@ assumption is that only the flash IC can be accessed over SPI via the test
 points. In fact, we really don&rsquo;t need direct access to the iCE40 because if the
 flash IC can be programmed, then the iCE40 will load the persistent bitstream
 when powered on, and a bricked device could be recovered.</p>
-<p>Interestingly, the <a href="https://www.latticesemi.com/icestick">iCEstick</a> evaluation
+<p>Interestingly, the <a href="https://www.latticesemi.com/icestick"  class="external-link" target="_blank" rel="noopener">iCEstick</a> evaluation
 board made by Lattice Semiconductor, which uses an FTDI FT2232H in similar
-fashion to the Arty A7, takes this to heart. In the <a href="https://www.latticesemi.com/view_document?document_id=50701">user
+fashion to the Arty A7, takes this to heart. In the <a href="https://www.latticesemi.com/view_document?document_id=50701"  class="external-link" target="_blank" rel="noopener">user
 guide</a>, it states
 the following under &ldquo;Known Issue&rdquo;.</p>
 <blockquote>
 <p>This board is designed for SPI flash programming only. This would prevent the
 iCE device from being accidentally NVCM programmed.</p>
 </blockquote>
-<p>(This is also called out in the <a href="https://github.com/YosysHQ/icestorm/blob/f31c39cc2eadd0ab7f29f34becba1348ae9f8721/iceprog/iceprog.c#L546">help output for
+<p>(This is also called out in the <a href="https://github.com/YosysHQ/icestorm/blob/f31c39cc2eadd0ab7f29f34becba1348ae9f8721/iceprog/iceprog.c#L546"  class="external-link" target="_blank" rel="noopener">help output for
 <code>iceprog</code></a>,
 a programming tool included in Project IceStorm.)</p>
 <p>As you would expect, this is reflected in the schematic from the same document.
@@ -378,17 +432,17 @@ active low pin is never asserted). Because we have access to the <code>HOLD</cod
 the Fomu, we can drive it low to have the flash IC ignore all SPI traffic while
 configuring the iCE40 directly. We also need to swap the pins used for the MOSI
 and MISO signals, as <code>SPI_MOSI</code> is connected to the iCE40&rsquo;s <code>SPI_SO</code> pin, and
-<code>SPI_MISO</code> is connected to <code>SPI_SI</code>. When I looked <a href="https://github.com/im-tomu/fomu-flash">at
+<code>SPI_MISO</code> is connected to <code>SPI_SI</code>. When I looked <a href="https://github.com/im-tomu/fomu-flash"  class="external-link" target="_blank" rel="noopener">at
 <code>fomu-flash</code></a>, a utility to program Fomu
-boards using a Raspberry Pi, it appeared as though that <a href="https://github.com/im-tomu/fomu-flash/blob/c2576a62065b94dc2a47fb7820c8834937ba0343/fomu-flash.c#L559C1-L561C30">was exactly what was
+boards using a Raspberry Pi, it appeared as though that <a href="https://github.com/im-tomu/fomu-flash/blob/c2576a62065b94dc2a47fb7820c8834937ba0343/fomu-flash.c#L559C1-L561C30"  class="external-link" target="_blank" rel="noopener">was exactly what was
 happening</a>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>        spiHold(spi);
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>        spiHold(spi);
 </span></span><span style="display:flex;"><span>        spiSwapTxRx(spi);
 </span></span><span style="display:flex;"><span>        fpgaResetSlave(fpga);
 </span></span></code></pre></div><p>However, upon further inspection, <code>spiHold()</code> is not actually asserting the
-<code>HOLD</code> pin, but rather <a href="https://github.com/im-tomu/fomu-flash/blob/c2576a62065b94dc2a47fb7820c8834937ba0343/spi.c#L1149">issuing a
+<code>HOLD</code> pin, but rather <a href="https://github.com/im-tomu/fomu-flash/blob/c2576a62065b94dc2a47fb7820c8834937ba0343/spi.c#L1149"  class="external-link" target="_blank" rel="noopener">issuing a
 command</a>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">void</span> spiHold(<span style="color:#fff;font-weight:bold">struct</span> ff_spi *spi) {
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">void</span> spiHold(<span style="color:#fff;font-weight:bold">struct</span> ff_spi *spi) {
 </span></span><span style="display:flex;"><span>	spiBegin(spi);
 </span></span><span style="display:flex;"><span>	spiCommand(spi, <span style="color:#ff0;font-weight:bold">0xb9</span>);
 </span></span><span style="display:flex;"><span>	spiEnd(spi);
@@ -398,7 +452,7 @@ command</a>.</p>
 </span></span><span style="display:flex;"><span>	spiCommand(spi, <span style="color:#ff0;font-weight:bold">0xab</span>);
 </span></span><span style="display:flex;"><span>	spiEnd(spi);
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><p>In looking up the <code>spiHold()</code> / <code>spiUnhold()</code> commands in the <a href="https://www.gigadevice.com.cn/Public/Uploads/uploadfile/files/20220714/DS-00086-GD25Q16C-Rev3.2.pdf">GD25Q16CEIGR
+</span></span></code></pre></div><p>In looking up the <code>spiHold()</code> / <code>spiUnhold()</code> commands in the <a href="https://www.gigadevice.com.cn/Public/Uploads/uploadfile/files/20220714/DS-00086-GD25Q16C-Rev3.2.pdf"  class="external-link" target="_blank" rel="noopener">GD25Q16CEIGR
 datasheet</a>,
 I observed that they correspond to &ldquo;Deep Power-Down (DP)&rdquo; (<code>0xb9</code>) and &ldquo;Release
 from Deep Power-Down and Read Device ID (RDI)&rdquo; (<code>0xab</code>).</p>
@@ -438,6 +492,10 @@ design decisions.</p>
         
         
         
+        
+        
+        
+        
       </footer>
     </article>
 
@@ -454,7 +512,7 @@ design decisions.</p>
      Daniel Mangum 
     ·
     
-    Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>
@@ -465,24 +523,34 @@ design decisions.</p>
 
   
   
-  <script src="https://danielmangum.com/js/coder.min.27afce394fb6284f521b3fbc9f6a8326342333c3092267f3944d770489876fed.js" integrity="sha256-J6/OOU&#43;2KE9SGz&#43;8n2qDJjQjM8MJImfzlE13BImHb&#43;0="></script>
+  <script src="https://danielmangum.com/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
   
 
   
 
   
-<script type="application/javascript">
-var doNotTrack = false;
-if (!doNotTrack) {
-	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-	ga('create', 'UA-116820283-1', 'auto');
-	
-	ga('send', 'pageview');
-}
-</script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 

@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>
+
+<head>
+  <title>
   A Brief Retrospective on SPARC Register Windows · Daniel Mangum
 </title>
-    <meta charset="utf-8">
+  <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 
@@ -12,21 +13,48 @@
 
 
 <meta name="author" content="Daniel Mangum">
-<meta name="description" content="As I work on moss and research modern processor design patterns and techniques, I am also looking for patterns and techniques from the past that, for one reason or another, have not persisted into our modern machines. While on a run this week, I was listening to an old Oxide and Friends episode where Bryan, Adam, and crew were reminiscing on the SPARC instruction set architecture (ISA). SPARC is a reduced instruction set computer (RISC) architecture originally developed by Sun Microsystems, with the first machine, the SPARCstation1 (a.">
+<meta name="description" content="
+  
+
+As I work on moss and research modern
+processor design patterns and techniques, I am also looking for patterns and
+techniques from the past that, for one reason or another, have not persisted
+into our modern machines. While on a run this week, I was listening to an old
+Oxide and Friends
+episode where Bryan,
+Adam, and crew were reminiscing on the
+SPARC instruction set architecture (ISA).
+SPARC is a reduced instruction set computer (RISC) architecture originally
+developed by Sun Microsystems,
+with the first machine, the
+SPARCstation1 (a.k.a. Sun 4/60,
+a.k.a Campus), being delivered in 1987. It was heavily influenced by the early
+RISC designs from David
+Patterson
+and team at Berkeley in the 1970s and 1980s, which is the same lineage from
+which RISC-V has evolved. Given the
+decision to base moss on
+the RISC-V RV64I ISA, I was interested to learn more about the history and
+finer details of SPARC.">
 <meta name="keywords" content="blog,developer,personal">
 
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png"/>
 
-<meta name="twitter:title" content="A Brief Retrospective on SPARC Register Windows"/>
-<meta name="twitter:description" content="As I work on moss and research modern processor design patterns and techniques, I am also looking for patterns and techniques from the past that, for one reason or another, have not persisted into our modern machines. While on a run this week, I was listening to an old Oxide and Friends episode where Bryan, Adam, and crew were reminiscing on the SPARC instruction set architecture (ISA). SPARC is a reduced instruction set computer (RISC) architecture originally developed by Sun Microsystems, with the first machine, the SPARCstation1 (a."/>
 
-<meta property="og:title" content="A Brief Retrospective on SPARC Register Windows" />
-<meta property="og:description" content="As I work on moss and research modern processor design patterns and techniques, I am also looking for patterns and techniques from the past that, for one reason or another, have not persisted into our modern machines. While on a run this week, I was listening to an old Oxide and Friends episode where Bryan, Adam, and crew were reminiscing on the SPARC instruction set architecture (ISA). SPARC is a reduced instruction set computer (RISC) architecture originally developed by Sun Microsystems, with the first machine, the SPARCstation1 (a." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://danielmangum.com/posts/retrospective-sparc-register-windows/" /><meta property="og:image" content="https://danielmangum.com/images/twitter-card.png"/><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2023-08-21T00:10:34-06:00" />
-<meta property="article:modified_time" content="2023-08-21T00:10:34-06:00" />
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png">
+	<meta name="twitter:title" content="A Brief Retrospective on SPARC Register Windows">
+	<meta name="twitter:description" content="As I work on moss and research modern processor design patterns and techniques, I am also looking for patterns and techniques from the past that, for one reason or another, have not persisted into our modern machines. While on a run this week, I was listening to an old Oxide and Friends episode where Bryan, Adam, and crew were reminiscing on the SPARC instruction set architecture (ISA). SPARC is a reduced instruction set computer (RISC) architecture originally developed by Sun Microsystems, with the first machine, the SPARCstation1 (a.k.a. Sun 4/60, a.k.a Campus), being delivered in 1987. It was heavily influenced by the early RISC designs from David Patterson and team at Berkeley in the 1970s and 1980s, which is the same lineage from which RISC-V has evolved. Given the decision to base moss on the RISC-V RV64I ISA, I was interested to learn more about the history and finer details of SPARC.">
+
+<meta property="og:url" content="https://danielmangum.com/posts/retrospective-sparc-register-windows/">
+	<meta property="og:site_name" content="Daniel Mangum">
+	<meta property="og:title" content="A Brief Retrospective on SPARC Register Windows">
+	<meta property="og:description" content="As I work on moss and research modern processor design patterns and techniques, I am also looking for patterns and techniques from the past that, for one reason or another, have not persisted into our modern machines. While on a run this week, I was listening to an old Oxide and Friends episode where Bryan, Adam, and crew were reminiscing on the SPARC instruction set architecture (ISA). SPARC is a reduced instruction set computer (RISC) architecture originally developed by Sun Microsystems, with the first machine, the SPARCstation1 (a.k.a. Sun 4/60, a.k.a Campus), being delivered in 1987. It was heavily influenced by the early RISC designs from David Patterson and team at Berkeley in the 1970s and 1980s, which is the same lineage from which RISC-V has evolved. Given the decision to base moss on the RISC-V RV64I ISA, I was interested to learn more about the history and finer details of SPARC.">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2023-08-21T00:10:34-06:00">
+		<meta property="article:modified_time" content="2023-08-21T00:10:34-06:00">
+		<meta property="og:image" content="https://danielmangum.com/images/twitter-card.png">
 
 
 
@@ -34,12 +62,14 @@
 <link rel="canonical" href="https://danielmangum.com/posts/retrospective-sparc-register-windows/">
 
 
-<link rel="preload" href="https://danielmangum.com/fonts/forkawesome-webfont.woff2?v=1.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.36f76aaf39a14ecf5c3a3c6250dcaf06c238b3d8365d17d646f95cb1874e852b.css" integrity="sha256-NvdqrzmhTs9cOjxiUNyvBsI4s9g2XRfWRvlcsYdOhSs=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.99567d92fecf5fea9cb7334988cf143f47317b7af46c0b00d9d2f887406436ff.css" integrity="sha256-mVZ9kv7PX&#43;qctzNJiM8UP0cxe3r0bAsA2dL4h0BkNv8=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -49,7 +79,7 @@
   
     
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.216e36d3eaf6f4cdfd67dc1200c49a8169e6478102977b3e9ac51a064c57054c.css" integrity="sha256-IW420&#43;r29M39Z9wSAMSagWnmR4ECl3s&#43;msUaBkxXBUw=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.18009bfd4d743e18b114540e52f4779776386464bc365c00d3717af96f8936b2.css" integrity="sha256-GACb/U10PhixFFQOUvR3l3Y4ZGS8NlwA03F6&#43;W&#43;JNrI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -57,13 +87,14 @@
  
   
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.7eb906735c986306997653e3c0f049b4c53e1ab1f240f25728f2c1c67d31cd61.css" integrity="sha256-frkGc1yYYwaZdlPjwPBJtMU&#43;GrHyQPJXKPLBxn0xzWE=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.0a323dfbe34c80271fad4482c4dfdc3cf4cfba74fb483668b41b610b2319f58a.css" integrity="sha256-CjI9&#43;&#43;NMgCcfrUSCxN/cPPTPunT7SDZotBthCyMZ9Yo=" crossorigin="anonymous" media="screen" />
   
 
 
 
 
 
+<link rel="icon" type="image/svg+xml" href="https://danielmangum.com/images/favicon.svg" sizes="any">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-16x16.png" sizes="16x16">
 
@@ -76,13 +107,12 @@
 
 
 
-<meta name="generator" content="Hugo 0.111.3">
 
 
 
 
 
-  </head>
+</head>
 
 
 
@@ -93,7 +123,7 @@
   
 <div class="float-container">
     <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
     </a>
 </div>
 
@@ -101,31 +131,50 @@
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
+    
     <a class="navigation-title" href="https://danielmangum.com/">
       Daniel Mangum
     </a>
     
+    
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa fa-bars fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
       <ul class="navigation-list">
         
+        
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/categories/risc-v-bytes/">[RISC-V Bytes]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/categories/risc-v-bytes/">
+                [RISC-V Bytes]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/risc-v-tips/">[RISC-V Tips]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/risc-v-tips/">
+                [RISC-V Tips]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/posts/">[Blog]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/posts/">
+                [Blog]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/about/">[About]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/about/">
+                [About]
+	            </a>
             </li>
           
         
@@ -151,24 +200,27 @@
         <div class="post-meta">
           <div class="date">
             <span class="posted-on">
-              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2023-08-21T00:10:34-06:00">
                 August 21, 2023
               </time>
             </span>
             <span class="reading-time">
-              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
               17-minute read
             </span>
           </div>
           
           <div class="categories">
-  <i class="fa fa-folder" aria-hidden="true"></i>
-    <a href="https://danielmangum.com/categories/moss/">moss</a></div>
+  <i class="fa-solid fa-folder" aria-hidden="true"></i>
+    <a href="https://danielmangum.com/categories/moss/">Moss</a></div>
 
           
         </div>
       </header>
+
+      
+
 
       <div class="post-content">
         
@@ -181,33 +233,33 @@
     alt="moss-sparc-reg-win-0"
   />
 </div>
-<p>As I work on <a href="https://github.com/mosscomp/moss"><code>moss</code></a> and research modern
+<p>As I work on <a href="https://github.com/mosscomp/moss"  class="external-link" target="_blank" rel="noopener"><code>moss</code></a> and research modern
 processor design patterns and techniques, I am also looking for patterns and
 techniques from the past that, for one reason or another, have not persisted
 into our modern machines. While on a run this week, I was listening to an old
-<a href="https://oxide.computer/podcasts/oxide-and-friends/838550">Oxide and Friends
+<a href="https://oxide.computer/podcasts/oxide-and-friends/838550"  class="external-link" target="_blank" rel="noopener">Oxide and Friends
 episode</a> where Bryan,
 Adam, and crew were reminiscing on the
-<a href="https://en.wikipedia.org/wiki/SPARC">SPARC</a> instruction set architecture (ISA).
+<a href="https://en.wikipedia.org/wiki/SPARC"  class="external-link" target="_blank" rel="noopener">SPARC</a> instruction set architecture (ISA).
 SPARC is a reduced instruction set computer (RISC) architecture originally
-developed by <a href="https://en.wikipedia.org/wiki/Sun_Microsystems">Sun Microsystems</a>,
+developed by <a href="https://en.wikipedia.org/wiki/Sun_Microsystems"  class="external-link" target="_blank" rel="noopener">Sun Microsystems</a>,
 with the first machine, the
-<a href="https://en.wikipedia.org/wiki/SPARCstation_1">SPARCstation1</a> (a.k.a. Sun 4/60,
+<a href="https://en.wikipedia.org/wiki/SPARCstation_1"  class="external-link" target="_blank" rel="noopener">SPARCstation1</a> (a.k.a. Sun 4/60,
 a.k.a Campus), being delivered in 1987. It was heavily influenced by the early
-RISC designs from <a href="https://en.wikipedia.org/wiki/David_Patterson_(computer_scientist)">David
+RISC designs from <a href="https://en.wikipedia.org/wiki/David_Patterson_%28computer_scientist%29"  class="external-link" target="_blank" rel="noopener">David
 Patterson</a>
 and team at Berkeley in the 1970s and 1980s, which is the same lineage from
-which <a href="https://riscv.org/">RISC-V</a> has evolved. Given the
-<a href="https://danielmangum.com/posts/why-create-new-isa/">decision</a> to base <code>moss</code> on
+which <a href="https://riscv.org/"  class="external-link" target="_blank" rel="noopener">RISC-V</a> has evolved. Given the
+<a href="https://danielmangum.com/posts/why-create-new-isa/"  class="external-link" target="_blank" rel="noopener">decision</a> to base <code>moss</code> on
 the RISC-V <code>RV64I</code> ISA, I was interested to learn more about the history and
 finer details of SPARC.</p>
 <p>The episode discusses a number of interesting attributes of the architecture, as
-well as <a href="https://www.filibeto.org/sun/lib/hardware/enterprise_4500/BP_Ecache_10-16-01.pdf">some issues in specific
+well as <a href="https://www.filibeto.org/sun/lib/hardware/enterprise_4500/BP_Ecache_10-16-01.pdf"  class="external-link" target="_blank" rel="noopener">some issues in specific
 implementations</a>,
-but one in particular stuck out to me: <a href="https://en.wikipedia.org/wiki/Register_window">register
+but one in particular stuck out to me: <a href="https://en.wikipedia.org/wiki/Register_window"  class="external-link" target="_blank" rel="noopener">register
 windows</a>. As it turns out,
 register windows were not an innovation of SPARC, but rather a feature inherited
-from those early Berkeley RISC designs. In fact, the very first design, <a href="https://dl.acm.org/doi/pdf/10.1145/285930.285981">RISC
+from those early Berkeley RISC designs. In fact, the very first design, <a href="https://dl.acm.org/doi/pdf/10.1145/285930.285981"  class="external-link" target="_blank" rel="noopener">RISC
 I</a>, describes register windows
 as a prominent component of making the simplified processor design feasible for
 legitimate computation.</p>
@@ -224,15 +276,15 @@ set VLSI computer. (Page 217)</em></p>
 <h2 id="conventions-for-register-use">
   Conventions for Register Use
   <a class="heading-link" href="#conventions-for-register-use">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
-<p>I have previously written about <a href="https://danielmangum.com/posts/risc-v-bytes-caller-callee-registers/">how RISC-V uses
+<p>I have previously written about <a href="https://danielmangum.com/posts/risc-v-bytes-caller-callee-registers/"  class="external-link" target="_blank" rel="noopener">how RISC-V uses
 registers</a>,
-as well as <a href="https://danielmangum.com/posts/risc-v-bytes-passing-on-the-stack/">what happens when we run out of
+as well as <a href="https://danielmangum.com/posts/risc-v-bytes-passing-on-the-stack/"  class="external-link" target="_blank" rel="noopener">what happens when we run out of
 registers</a>.
-Additionally, we <a href="https://danielmangum.com/posts/single-cycle-rv64-register-file/">recently
+Additionally, we <a href="https://danielmangum.com/posts/single-cycle-rv64-register-file/"  class="external-link" target="_blank" rel="noopener">recently
 explored</a> the
 Verilog implementation of the <code>moss</code> register file. As a brief recap, registers
 are the fastest memory available to a processor, and thus the most desirable
@@ -249,21 +301,21 @@ after control returns from the callee procedure. Registers in this group are
 referred to as <strong>caller-saved</strong> while those that must be restored are referred
 to as <strong>callee-saved</strong> Additionally, both the caller and callee procedures need
 to know what registers are used for passing arguments, and which are used for
-returning them. The <a href="https://danielmangum.com/posts/risc-v-bytes-caller-callee-registers/#defining-terms">table in this
+returning them. The <a href="https://danielmangum.com/posts/risc-v-bytes-caller-callee-registers/#defining-terms"  class="external-link" target="_blank" rel="noopener">table in this
 post</a>
 outlines which of the 32 GPRs in RISC-V are preserved across calls and which are
 not.</p>
 <h2 id="a-history-of-register-windows">
   A History of Register Windows
   <a class="heading-link" href="#a-history-of-register-windows">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>One of the key insights in the development of the RISC architecture was the fact
 that the performance of a processor could be improved by supporting a small set
 of instructions that could be executed quickly and executing more of them. We
-have <a href="https://danielmangum.com/posts/single-cycle-multicycle-processor-performance/">previously
+have <a href="https://danielmangum.com/posts/single-cycle-multicycle-processor-performance/"  class="external-link" target="_blank" rel="noopener">previously
 discussed</a>
 the CPU performance equation, which includes the number of instructions required
 to define a program in the numerator (<strong>Instruction Count</strong>), meaning that, as
@@ -290,18 +342,18 @@ set VLSI computer. (Page 218)</em></p>
 <p>With this being the case, they asked the logical question: how could we
 eliminate some of this overhead? Interestingly, they were not the first to ask
 this question. Their paper sites two contemporaries when introducing register
-windows. The first is a lecture from <a href="https://www.linkedin.com/in/forest-baskett-a5813413/">Forest
+windows. The first is a lecture from <a href="https://www.linkedin.com/in/forest-baskett-a5813413/"  class="external-link" target="_blank" rel="noopener">Forest
 Baskett</a> in 1978, which
 appears to have been lost to the sands of time. However, Baskett has had quite
-the illustrious career, founding the Western Research Laboratory at <a href="https://en.wikipedia.org/wiki/Digital_Equipment_Corporation">Digital
+the illustrious career, founding the Western Research Laboratory at <a href="https://en.wikipedia.org/wiki/Digital_Equipment_Corporation"  class="external-link" target="_blank" rel="noopener">Digital
 Equipment Corporation
 (DEC)</a> and serving
-as CTO at <a href="https://en.wikipedia.org/wiki/Silicon_Graphics">Silicon Graphics, Inc.
+as CTO at <a href="https://en.wikipedia.org/wiki/Silicon_Graphics"  class="external-link" target="_blank" rel="noopener">Silicon Graphics, Inc.
 (SGI)</a>, two companies that have
 been well chronicled in computing lore.</p>
-<p>I feared the same fate for the second citation, but was able to find <a href="https://www.linkedin.com/in/richard-sites-50a31a7b/details/experience/">Richard L.
+<p>I feared the same fate for the second citation, but was able to find <a href="https://www.linkedin.com/in/richard-sites-50a31a7b/details/experience/"  class="external-link" target="_blank" rel="noopener">Richard L.
 Sites</a>’
-paper <a href="https://caltechconf.library.caltech.edu/200/1/RichardLSites.pdf">How to Use 1,000
+paper <a href="https://caltechconf.library.caltech.edu/200/1/RichardLSites.pdf"  class="external-link" target="_blank" rel="noopener">How to Use 1,000
 Registers</a>. Not
 to be outdone, Sites also had quite the career as a professor at UC San Diego
 and engineer at DEC, Adobe, and Google. In his paper, he makes an astute
@@ -366,12 +418,12 @@ one procedure could access data in registers that were outside of its window.</p
 <h2 id="sparc-register-windows">
   SPARC Register Windows
   <a class="heading-link" href="#sparc-register-windows">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>Register windows are mentioned as the first attribute of the SPARC ISA in the
-<a href="https://sparc.org/technical-documents/#V8">v8 architecture manual</a>. In fact,
+<a href="https://sparc.org/technical-documents/#V8"  class="external-link" target="_blank" rel="noopener">v8 architecture manual</a>. In fact,
 the authors pay homage to the RISC I &amp; II designs explicitly.</p>
 <blockquote>
 <p>&ldquo;SPARC, formulated at Sun Microsystems in 1985, is based on the RISC I &amp; II
@@ -412,14 +464,14 @@ software considerations (Appendix D, Page 203).</p>
 <h2 id="exploring-register-windows">
   Exploring Register Windows
   <a class="heading-link" href="#exploring-register-windows">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>To make the use of register windows more concrete, we can craft a minimal
 example. The following program does not perform any computation of value, but
 stepping through it illustrates how a given procedure sees its register window.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span><span style="color:#007f7f">.section</span> .text
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span><span style="color:#007f7f">.section</span> .text
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>main:
 </span></span><span style="display:flex;"><span>	set <span style="color:#ff0;font-weight:bold">10</span>, %o1
@@ -440,22 +492,22 @@ stepping through it illustrates how a given procedure sees its register window.<
 </span></span><span style="display:flex;"><span>	retl
 </span></span><span style="display:flex;"><span>	nop
 </span></span></code></pre></div><p>Use the following commands to assemble and link the executable.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>sparc-elf-as main.S
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>sparc-elf-ld a.out -o main
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>sparc-elf-as main.S
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>sparc-elf-ld a.out -o main
 </span></span></code></pre></div><p>We can utilize the QEMU SPARC 32-bit userspace emulator to run the program on a
 non-SPARC host. Specifying <code>-g 1234</code> will cause QEMU to start its GDB server,
 which will allow us to step through the program.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>qemu-sparc-static -g 1234 test
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>qemu-sparc-static -g 1234 test
 </span></span></code></pre></div><p>With QEMU running, start GDB and connect it to the QEMU remote.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>sparc-elf-gdb main -ex &#34;target remote :1234&#34;
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>sparc-elf-gdb main -ex &#34;target remote :1234&#34;
 </span></span></code></pre></div><p>Three registers will be of interest to us: the program counter (<code>pc</code>), output
 register 1 (<code>o1</code>), and input register 1 (<code>i1</code>). We can make GDB print these on
 every step with the following commands.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>display /i $pc
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>display /i $pc
 </span></span><span style="display:flex;"><span>display $o1
 </span></span><span style="display:flex;"><span>display $i1
 </span></span></code></pre></div><p>We can view the state of all registers prior to starting with <code>info registers</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>(gdb) info registers
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>(gdb) info registers
 </span></span><span style="display:flex;"><span>g0             0x0                 0
 </span></span><span style="display:flex;"><span>g1             0x0                 0
 </span></span><span style="display:flex;"><span>g2             0x0                 0
@@ -497,7 +549,7 @@ every step with the following commands.</p>
 </span></span><span style="display:flex;"><span>fsr            0x0                 [ ]
 </span></span><span style="display:flex;"><span>csr            0x0                 0
 </span></span></code></pre></div><p>Let’s step through the first few instructions.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>1: x/i $pc
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>1: x/i $pc
 </span></span><span style="display:flex;"><span>=&gt; 0x10054 &lt;main&gt;:	mov  0xa, %o1
 </span></span><span style="display:flex;"><span>2: $o1 = 0
 </span></span><span style="display:flex;"><span>3: $i1 = 0
@@ -534,7 +586,7 @@ machines. We’ll explore more when I am working on pipelining in <code>moss</co
 register (<code>o1</code>), then jump to the first subroutine (<code>sub1</code>). Notably, jumping to
 <code>sub1</code> did not change the value of <code>o1</code> as it is still seeing the same register
 window. However, executing <code>save</code> illustrates a shift to the next window.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>(gdb) si
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>(gdb) si
 </span></span><span style="display:flex;"><span>0x00010068 in sub1 ()
 </span></span><span style="display:flex;"><span>1: x/i $pc
 </span></span><span style="display:flex;"><span>=&gt; 0x10068 &lt;sub1+4&gt;:	mov  0x14, %o1
@@ -556,7 +608,7 @@ would now reside in the input register (<code>i7</code>) of the current procedur
 delay slot instruction that follows the <code>call</code> location but was executed prior
 to transfer of control.</p>
 </blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>(gdb) si
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>(gdb) si
 </span></span><span style="display:flex;"><span>0x0001006c in sub1 ()
 </span></span><span style="display:flex;"><span>1: x/i $pc
 </span></span><span style="display:flex;"><span>=&gt; 0x1006c &lt;sub1+8&gt;:	call  0x1007c &lt;sub2&gt;
@@ -603,7 +655,7 @@ to transfer of control.</p>
 </span></span></code></pre></div><p>However, when we return back to <code>sub1</code>, we need to restore the previous register
 window before transferring control back to <code>main</code>. This is accomplished with the
 <code>restore</code> instruction.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>(gdb) si
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>(gdb) si
 </span></span><span style="display:flex;"><span>0x00010078 in sub1 ()
 </span></span><span style="display:flex;"><span>1: x/i $pc
 </span></span><span style="display:flex;"><span>=&gt; 0x10078 &lt;sub1+20&gt;:	restore 
@@ -622,7 +674,7 @@ should provide you with a starting point to dig deeper.</p>
 <h2 id="why-we-dont-use-register-windows">
   Why We Don’t Use Register Windows
   <a class="heading-link" href="#why-we-dont-use-register-windows">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -633,8 +685,8 @@ register windows are provided. A few examples are referenced below.</p>
 <p>“It is just too hard to deal with the interrupts, and the spilling, and
 predicting performance.”</p>
 </blockquote>
-<p><em>- <a href="https://www.linkedin.com/in/tom-lyon-b1642265/">Tom Lyon</a> on the
-<a href="https://youtu.be/79NNXn5Kr90?t=531">aforementioned Oxide and Friends episode</a>.</em></p>
+<p><em>- <a href="https://www.linkedin.com/in/tom-lyon-b1642265/"  class="external-link" target="_blank" rel="noopener">Tom Lyon</a> on the
+<a href="https://youtu.be/79NNXn5Kr90?t=531"  class="external-link" target="_blank" rel="noopener">aforementioned Oxide and Friends episode</a>.</em></p>
 <blockquote>
 <p>“The register windows overlap partially, thus the out registers become renamed
 by SAVE to become the in registers of the called procedure. Thus, the memory
@@ -650,8 +702,8 @@ Sparc processors such as the SuperSparc, although more recent implementations
 have dealt effectively with the obstacles. Register windows is now part of the
 compatibility legacy and not easily removed from the architecture.)”</p>
 </blockquote>
-<p><em>- <a href="https://cseweb.ucsd.edu/~gbournou/">Garo Bournoutian</a>, University of
-California, San Diego. <a href="https://cseweb.ucsd.edu/~gbournou/CSE131/sparcstack.html">Understanding stacks and registers in the Sparc
+<p><em>- <a href="https://cseweb.ucsd.edu/~gbournou/"  class="external-link" target="_blank" rel="noopener">Garo Bournoutian</a>, University of
+California, San Diego. <a href="https://cseweb.ucsd.edu/~gbournou/CSE131/sparcstack.html"  class="external-link" target="_blank" rel="noopener">Understanding stacks and registers in the Sparc
 architecture(s)</a>.</em></p>
 <blockquote>
 <p>“Although this idea seems great at first, there are a few disadvantages to
@@ -663,7 +715,7 @@ predict when the registers will overflow, performance analysis can be
 difficult. Also, hardware engineering becomes more difficult to implement the
 large amount of physical registers and multiplexers.”</p>
 </blockquote>
-<p><em>- Saunders Roesser, James Madison University. <a href="https://users.cs.jmu.edu/abzugcx/Public/Computer-Architecture/Term-Projects/">Interesting Points of the SPARC
+<p><em>- Saunders Roesser, James Madison University. <a href="https://users.cs.jmu.edu/abzugcx/Public/Computer-Architecture/Term-Projects/"  class="external-link" target="_blank" rel="noopener">Interesting Points of the SPARC
 Processor</a>.</em></p>
 <p>To summarize some of the consistent themes from these sources, there seems to be
 three primary issues with the design of register windows.</p>
@@ -717,6 +769,10 @@ a path forward.</p>
         
         
         
+        
+        
+        
+        
       </footer>
     </article>
 
@@ -733,7 +789,7 @@ a path forward.</p>
      Daniel Mangum 
     ·
     
-    Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>
@@ -744,24 +800,34 @@ a path forward.</p>
 
   
   
-  <script src="https://danielmangum.com/js/coder.min.27afce394fb6284f521b3fbc9f6a8326342333c3092267f3944d770489876fed.js" integrity="sha256-J6/OOU&#43;2KE9SGz&#43;8n2qDJjQjM8MJImfzlE13BImHb&#43;0="></script>
+  <script src="https://danielmangum.com/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
   
 
   
 
   
-<script type="application/javascript">
-var doNotTrack = false;
-if (!doNotTrack) {
-	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-	ga('create', 'UA-116820283-1', 'auto');
-	
-	ga('send', 'pageview');
-}
-</script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 

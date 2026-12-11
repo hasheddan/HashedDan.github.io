@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>
+
+<head>
+  <title>
   Uppercase .S vs Lowercase .s File Extensions in GAS Syntax Assembly · Daniel Mangum
 </title>
-    <meta charset="utf-8">
+  <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 
@@ -13,23 +14,28 @@
 
 <meta name="author" content="Daniel Mangum">
 <meta name="description" content="If you have ever written assembly for the GNU Assembler (GAS), you may have noticed that files sometimes have an .S extension and sometimes .s. This is not a meaningless distinction, and you could have a frustrating time if you accidentally use the wrong one.
-The uppercase .S indicates that the file contents should be run through the preprocessor, while the lowercase .s indicates that the file contents should be assembled directly.">
+The uppercase .S indicates that the file contents should be run through the preprocessor, while the lowercase .s indicates that the file contents should be assembled directly. Let&rsquo;s take a look at an example in x86 assembly.">
 <meta name="keywords" content="blog,developer,personal">
 
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png"/>
 
-<meta name="twitter:title" content="Uppercase .S vs Lowercase .s File Extensions in GAS Syntax Assembly"/>
-<meta name="twitter:description" content="If you have ever written assembly for the GNU Assembler (GAS), you may have noticed that files sometimes have an .S extension and sometimes .s. This is not a meaningless distinction, and you could have a frustrating time if you accidentally use the wrong one.
-The uppercase .S indicates that the file contents should be run through the preprocessor, while the lowercase .s indicates that the file contents should be assembled directly."/>
 
-<meta property="og:title" content="Uppercase .S vs Lowercase .s File Extensions in GAS Syntax Assembly" />
-<meta property="og:description" content="If you have ever written assembly for the GNU Assembler (GAS), you may have noticed that files sometimes have an .S extension and sometimes .s. This is not a meaningless distinction, and you could have a frustrating time if you accidentally use the wrong one.
-The uppercase .S indicates that the file contents should be run through the preprocessor, while the lowercase .s indicates that the file contents should be assembled directly." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://danielmangum.com/posts/upper-v-lower-extensions-assembly/" /><meta property="og:image" content="https://danielmangum.com/images/twitter-card.png"/><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2020-10-18T18:51:26-05:00" />
-<meta property="article:modified_time" content="2020-10-18T18:51:26-05:00" />
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png">
+	<meta name="twitter:title" content="Uppercase .S vs Lowercase .s File Extensions in GAS Syntax Assembly">
+	<meta name="twitter:description" content="If you have ever written assembly for the GNU Assembler (GAS), you may have noticed that files sometimes have an .S extension and sometimes .s. This is not a meaningless distinction, and you could have a frustrating time if you accidentally use the wrong one.
+The uppercase .S indicates that the file contents should be run through the preprocessor, while the lowercase .s indicates that the file contents should be assembled directly. Let’s take a look at an example in x86 assembly.">
+
+<meta property="og:url" content="https://danielmangum.com/posts/upper-v-lower-extensions-assembly/">
+	<meta property="og:site_name" content="Daniel Mangum">
+	<meta property="og:title" content="Uppercase .S vs Lowercase .s File Extensions in GAS Syntax Assembly">
+	<meta property="og:description" content="If you have ever written assembly for the GNU Assembler (GAS), you may have noticed that files sometimes have an .S extension and sometimes .s. This is not a meaningless distinction, and you could have a frustrating time if you accidentally use the wrong one.
+The uppercase .S indicates that the file contents should be run through the preprocessor, while the lowercase .s indicates that the file contents should be assembled directly. Let’s take a look at an example in x86 assembly.">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2020-10-18T18:51:26-05:00">
+		<meta property="article:modified_time" content="2020-10-18T18:51:26-05:00">
+		<meta property="og:image" content="https://danielmangum.com/images/twitter-card.png">
 
 
 
@@ -37,12 +43,14 @@ The uppercase .S indicates that the file contents should be run through the prep
 <link rel="canonical" href="https://danielmangum.com/posts/upper-v-lower-extensions-assembly/">
 
 
-<link rel="preload" href="https://danielmangum.com/fonts/forkawesome-webfont.woff2?v=1.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.36f76aaf39a14ecf5c3a3c6250dcaf06c238b3d8365d17d646f95cb1874e852b.css" integrity="sha256-NvdqrzmhTs9cOjxiUNyvBsI4s9g2XRfWRvlcsYdOhSs=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.99567d92fecf5fea9cb7334988cf143f47317b7af46c0b00d9d2f887406436ff.css" integrity="sha256-mVZ9kv7PX&#43;qctzNJiM8UP0cxe3r0bAsA2dL4h0BkNv8=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -52,7 +60,7 @@ The uppercase .S indicates that the file contents should be run through the prep
   
     
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.216e36d3eaf6f4cdfd67dc1200c49a8169e6478102977b3e9ac51a064c57054c.css" integrity="sha256-IW420&#43;r29M39Z9wSAMSagWnmR4ECl3s&#43;msUaBkxXBUw=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.18009bfd4d743e18b114540e52f4779776386464bc365c00d3717af96f8936b2.css" integrity="sha256-GACb/U10PhixFFQOUvR3l3Y4ZGS8NlwA03F6&#43;W&#43;JNrI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -60,13 +68,14 @@ The uppercase .S indicates that the file contents should be run through the prep
  
   
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.7eb906735c986306997653e3c0f049b4c53e1ab1f240f25728f2c1c67d31cd61.css" integrity="sha256-frkGc1yYYwaZdlPjwPBJtMU&#43;GrHyQPJXKPLBxn0xzWE=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.0a323dfbe34c80271fad4482c4dfdc3cf4cfba74fb483668b41b610b2319f58a.css" integrity="sha256-CjI9&#43;&#43;NMgCcfrUSCxN/cPPTPunT7SDZotBthCyMZ9Yo=" crossorigin="anonymous" media="screen" />
   
 
 
 
 
 
+<link rel="icon" type="image/svg+xml" href="https://danielmangum.com/images/favicon.svg" sizes="any">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-16x16.png" sizes="16x16">
 
@@ -79,13 +88,12 @@ The uppercase .S indicates that the file contents should be run through the prep
 
 
 
-<meta name="generator" content="Hugo 0.111.3">
 
 
 
 
 
-  </head>
+</head>
 
 
 
@@ -96,7 +104,7 @@ The uppercase .S indicates that the file contents should be run through the prep
   
 <div class="float-container">
     <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
     </a>
 </div>
 
@@ -104,31 +112,50 @@ The uppercase .S indicates that the file contents should be run through the prep
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
+    
     <a class="navigation-title" href="https://danielmangum.com/">
       Daniel Mangum
     </a>
     
+    
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa fa-bars fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
       <ul class="navigation-list">
         
+        
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/categories/risc-v-bytes/">[RISC-V Bytes]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/categories/risc-v-bytes/">
+                [RISC-V Bytes]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/risc-v-tips/">[RISC-V Tips]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/risc-v-tips/">
+                [RISC-V Tips]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/posts/">[Blog]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/posts/">
+                [Blog]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/about/">[About]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/about/">
+                [About]
+	            </a>
             </li>
           
         
@@ -154,13 +181,13 @@ The uppercase .S indicates that the file contents should be run through the prep
         <div class="post-meta">
           <div class="date">
             <span class="posted-on">
-              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2020-10-18T18:51:26-05:00">
                 October 18, 2020
               </time>
             </span>
             <span class="reading-time">
-              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
               3-minute read
             </span>
           </div>
@@ -170,15 +197,18 @@ The uppercase .S indicates that the file contents should be run through the prep
         </div>
       </header>
 
+      
+
+
       <div class="post-content">
         
-        <p>If you have ever written assembly for the <a href="https://en.wikipedia.org/wiki/GNU_Assembler">GNU Assembler (GAS)</a>, you may have noticed that files sometimes have an <code>.S</code> extension and sometimes <code>.s</code>. This is not a meaningless distinction, and you could have a frustrating time if you accidentally use the wrong one.</p>
+        <p>If you have ever written assembly for the <a href="https://en.wikipedia.org/wiki/GNU_Assembler"  class="external-link" target="_blank" rel="noopener">GNU Assembler (GAS)</a>, you may have noticed that files sometimes have an <code>.S</code> extension and sometimes <code>.s</code>. This is not a meaningless distinction, and you could have a frustrating time if you accidentally use the wrong one.</p>
 <p>The uppercase <code>.S</code> indicates that the file contents should be run through the preprocessor, while the lowercase <code>.s</code> indicates that the file contents should be assembled directly. Let&rsquo;s take a look at an example in x86 assembly.</p>
 <blockquote>
-<p>Note: GAS uses AT&amp;T syntax by default for <a href="http://web.mit.edu/rhel-doc/3/rhel-as-en-3/i386-syntax.html">x86 assembly</a>, which is what we use below. You can instruct the assembler to use Intel syntax with the <code>.intel_syntax</code> directive.</p>
+<p>Note: GAS uses AT&amp;T syntax by default for <a href="http://web.mit.edu/rhel-doc/3/rhel-as-en-3/i386-syntax.html"  class="external-link" target="_blank" rel="noopener">x86 assembly</a>, which is what we use below. You can instruct the assembler to use Intel syntax with the <code>.intel_syntax</code> directive.</p>
 </blockquote>
 <p><code>lowercase.s</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>.global _start
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>.global _start
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>.text
 </span></span><span style="display:flex;"><span>_start:
@@ -194,49 +224,49 @@ The uppercase .S indicates that the file contents should be run through the prep
 </span></span><span style="display:flex;"><span>message:
 </span></span><span style="display:flex;"><span>    .ascii  &#34;lowercase\n&#34;
 </span></span></code></pre></div><blockquote>
-<p>What does this program do? It is a basic &ldquo;Hello World&rdquo; x86 assembly program. The first section of <code>_start</code> is calling the <code>write</code> <a href="https://filippo.io/linux-syscall-table/">Linux syscall</a> by loading the syscall number (<code>$1</code>) into the 64-bit general purpose accumulator register (<code>%rax</code>), the first argument to the syscall (<code>$1</code>) into the destination index register (<code>%rdi</code>), our <code>.ascii</code> text into the source index register (<code>%rsi</code>), and finally the length of our message into the data register (<code>%rdx</code>). Then, we invoke the syscall. The subsequent section does a similar step, but this time with the <code>exit</code> syscall (<code>$60</code>) and the xor of <code>%rdi</code> with itself (which will always be <code>0</code>) to let the system know we exited successfully.</p>
+<p>What does this program do? It is a basic &ldquo;Hello World&rdquo; x86 assembly program. The first section of <code>_start</code> is calling the <code>write</code> <a href="https://filippo.io/linux-syscall-table/"  class="external-link" target="_blank" rel="noopener">Linux syscall</a> by loading the syscall number (<code>$1</code>) into the 64-bit general purpose accumulator register (<code>%rax</code>), the first argument to the syscall (<code>$1</code>) into the destination index register (<code>%rdi</code>), our <code>.ascii</code> text into the source index register (<code>%rsi</code>), and finally the length of our message into the data register (<code>%rdx</code>). Then, we invoke the syscall. The subsequent section does a similar step, but this time with the <code>exit</code> syscall (<code>$60</code>) and the xor of <code>%rdi</code> with itself (which will always be <code>0</code>) to let the system know we exited successfully.</p>
 </blockquote>
 <p>We can assemble, link, and run this program with the following commands:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>gcc -c lowercase.s &amp;&amp; ld lowercase.o &amp;&amp; ./a.out
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>gcc -c lowercase.s &amp;&amp; ld lowercase.o &amp;&amp; ./a.out
 </span></span></code></pre></div><p>Output:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>lowercase
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>lowercase
 </span></span></code></pre></div><p>We didn&rsquo;t use any C preprocessor directives, so this worked as expected. Let&rsquo;s look at a variation of this program, this time with the uppercase <code>.S</code> extension.</p>
 <p><code>uppercase.S</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>#define UPPER
-</span></span><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#0f0;font-weight:bold">#define UPPER
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>.global _start
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>.text
 </span></span><span style="display:flex;"><span>_start:
-</span></span><span style="display:flex;"><span>    mov     $1, %rax
-</span></span><span style="display:flex;"><span>    mov     $1, %rdi
-</span></span><span style="display:flex;"><span>    mov     $message, %rsi
-</span></span><span style="display:flex;"><span>    mov     $10, %rdx
+</span></span><span style="display:flex;"><span>    mov     <span style="color:#f00">$</span><span style="color:#ff0;font-weight:bold">1</span>, %rax
+</span></span><span style="display:flex;"><span>    mov     <span style="color:#f00">$</span><span style="color:#ff0;font-weight:bold">1</span>, %rdi
+</span></span><span style="display:flex;"><span>    mov     <span style="color:#f00">$</span>message, %rsi
+</span></span><span style="display:flex;"><span>    mov     <span style="color:#f00">$</span><span style="color:#ff0;font-weight:bold">10</span>, %rdx
 </span></span><span style="display:flex;"><span>    syscall
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>    mov     $60, %rax
+</span></span><span style="display:flex;"><span>    mov     <span style="color:#f00">$</span><span style="color:#ff0;font-weight:bold">60</span>, %rax
 </span></span><span style="display:flex;"><span>    xor     %rdi, %rdi
 </span></span><span style="display:flex;"><span>    syscall
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>message:
-</span></span><span style="display:flex;"><span>#ifdef UPPER
-</span></span><span style="display:flex;"><span>    .ascii  &#34;uppercase\n&#34;
-</span></span><span style="display:flex;"><span>#else
-</span></span><span style="display:flex;"><span>    .ascii  &#34;lowercase\n&#34;
-</span></span><span style="display:flex;"><span>#endif
-</span></span></code></pre></div><p>Now we have defined <code>UPPER</code> and added conditional behavior based on it being defined. Let&rsquo;s run this it and see what happens:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>gcc -c uppercase.S &amp;&amp; ld uppercase.o &amp;&amp; ./a.out
+</span></span><span style="display:flex;"><span><span style="color:#0f0;font-weight:bold">#ifdef UPPER
+</span></span></span><span style="display:flex;"><span>    .ascii  <span style="color:#0ff;font-weight:bold">&#34;uppercase</span><span style="color:#0ff;font-weight:bold">\n</span><span style="color:#0ff;font-weight:bold">&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#0f0;font-weight:bold">#else
+</span></span></span><span style="display:flex;"><span>    .ascii  <span style="color:#0ff;font-weight:bold">&#34;lowercase</span><span style="color:#0ff;font-weight:bold">\n</span><span style="color:#0ff;font-weight:bold">&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#0f0;font-weight:bold">#endif
+</span></span></span></code></pre></div><p>Now we have defined <code>UPPER</code> and added conditional behavior based on it being defined. Let&rsquo;s run this it and see what happens:</p>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>gcc -c uppercase.S &amp;&amp; ld uppercase.o &amp;&amp; ./a.out
 </span></span></code></pre></div><p>Output:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>uppercase
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>uppercase
 </span></span></code></pre></div><p>Now remove the <code>#define UPPER</code> directive and run again.</p>
 <p>Output:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>lowercase
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>lowercase
 </span></span></code></pre></div><p>Lastly, let&rsquo;s change the file name from <code>uppercase.S</code> to <code>uppercase.s</code> and try to execute it.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>gcc -c uppercase.s &amp;&amp; ld uppercase.o &amp;&amp; ./a.out
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>gcc -c uppercase.s &amp;&amp; ld uppercase.o &amp;&amp; ./a.out
 </span></span></code></pre></div><p>Output:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>uppercase
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>uppercase
 </span></span></code></pre></div><p>Though we don&rsquo;t have <code>#define UPPER</code> in the program, we still get the <code>uppercase</code> output because our program did not go through the preprocessor, so directives were not honored and the first <code>.message</code> declaration was used.</p>
-<p>Send me a message <a href="https://twitter.com/hasheddan">@hasheddan</a> on Twitter for any questions or comments!</p>
+<p>Send me a message <a href="https://twitter.com/hasheddan"  class="external-link" target="_blank" rel="noopener">@hasheddan</a> on Twitter for any questions or comments!</p>
 
       </div>
 
@@ -245,6 +275,10 @@ The uppercase .S indicates that the file contents should be run through the prep
         
 
 
+        
+        
+        
+        
         
         
         
@@ -264,7 +298,7 @@ The uppercase .S indicates that the file contents should be run through the prep
      Daniel Mangum 
     ·
     
-    Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>
@@ -275,24 +309,34 @@ The uppercase .S indicates that the file contents should be run through the prep
 
   
   
-  <script src="https://danielmangum.com/js/coder.min.27afce394fb6284f521b3fbc9f6a8326342333c3092267f3944d770489876fed.js" integrity="sha256-J6/OOU&#43;2KE9SGz&#43;8n2qDJjQjM8MJImfzlE13BImHb&#43;0="></script>
+  <script src="https://danielmangum.com/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
   
 
   
 
   
-<script type="application/javascript">
-var doNotTrack = false;
-if (!doNotTrack) {
-	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-	ga('create', 'UA-116820283-1', 'auto');
-	
-	ga('send', 'pageview');
-}
-</script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 

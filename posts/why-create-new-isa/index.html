@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>
+
+<head>
+  <title>
   Why Create a New Instruction Set Architecture? · Daniel Mangum
 </title>
-    <meta charset="utf-8">
+  <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 
@@ -12,24 +13,38 @@
 
 
 <meta name="author" content="Daniel Mangum">
-<meta name="description" content="TL;DR: even if you&rsquo;re not being pragmatic, you probably don&rsquo;t need to.
-One of the things I have been thinking about while starting to work on moss again is whether I should implement one of the many RISC-V flavors, or whether I should design an entirely new instruction set architecture (ISA). Designing a new one might seem like the ultimate bike-shedding effort, and if my immediate goal was getting something useful into production, I almost certainly would not embark on the journey.">
+<meta name="description" content="
+TL;DR: even if you&rsquo;re not being pragmatic, you probably don&rsquo;t need to.
+
+One of the things I have been thinking about while starting to work on
+moss again is whether I should implement
+one of the many RISC-V flavors, or whether I should design
+an entirely new instruction set architecture (ISA). Designing a new one might
+seem like the ultimate bike-shedding effort, and if my immediate goal was
+getting something useful into production, I almost certainly would not embark on
+the journey. However, there are a few reasons why designing a new ISA is
+compelling to me:">
 <meta name="keywords" content="blog,developer,personal">
 
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png"/>
 
-<meta name="twitter:title" content="Why Create a New Instruction Set Architecture?"/>
-<meta name="twitter:description" content="TL;DR: even if you&rsquo;re not being pragmatic, you probably don&rsquo;t need to.
-One of the things I have been thinking about while starting to work on moss again is whether I should implement one of the many RISC-V flavors, or whether I should design an entirely new instruction set architecture (ISA). Designing a new one might seem like the ultimate bike-shedding effort, and if my immediate goal was getting something useful into production, I almost certainly would not embark on the journey."/>
 
-<meta property="og:title" content="Why Create a New Instruction Set Architecture?" />
-<meta property="og:description" content="TL;DR: even if you&rsquo;re not being pragmatic, you probably don&rsquo;t need to.
-One of the things I have been thinking about while starting to work on moss again is whether I should implement one of the many RISC-V flavors, or whether I should design an entirely new instruction set architecture (ISA). Designing a new one might seem like the ultimate bike-shedding effort, and if my immediate goal was getting something useful into production, I almost certainly would not embark on the journey." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://danielmangum.com/posts/why-create-new-isa/" /><meta property="og:image" content="https://danielmangum.com/images/twitter-card.png"/><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2023-07-21T00:10:34-06:00" />
-<meta property="article:modified_time" content="2023-07-21T00:10:34-06:00" />
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png">
+	<meta name="twitter:title" content="Why Create a New Instruction Set Architecture?">
+	<meta name="twitter:description" content="TL;DR: even if you’re not being pragmatic, you probably don’t need to.
+One of the things I have been thinking about while starting to work on moss again is whether I should implement one of the many RISC-V flavors, or whether I should design an entirely new instruction set architecture (ISA). Designing a new one might seem like the ultimate bike-shedding effort, and if my immediate goal was getting something useful into production, I almost certainly would not embark on the journey. However, there are a few reasons why designing a new ISA is compelling to me:">
+
+<meta property="og:url" content="https://danielmangum.com/posts/why-create-new-isa/">
+	<meta property="og:site_name" content="Daniel Mangum">
+	<meta property="og:title" content="Why Create a New Instruction Set Architecture?">
+	<meta property="og:description" content="TL;DR: even if you’re not being pragmatic, you probably don’t need to.
+One of the things I have been thinking about while starting to work on moss again is whether I should implement one of the many RISC-V flavors, or whether I should design an entirely new instruction set architecture (ISA). Designing a new one might seem like the ultimate bike-shedding effort, and if my immediate goal was getting something useful into production, I almost certainly would not embark on the journey. However, there are a few reasons why designing a new ISA is compelling to me:">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2023-07-21T00:10:34-06:00">
+		<meta property="article:modified_time" content="2023-07-21T00:10:34-06:00">
+		<meta property="og:image" content="https://danielmangum.com/images/twitter-card.png">
 
 
 
@@ -37,12 +52,14 @@ One of the things I have been thinking about while starting to work on moss agai
 <link rel="canonical" href="https://danielmangum.com/posts/why-create-new-isa/">
 
 
-<link rel="preload" href="https://danielmangum.com/fonts/forkawesome-webfont.woff2?v=1.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.36f76aaf39a14ecf5c3a3c6250dcaf06c238b3d8365d17d646f95cb1874e852b.css" integrity="sha256-NvdqrzmhTs9cOjxiUNyvBsI4s9g2XRfWRvlcsYdOhSs=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.99567d92fecf5fea9cb7334988cf143f47317b7af46c0b00d9d2f887406436ff.css" integrity="sha256-mVZ9kv7PX&#43;qctzNJiM8UP0cxe3r0bAsA2dL4h0BkNv8=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -52,7 +69,7 @@ One of the things I have been thinking about while starting to work on moss agai
   
     
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.216e36d3eaf6f4cdfd67dc1200c49a8169e6478102977b3e9ac51a064c57054c.css" integrity="sha256-IW420&#43;r29M39Z9wSAMSagWnmR4ECl3s&#43;msUaBkxXBUw=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.18009bfd4d743e18b114540e52f4779776386464bc365c00d3717af96f8936b2.css" integrity="sha256-GACb/U10PhixFFQOUvR3l3Y4ZGS8NlwA03F6&#43;W&#43;JNrI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -60,13 +77,14 @@ One of the things I have been thinking about while starting to work on moss agai
  
   
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.7eb906735c986306997653e3c0f049b4c53e1ab1f240f25728f2c1c67d31cd61.css" integrity="sha256-frkGc1yYYwaZdlPjwPBJtMU&#43;GrHyQPJXKPLBxn0xzWE=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.0a323dfbe34c80271fad4482c4dfdc3cf4cfba74fb483668b41b610b2319f58a.css" integrity="sha256-CjI9&#43;&#43;NMgCcfrUSCxN/cPPTPunT7SDZotBthCyMZ9Yo=" crossorigin="anonymous" media="screen" />
   
 
 
 
 
 
+<link rel="icon" type="image/svg+xml" href="https://danielmangum.com/images/favicon.svg" sizes="any">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-16x16.png" sizes="16x16">
 
@@ -79,13 +97,12 @@ One of the things I have been thinking about while starting to work on moss agai
 
 
 
-<meta name="generator" content="Hugo 0.111.3">
 
 
 
 
 
-  </head>
+</head>
 
 
 
@@ -96,7 +113,7 @@ One of the things I have been thinking about while starting to work on moss agai
   
 <div class="float-container">
     <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
     </a>
 </div>
 
@@ -104,31 +121,50 @@ One of the things I have been thinking about while starting to work on moss agai
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
+    
     <a class="navigation-title" href="https://danielmangum.com/">
       Daniel Mangum
     </a>
     
+    
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa fa-bars fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
       <ul class="navigation-list">
         
+        
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/categories/risc-v-bytes/">[RISC-V Bytes]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/categories/risc-v-bytes/">
+                [RISC-V Bytes]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/risc-v-tips/">[RISC-V Tips]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/risc-v-tips/">
+                [RISC-V Tips]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/posts/">[Blog]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/posts/">
+                [Blog]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/about/">[About]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/about/">
+                [About]
+	            </a>
             </li>
           
         
@@ -154,24 +190,27 @@ One of the things I have been thinking about while starting to work on moss agai
         <div class="post-meta">
           <div class="date">
             <span class="posted-on">
-              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2023-07-21T00:10:34-06:00">
                 July 21, 2023
               </time>
             </span>
             <span class="reading-time">
-              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
               3-minute read
             </span>
           </div>
           
           <div class="categories">
-  <i class="fa fa-folder" aria-hidden="true"></i>
-    <a href="https://danielmangum.com/categories/moss/">moss</a></div>
+  <i class="fa-solid fa-folder" aria-hidden="true"></i>
+    <a href="https://danielmangum.com/categories/moss/">Moss</a></div>
 
           
         </div>
       </header>
+
+      
+
 
       <div class="post-content">
         
@@ -179,8 +218,8 @@ One of the things I have been thinking about while starting to work on moss agai
 <p>TL;DR: even if you&rsquo;re not being pragmatic, you probably don&rsquo;t need to.</p>
 </blockquote>
 <p>One of the things I have been thinking about while starting to work on
-<a href="https://github.com/mosscomp/moss"><code>moss</code></a> again is whether I should implement
-one of the many <a href="https://riscv.org">RISC-V</a> flavors, or whether I should design
+<a href="https://github.com/mosscomp/moss"  class="external-link" target="_blank" rel="noopener"><code>moss</code></a> again is whether I should implement
+one of the many <a href="https://riscv.org"  class="external-link" target="_blank" rel="noopener">RISC-V</a> flavors, or whether I should design
 an entirely new instruction set architecture (ISA). Designing a new one might
 seem like the ultimate bike-shedding effort, and if my immediate goal was
 getting something useful into production, I almost certainly would not embark on
@@ -214,7 +253,7 @@ interoperability if we don’t gain anything from doing so.</p>
 <h3 id="risc-v-non-standard-extensions">
   RISC-V Non-Standard Extensions
   <a class="heading-link" href="#risc-v-non-standard-extensions">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
@@ -225,10 +264,10 @@ is one that only supports the base Integer (<code>I</code>) extension (i.e. <cod
 extensions, such as Multiplication and Division (<code>M</code>), Atomics (<code>A</code>),
 Single-Precision Floating Point (<code>F</code>), and more. These extensions can be
 combined to define new
-<a href="https://github.com/riscv/riscv-profiles/blob/main/profiles.adoc">profiles</a>.</p>
+<a href="https://github.com/riscv/riscv-profiles/blob/main/profiles.adoc"  class="external-link" target="_blank" rel="noopener">profiles</a>.</p>
 <p>However, RISC-V also supports <strong>non-standard</strong> extensions, and though there are
 some parameters for implementation, they mostly allow for arbitrary new
-functionality to be implemented. From the <a href="https://github.com/riscv/riscv-isa-manual/blob/main/src/extending.adoc">unprivileged RISC-V
+functionality to be implemented. From the <a href="https://github.com/riscv/riscv-isa-manual/blob/main/src/extending.adoc"  class="external-link" target="_blank" rel="noopener">unprivileged RISC-V
 specification</a>:</p>
 <blockquote>
 <p>A non-standard extension may be highly specialized and may conflict with other
@@ -248,7 +287,7 @@ through a process that would translate more directly to work outside of the
 <h3 id="next-steps">
   Next Steps
   <a class="heading-link" href="#next-steps">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
@@ -262,6 +301,10 @@ clear: implementing an <code>RV64I</code> core. Let’s get to it!</p>
         
 
 
+        
+        
+        
+        
         
         
         
@@ -281,7 +324,7 @@ clear: implementing an <code>RV64I</code> core. Let’s get to it!</p>
      Daniel Mangum 
     ·
     
-    Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>
@@ -292,24 +335,34 @@ clear: implementing an <code>RV64I</code> core. Let’s get to it!</p>
 
   
   
-  <script src="https://danielmangum.com/js/coder.min.27afce394fb6284f521b3fbc9f6a8326342333c3092267f3944d770489876fed.js" integrity="sha256-J6/OOU&#43;2KE9SGz&#43;8n2qDJjQjM8MJImfzlE13BImHb&#43;0="></script>
+  <script src="https://danielmangum.com/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
   
 
   
 
   
-<script type="application/javascript">
-var doNotTrack = false;
-if (!doNotTrack) {
-	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-	ga('create', 'UA-116820283-1', 'auto');
-	
-	ga('send', 'pageview');
-}
-</script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 

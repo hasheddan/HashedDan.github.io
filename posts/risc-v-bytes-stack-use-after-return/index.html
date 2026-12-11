@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>
+
+<head>
+  <title>
   RISC-V Bytes: Stack Use After Return in C, Go, and Rust · Daniel Mangum
 </title>
-    <meta charset="utf-8">
+  <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 
@@ -12,21 +13,36 @@
 
 
 <meta name="author" content="Daniel Mangum">
-<meta name="description" content="If you write any code that deals with manual memory management, you are likely familiar with the concept of a &ldquo;use after free&rdquo; bug. These bugs can be the source of, at best, program crashes, and at worst serious vulnerabilities. A lesser discussed counterpart to use after free, is &ldquo;use after return&rdquo;. In some cases, the latter can be even more troublesome, due to the operations that are performed when one procedure calls another.">
+<meta name="description" content="If you write any code that deals with manual memory management, you are likely
+familiar with the concept of a &ldquo;use after free&rdquo; bug. These bugs can be the
+source of, at best, program crashes, and at worst serious vulnerabilities. A
+lesser discussed counterpart to use after free, is &ldquo;use after return&rdquo;. In some
+cases, the latter can be even more troublesome, due to the operations that are
+performed when one procedure calls
+another.
+In this post, we&rsquo;ll take a look at what happens under the hood when a RISC-V
+program includes a use after return bug, as well as how &ldquo;higher-level&rdquo;
+programming languages can guard against this behavior, at varying levels of cost
+to the programmer.">
 <meta name="keywords" content="blog,developer,personal">
 
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png"/>
 
-<meta name="twitter:title" content="RISC-V Bytes: Stack Use After Return in C, Go, and Rust"/>
-<meta name="twitter:description" content="If you write any code that deals with manual memory management, you are likely familiar with the concept of a &ldquo;use after free&rdquo; bug. These bugs can be the source of, at best, program crashes, and at worst serious vulnerabilities. A lesser discussed counterpart to use after free, is &ldquo;use after return&rdquo;. In some cases, the latter can be even more troublesome, due to the operations that are performed when one procedure calls another."/>
 
-<meta property="og:title" content="RISC-V Bytes: Stack Use After Return in C, Go, and Rust" />
-<meta property="og:description" content="If you write any code that deals with manual memory management, you are likely familiar with the concept of a &ldquo;use after free&rdquo; bug. These bugs can be the source of, at best, program crashes, and at worst serious vulnerabilities. A lesser discussed counterpart to use after free, is &ldquo;use after return&rdquo;. In some cases, the latter can be even more troublesome, due to the operations that are performed when one procedure calls another." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://danielmangum.com/posts/risc-v-bytes-stack-use-after-return/" /><meta property="og:image" content="https://danielmangum.com/images/twitter-card.png"/><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2022-08-01T00:10:34-06:00" />
-<meta property="article:modified_time" content="2022-08-01T00:10:34-06:00" />
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png">
+	<meta name="twitter:title" content="RISC-V Bytes: Stack Use After Return in C, Go, and Rust">
+	<meta name="twitter:description" content="If you write any code that deals with manual memory management, you are likely familiar with the concept of a “use after free” bug. These bugs can be the source of, at best, program crashes, and at worst serious vulnerabilities. A lesser discussed counterpart to use after free, is “use after return”. In some cases, the latter can be even more troublesome, due to the operations that are performed when one procedure calls another. In this post, we’ll take a look at what happens under the hood when a RISC-V program includes a use after return bug, as well as how “higher-level” programming languages can guard against this behavior, at varying levels of cost to the programmer.">
+
+<meta property="og:url" content="https://danielmangum.com/posts/risc-v-bytes-stack-use-after-return/">
+	<meta property="og:site_name" content="Daniel Mangum">
+	<meta property="og:title" content="RISC-V Bytes: Stack Use After Return in C, Go, and Rust">
+	<meta property="og:description" content="If you write any code that deals with manual memory management, you are likely familiar with the concept of a “use after free” bug. These bugs can be the source of, at best, program crashes, and at worst serious vulnerabilities. A lesser discussed counterpart to use after free, is “use after return”. In some cases, the latter can be even more troublesome, due to the operations that are performed when one procedure calls another. In this post, we’ll take a look at what happens under the hood when a RISC-V program includes a use after return bug, as well as how “higher-level” programming languages can guard against this behavior, at varying levels of cost to the programmer.">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2022-08-01T00:10:34-06:00">
+		<meta property="article:modified_time" content="2022-08-01T00:10:34-06:00">
+		<meta property="og:image" content="https://danielmangum.com/images/twitter-card.png">
 
 
 
@@ -34,12 +50,14 @@
 <link rel="canonical" href="https://danielmangum.com/posts/risc-v-bytes-stack-use-after-return/">
 
 
-<link rel="preload" href="https://danielmangum.com/fonts/forkawesome-webfont.woff2?v=1.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.36f76aaf39a14ecf5c3a3c6250dcaf06c238b3d8365d17d646f95cb1874e852b.css" integrity="sha256-NvdqrzmhTs9cOjxiUNyvBsI4s9g2XRfWRvlcsYdOhSs=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.99567d92fecf5fea9cb7334988cf143f47317b7af46c0b00d9d2f887406436ff.css" integrity="sha256-mVZ9kv7PX&#43;qctzNJiM8UP0cxe3r0bAsA2dL4h0BkNv8=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -49,7 +67,7 @@
   
     
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.216e36d3eaf6f4cdfd67dc1200c49a8169e6478102977b3e9ac51a064c57054c.css" integrity="sha256-IW420&#43;r29M39Z9wSAMSagWnmR4ECl3s&#43;msUaBkxXBUw=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.18009bfd4d743e18b114540e52f4779776386464bc365c00d3717af96f8936b2.css" integrity="sha256-GACb/U10PhixFFQOUvR3l3Y4ZGS8NlwA03F6&#43;W&#43;JNrI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -57,13 +75,14 @@
  
   
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.7eb906735c986306997653e3c0f049b4c53e1ab1f240f25728f2c1c67d31cd61.css" integrity="sha256-frkGc1yYYwaZdlPjwPBJtMU&#43;GrHyQPJXKPLBxn0xzWE=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.0a323dfbe34c80271fad4482c4dfdc3cf4cfba74fb483668b41b610b2319f58a.css" integrity="sha256-CjI9&#43;&#43;NMgCcfrUSCxN/cPPTPunT7SDZotBthCyMZ9Yo=" crossorigin="anonymous" media="screen" />
   
 
 
 
 
 
+<link rel="icon" type="image/svg+xml" href="https://danielmangum.com/images/favicon.svg" sizes="any">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-16x16.png" sizes="16x16">
 
@@ -76,13 +95,12 @@
 
 
 
-<meta name="generator" content="Hugo 0.111.3">
 
 
 
 
 
-  </head>
+</head>
 
 
 
@@ -93,7 +111,7 @@
   
 <div class="float-container">
     <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
     </a>
 </div>
 
@@ -101,31 +119,50 @@
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
+    
     <a class="navigation-title" href="https://danielmangum.com/">
       Daniel Mangum
     </a>
     
+    
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa fa-bars fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
       <ul class="navigation-list">
         
+        
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/categories/risc-v-bytes/">[RISC-V Bytes]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/categories/risc-v-bytes/">
+                [RISC-V Bytes]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/risc-v-tips/">[RISC-V Tips]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/risc-v-tips/">
+                [RISC-V Tips]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/posts/">[Blog]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/posts/">
+                [Blog]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/about/">[About]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/about/">
+                [About]
+	            </a>
             </li>
           
         
@@ -151,24 +188,27 @@
         <div class="post-meta">
           <div class="date">
             <span class="posted-on">
-              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2022-08-01T00:10:34-06:00">
                 August 1, 2022
               </time>
             </span>
             <span class="reading-time">
-              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
               27-minute read
             </span>
           </div>
           
           <div class="categories">
-  <i class="fa fa-folder" aria-hidden="true"></i>
-    <a href="https://danielmangum.com/categories/risc-v-bytes/">RISC-V Bytes</a></div>
+  <i class="fa-solid fa-folder" aria-hidden="true"></i>
+    <a href="https://danielmangum.com/categories/risc-v-bytes/">RISC-v Bytes</a></div>
 
           
         </div>
       </header>
+
+      
+
 
       <div class="post-content">
         
@@ -176,7 +216,7 @@
 familiar with the concept of a &ldquo;use after free&rdquo; bug. These bugs can be the
 source of, at best, program crashes, and at worst serious vulnerabilities. A
 lesser discussed counterpart to use after free, is &ldquo;use after return&rdquo;. In some
-cases, the latter can be even more troublesome, due to the <a href="https://danielmangum.com/posts/risc-v-bytes-caller-callee-registers/">operations that are
+cases, the latter can be even more troublesome, due to the <a href="https://danielmangum.com/posts/risc-v-bytes-caller-callee-registers/"  class="external-link" target="_blank" rel="noopener">operations that are
 performed when one procedure calls
 another</a>.
 In this post, we&rsquo;ll take a look at what happens under the hood when a RISC-V
@@ -184,24 +224,24 @@ program includes a use after return bug, as well as how &ldquo;higher-level&rdqu
 programming languages can guard against this behavior, at varying levels of cost
 to the programmer.</p>
 <blockquote>
-<p>If you aren&rsquo;t familiar with the <a href="https://danielmangum.com/categories/risc-v-bytes/">RISC-V Bytes
+<p>If you aren&rsquo;t familiar with the <a href="https://danielmangum.com/categories/risc-v-bytes/"  class="external-link" target="_blank" rel="noopener">RISC-V Bytes
 series</a>, it may be worth
-giving our first post, <a href="https://danielmangum.com/posts/risc-v-bytes-qemu-gdb/">Cross-Platform Debugging with QEMU and
+giving our first post, <a href="https://danielmangum.com/posts/risc-v-bytes-qemu-gdb/"  class="external-link" target="_blank" rel="noopener">Cross-Platform Debugging with QEMU and
 GDB</a>, a quick read to
 get the necessary tools installed to follow along.</p>
 </blockquote>
 <h2 id="a-small-c-program">
   A Small C Program
   <a class="heading-link" href="#a-small-c-program">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>Let&rsquo;s start off by taking a look at a small C program:</p>
 <p><code>main.c</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#0f0;font-weight:bold">#include</span> <span style="color:#0f0;font-weight:bold">&lt;stdio.h&gt;</span><span style="color:#0f0;font-weight:bold">
-</span></span></span><span style="display:flex;"><span><span style="color:#0f0;font-weight:bold"></span>
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">int</span> *g;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">void</span> first()
@@ -222,35 +262,35 @@ get the necessary tools installed to follow along.</p>
 </span></span><span style="display:flex;"><span>  printf(<span style="color:#0ff;font-weight:bold">&#34;%d</span><span style="color:#0ff;font-weight:bold">\n</span><span style="color:#0ff;font-weight:bold">&#34;</span>, *g);
 </span></span><span style="display:flex;"><span>  <span style="color:#fff;font-weight:bold">return</span> <span style="color:#ff0;font-weight:bold">0</span>;
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><p>This program is meant to run in userspace (<a href="https://danielmangum.com/posts/risc-v-bytes-privilege-levels/">U mode in RISC-V
+</span></span></code></pre></div><p>This program is meant to run in userspace (<a href="https://danielmangum.com/posts/risc-v-bytes-privilege-levels/"  class="external-link" target="_blank" rel="noopener">U mode in RISC-V
 vernacular</a>),
 meaning that it depends on some initialization that runs before <code>main()</code> (via
-<a href="https://en.wikipedia.org/wiki/Crt0"><code>crt0</code></a>), as well as system libraries and
+<a href="https://en.wikipedia.org/wiki/Crt0"  class="external-link" target="_blank" rel="noopener"><code>crt0</code></a>), as well as system libraries and
 functionality offered by the operating system, such as the ability to print to
-<a href="https://en.wikipedia.org/wiki/Standard_streams"><code>stdout</code></a>. We have one global
+<a href="https://en.wikipedia.org/wiki/Standard_streams"  class="external-link" target="_blank" rel="noopener"><code>stdout</code></a>. We have one global
 variable, <code>g</code>, which is a pointer to a 32-bit integer (the default in C for our
 64-bit machine), and we call two procedures, <code>first()</code> then <code>second()</code>, before
 printing the contents of the address pointed to by <code>g</code>, then exiting.</p>
 <p>You may be able to guess what the output of this program will be, but let&rsquo;s
 compile it, then run it and see. We&rsquo;ll use an unoptimized build to get a
 simplified, albeit somewhat unrealistic, picture of what is going on.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>$ riscv64-unknown-linux-gnu-gcc -static  main.c
 </span></span></code></pre></div><blockquote>
 <p>GCC Version: 11.1.0</p>
 </blockquote>
 <blockquote>
-<p>Note: <code>gcc</code> compiles <a href="https://en.wikipedia.org/wiki/Library_(computing)#Dynamic_linking">dynamically linked
+<p>Note: <code>gcc</code> compiles <a href="https://en.wikipedia.org/wiki/Library_%28computing%29#Dynamic_linking"  class="external-link" target="_blank" rel="noopener">dynamically linked
 executables</a>
 by default, but we opt to pass the <code>-static</code> flag here to compile a
-<a href="https://en.wikipedia.org/wiki/Library_(computing)#Static_libraries">statically linked
+<a href="https://en.wikipedia.org/wiki/Library_%28computing%29#Static_libraries"  class="external-link" target="_blank" rel="noopener">statically linked
 executable</a>.
-This makes it a bit easier to run on a different host architecture <a href="https://en.wikipedia.org/wiki/Binfmt_misc">via
+This makes it a bit easier to run on a different host architecture <a href="https://en.wikipedia.org/wiki/Binfmt_misc"  class="external-link" target="_blank" rel="noopener">via
 <code>binfmt_misc</code></a> because we don&rsquo;t
 have to invoke our RISC-V dynamic linker at runtime.</p>
 </blockquote>
 <p>Let&rsquo;s run our program and check the output:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>$ ./a.out
 </span></span><span style="display:flex;"><span>2
 </span></span></code></pre></div><p>Interesting! Despite only ever assigning the address of <code>a</code>, which contains the
@@ -264,7 +304,7 @@ has no concept of <code>a</code> once the function returns.</p>
 <p>But we still haven&rsquo;t explained why the value stored in <code>b</code>, which has a lifetime
 scoped to <code>second()</code> has ended up at the address stored in <code>g</code>. Let&rsquo;s take a
 look at what is happening in the generated machine code.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ riscv64-unknown-linux-gnu-objdump -D a.out | less
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ riscv64-unknown-linux-gnu-objdump -D a.out | less
 </span></span></code></pre></div><blockquote>
 <p>Note: there are many ways to explore the disassembled content of an
 executable. A pattern that I have found useful is piping <code>objdump -D</code> into
@@ -272,7 +312,7 @@ executable. A pattern that I have found useful is piping <code>objdump -D</code>
 <code>/main</code>. You can step forward through the matches using <code>n</code>, and step backward
 using <code>Shift+N</code>.</p>
 </blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#f00">00000000000105</span>d2 <span style="color:#f00">&lt;</span>first<span style="color:#f00">&gt;</span>:
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">105</span>d2:       <span style="color:#f00">1101</span>                    addi    sp,sp,-<span style="color:#ff0;font-weight:bold">32</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">105</span>d4:       ec22                    sd      s0,<span style="color:#ff0;font-weight:bold">24</span>(sp)
@@ -281,7 +321,7 @@ using <code>Shift+N</code>.</p>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">105</span>da:       fef42623                sw      a5,-<span style="color:#ff0;font-weight:bold">20</span>(s0)
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">105</span>de:       fec40713                addi    a4,s0,-<span style="color:#ff0;font-weight:bold">20</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">105</span>e2:       <span style="color:#f00">9</span>ae1b823                sd      a4,-<span style="color:#ff0;font-weight:bold">1616</span>(gp) <span style="color:#007f7f"># 70a78 &lt;g&gt;
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>   <span style="color:#f00">105</span>e6:       <span style="color:#f00">0001</span>                    nop
+</span></span></span><span style="display:flex;"><span>   <span style="color:#f00">105</span>e6:       <span style="color:#f00">0001</span>                    nop
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">105</span>e8:       <span style="color:#f00">6462</span>                    ld      s0,<span style="color:#ff0;font-weight:bold">24</span>(sp)
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">105</span>ea:       <span style="color:#f00">6105</span>                    addi    sp,sp,<span style="color:#ff0;font-weight:bold">32</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">105</span>ec:       <span style="color:#f00">8082</span>                    ret
@@ -308,11 +348,11 @@ using <code>Shift+N</code>.</p>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">10614:</span>       fbfff0ef                jal     ra,<span style="color:#ff0;font-weight:bold">105d2</span> &lt;first&gt;
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">10618:</span>       fd7ff0ef                jal     ra,<span style="color:#ff0;font-weight:bold">105ee</span> &lt;second&gt;
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">1061</span>c:       <span style="color:#f00">9</span>b01b783                ld      a5,-<span style="color:#ff0;font-weight:bold">1616</span>(gp) <span style="color:#007f7f"># 70a78 &lt;g&gt;
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>   <span style="color:#f00">10620:</span>       <span style="color:#f00">439</span>c                    lw      a5,<span style="color:#ff0;font-weight:bold">0</span>(a5)
+</span></span></span><span style="display:flex;"><span>   <span style="color:#f00">10620:</span>       <span style="color:#f00">439</span>c                    lw      a5,<span style="color:#ff0;font-weight:bold">0</span>(a5)
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">10622:</span>       <span style="color:#f00">85</span>be                    mv      a1,a5
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">10624:</span>       <span style="color:#f00">0004</span>c7b7                lui     a5,<span style="color:#ff0;font-weight:bold">0x4c</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">10628:</span>       <span style="color:#f00">26078513</span>                addi    a0,a5,<span style="color:#ff0;font-weight:bold">608</span> <span style="color:#007f7f"># 4c260 &lt;free_mem+0xc4&gt;
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>   <span style="color:#f00">1062</span>c:       <span style="color:#f00">5</span>cc040ef                jal     ra,<span style="color:#ff0;font-weight:bold">14bf8</span> &lt;_IO_printf&gt;
+</span></span></span><span style="display:flex;"><span>   <span style="color:#f00">1062</span>c:       <span style="color:#f00">5</span>cc040ef                jal     ra,<span style="color:#ff0;font-weight:bold">14bf8</span> &lt;_IO_printf&gt;
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">10630:</span>       <span style="color:#f00">4781</span>                    li      a5,<span style="color:#ff0;font-weight:bold">0</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">10632:</span>       <span style="color:#f00">853</span>e                    mv      a0,a5
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">10634:</span>       <span style="color:#f00">60</span>e2                    ld      ra,<span style="color:#ff0;font-weight:bold">24</span>(sp)
@@ -364,13 +404,13 @@ value on the stack (<code>105da</code>), then finally storing the stack address 
 now points to a memory location where the value <code>1</code> is stored. Though we haven&rsquo;t
 reached where <code>g</code> eventually points to <code>2</code>, we have already made the mistake
 that can lead to a &ldquo;use after return&rdquo; vulnerability. If we step through our
-program with <a href="https://sourceware.org/gdb/">GDB</a>, we can identify the exact
+program with <a href="https://sourceware.org/gdb/"  class="external-link" target="_blank" rel="noopener">GDB</a>, we can identify the exact
 address in <code>g</code> after <code>first()</code>.</p>
 <p>In one terminal start QEMU, but wait for GDB to attach on port <code>1234</code>:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ qemu-riscv64 -g 1234 a.out
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ qemu-riscv64 -g 1234 a.out
 </span></span></code></pre></div><p>And in another start GDB by attaching to QEMU and setting a break point at
 <code>first()</code>:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>$ riscv64-unknown-linux-gnu-gdb a.out -ex &#34;target remote :1234&#34; -ex &#34;break first&#34;
 </span></span><span style="display:flex;"><span>(gdb) c
 </span></span><span style="display:flex;"><span>Continuing.
@@ -390,7 +430,7 @@ default), we see the same function body that we dumped above. We are interested
 in the address that is stored in <code>a4</code> by the <code>addi</code> instruction at address
 <code>0x105de</code> (<code>&lt;first+12&gt;</code>). It is a location in <code>first</code>&rsquo;s stack frame calculated
 using an offset of <code>-20</code> from the frame pointer <code>s0</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) i r s0 a4 sp
 </span></span><span style="display:flex;"><span>s0             0x40007ffd90        0x40007ffd90
 </span></span><span style="display:flex;"><span>a4             0x40007ffd7c	       274886294908
@@ -399,7 +439,7 @@ using an offset of <code>-20</code> from the frame pointer <code>s0</code>.</p>
 fact <code>20</code> bytes below the frame pointer (<code>0x40007ffd90 - 0x40007ffd7c = 0x14 = 20</code>) and <code>12</code> bytes above the stack pointer (<code>0x40007ffd7c - 0x40007ffd70 = 0xc = 12</code>). This is fine as long as we are within <code>first</code>&rsquo;s body, but as soon as we
 return our stack frame changes. We can see this happening in the function
 epilogue:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) x/4i $pc
 </span></span><span style="display:flex;"><span>=&gt; 0x105e6 &lt;first+20&gt;:	nop
 </span></span><span style="display:flex;"><span>   0x105e8 &lt;first+22&gt;:	ld	s0,24(sp)
@@ -408,7 +448,7 @@ epilogue:</p>
 </span></span></code></pre></div><p>We restore the previous frame pointer in <code>0x105e8</code> (<code>&lt;first+22&gt;</code>), then restore
 the stack pointer in <code>0x105ea</code> (<code>&lt;first+24&gt;</code>). By the time we return to <code>main</code>
 the address in <code>a4</code> is outside of the frame (i.e. below the stack pointer):</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) si
 </span></span><span style="display:flex;"><span>0x00000000000105e8 in first ()
 </span></span><span style="display:flex;"><span>(gdb) si
@@ -421,7 +461,7 @@ the address in <code>a4</code> is outside of the frame (i.e. below the stack poi
 </span></span><span style="display:flex;"><span>s0             0x40007ffdb0        0x40007ffdb0
 </span></span><span style="display:flex;"><span>a4             0x40007ffd7c	       274886294908
 </span></span><span style="display:flex;"><span>sp             0x40007ffd90	       0x40007ffd90
-</span></span></code></pre></div><p>More importantly, <code>g</code> is now a <a href="https://en.wikipedia.org/wiki/Dangling_pointer">dangling
+</span></span></code></pre></div><p>More importantly, <code>g</code> is now a <a href="https://en.wikipedia.org/wiki/Dangling_pointer"  class="external-link" target="_blank" rel="noopener">dangling
 pointer</a>.</p>
 
 
@@ -439,7 +479,7 @@ on the stack, then shrinking the stack.</p>
 </blockquote>
 <p>Our next instruction is a jump (<code>jal</code> - &ldquo;jump and link&rdquo;) to <code>second()</code>, where we
 are again setting up a <code>32</code> byte stack frame, then storing a value in it:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) si
 </span></span><span style="display:flex;"><span>0x00000000000105ee in second ()
 </span></span><span style="display:flex;"><span>(gdb) x/8i $pc
@@ -454,7 +494,7 @@ are again setting up a <code>32</code> byte stack frame, then storing a value in
 </span></span></code></pre></div><p>You&rsquo;ll notice that the instruction at address <code>0x105f6</code> (<code>&lt;second+8&gt;</code>) is the
 same instruction we saw in <code>first()</code> at <code>0x105da</code> (<code>&lt;first+8&gt;</code>). Let&rsquo;s step to
 that instruction, and look at the contents of <code>g</code> before and after.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>(gdb) si
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>(gdb) si
 </span></span><span style="display:flex;"><span>0x00000000000105f0 in second ()
 </span></span><span style="display:flex;"><span>(gdb) si
 </span></span><span style="display:flex;"><span>0x00000000000105f2 in second ()
@@ -495,7 +535,7 @@ overwriting the value to <code>2</code>, then shrinking the stack again.</p>
 <h3 id="how-does-go-handle-this">
   How Does Go Handle This?
   <a class="heading-link" href="#how-does-go-handle-this">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
@@ -506,7 +546,7 @@ runtime and garbage collector. Go is a popular language that takes this
 approach. Let&rsquo;s look at a sibling program to the one we have already been
 exploring.</p>
 <p><code>main.go</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-go" data-lang="go"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-go" data-lang="go"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">package</span> main
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">import</span> <span style="color:#0ff;font-weight:bold">&#34;fmt&#34;</span>
@@ -520,8 +560,8 @@ exploring.</p>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">func</span> second() {
 </span></span><span style="display:flex;"><span>	b := <span style="color:#ff0;font-weight:bold">2</span>
-</span></span><span style="display:flex;"><span>   <span style="color:#007f7f">// Assign to blank identifier to satisfy compiler.
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>	_ = b
+</span></span><span style="display:flex;"><span>   <span style="color:#007f7f">// Assign to blank identifier to satisfy compiler.</span>
+</span></span><span style="display:flex;"><span>	_ = b
 </span></span><span style="display:flex;"><span>}
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">func</span> main() {
@@ -537,7 +577,7 @@ we&rsquo;ll disable optimization using the following Go compiler flags:</p>
 <li><code>-l</code>: disable inlining</li>
 <li><code>-m</code>: print optimization decisions</li>
 </ul>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>$ GOOS=linux GOARCH=riscv64 go build -gcflags &#39;-N -l -m&#39; main.go
 </span></span><span style="display:flex;"><span># command-line-arguments
 </span></span><span style="display:flex;"><span>./main.go:8:2: moved to heap: a
@@ -548,13 +588,13 @@ we&rsquo;ll disable optimization using the following Go compiler flags:</p>
 </blockquote>
 <p>If we run the program, we&rsquo;ll see we that, unlike our C program, we get the
 expected value of <code>1</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>$ ./main 
 </span></span><span style="display:flex;"><span>1
 </span></span></code></pre></div><p>Without even examining the machine code, the <code>-m</code> flag is causing the compiler
 to emit information about how it is handling our assignment of the address of a
 local variable (<code>a</code>) with a temporary lifetime to a global variable (<code>g</code>) that
-outlives it. This is explained in the <a href="https://go.dev/doc/faq#stack_or_heap">Go
+outlives it. This is explained in the <a href="https://go.dev/doc/faq#stack_or_heap"  class="external-link" target="_blank" rel="noopener">Go
 FAQ</a>:</p>
 <blockquote>
 <p>How do I know whether a variable is allocated on the heap or the stack?</p>
@@ -589,19 +629,19 @@ fully understand what is going on. For example, the Go runtime maintains a
 separate stack per goroutine, which can be dynamically expanded as needed,
 meaning that understanding a given function&rsquo;s stack frame is not as simple as
 examining the the stack and frame pointer after the prologue. Futhermore, Go has
-an <a href="https://go.googlesource.com/go/+/refs/heads/dev.regabi/src/cmd/compile/internal-abi.md">internal
+an <a href="https://go.googlesource.com/go/&#43;/refs/heads/dev.regabi/src/cmd/compile/internal-abi.md"  class="external-link" target="_blank" rel="noopener">internal
 ABI</a>
 that does not guarantee backwards compatibility and differs from one
 architecture to another.</p>
-<p>The Go team recommends using <a href="https://github.com/go-delve/delve">Delve</a> for
+<p>The Go team recommends using <a href="https://github.com/go-delve/delve"  class="external-link" target="_blank" rel="noopener">Delve</a> for
 debugging as it is specifically built to understand Go programs. However, Delve
 does not currently support RISC-V, so we&rsquo;ll stick with GDB today, which can
 still be useful if you know where to look (and has the advantage of using
 consistent tooling across languages). Before we jump into GDB, let&rsquo;s dump our
 machine code:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>$ riscv64-unknown-linux-gnu-objdump -D main | less
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#f00">0000000000090020</span> <span style="color:#f00">&lt;</span>main.first<span style="color:#f00">&gt;</span>:
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90020:</span>       <span style="color:#f00">010</span>db503                ld      a0,<span style="color:#ff0;font-weight:bold">16</span>(s11)
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90024:</span>       <span style="color:#f00">00256663</span>                bltu    a0,sp,<span style="color:#ff0;font-weight:bold">90030</span> &lt;main.first+<span style="color:#ff0;font-weight:bold">0x10</span>&gt;
@@ -611,7 +651,7 @@ machine code:</p>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90034:</span>       fd810113                addi    sp,sp,-<span style="color:#ff0;font-weight:bold">40</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90038:</span>       <span style="color:#f00">00016297</span>                auipc   t0,<span style="color:#ff0;font-weight:bold">0x16</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">9003</span>c:       <span style="color:#f00">68828293</span>                addi    t0,t0,<span style="color:#ff0;font-weight:bold">1672</span> <span style="color:#007f7f"># a66c0 &lt;type.*+0x66c0&gt;
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>   <span style="color:#f00">90040:</span>       <span style="color:#f00">00513423</span>                sd      t0,<span style="color:#ff0;font-weight:bold">8</span>(sp)
+</span></span></span><span style="display:flex;"><span>   <span style="color:#f00">90040:</span>       <span style="color:#f00">00513423</span>                sd      t0,<span style="color:#ff0;font-weight:bold">8</span>(sp)
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90044:</span>       ff58a0ef                jal     ra,<span style="color:#ff0;font-weight:bold">1b038</span> &lt;runtime.newobject&gt;
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90048:</span>       <span style="color:#f00">01013283</span>                ld      t0,<span style="color:#ff0;font-weight:bold">16</span>(sp)
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">9004</span>c:       <span style="color:#f00">02513023</span>                sd      t0,<span style="color:#ff0;font-weight:bold">32</span>(sp)
@@ -619,15 +659,15 @@ machine code:</p>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90054:</span>       <span style="color:#f00">0062</span>b023                sd      t1,<span style="color:#ff0;font-weight:bold">0</span>(t0)
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90058:</span>       <span style="color:#f00">000</span>e5297                auipc   t0,<span style="color:#ff0;font-weight:bold">0xe5</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">9005</span>c:       <span style="color:#f00">2</span>b82e283                lwu     t0,<span style="color:#ff0;font-weight:bold">696</span>(t0) <span style="color:#007f7f"># 175310 &lt;runtime.writeBarrier&gt;
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>   <span style="color:#f00">90060:</span>       <span style="color:#f00">02013303</span>                ld      t1,<span style="color:#ff0;font-weight:bold">32</span>(sp)
+</span></span></span><span style="display:flex;"><span>   <span style="color:#f00">90060:</span>       <span style="color:#f00">02013303</span>                ld      t1,<span style="color:#ff0;font-weight:bold">32</span>(sp)
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90064:</span>       <span style="color:#f00">00028463</span>                beqz    t0,<span style="color:#ff0;font-weight:bold">9006c</span> &lt;main.first+<span style="color:#ff0;font-weight:bold">0x4c</span>&gt;
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90068:</span>       <span style="color:#f00">0100006</span>f                j       <span style="color:#ff0;font-weight:bold">90078</span> &lt;main.first+<span style="color:#ff0;font-weight:bold">0x58</span>&gt;
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">9006</span>c:       <span style="color:#f00">000</span>b8f97                auipc   t6,<span style="color:#ff0;font-weight:bold">0xb8</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90070:</span>       <span style="color:#f00">086</span>fba23                sd      t1,<span style="color:#ff0;font-weight:bold">148</span>(t6) <span style="color:#007f7f"># 148100 &lt;main.g&gt;
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>   <span style="color:#f00">90074:</span>       <span style="color:#f00">0140006</span>f                j       <span style="color:#ff0;font-weight:bold">90088</span> &lt;main.first+<span style="color:#ff0;font-weight:bold">0x68</span>&gt;
+</span></span></span><span style="display:flex;"><span>   <span style="color:#f00">90074:</span>       <span style="color:#f00">0140006</span>f                j       <span style="color:#ff0;font-weight:bold">90088</span> &lt;main.first+<span style="color:#ff0;font-weight:bold">0x68</span>&gt;
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90078:</span>       <span style="color:#f00">000</span>b8297                auipc   t0,<span style="color:#ff0;font-weight:bold">0xb8</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">9007</span>c:       <span style="color:#f00">08828293</span>                addi    t0,t0,<span style="color:#ff0;font-weight:bold">136</span> <span style="color:#007f7f"># 148100 &lt;main.g&gt;
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>   <span style="color:#f00">90080:</span>       ff1db0ef                jal     ra,<span style="color:#ff0;font-weight:bold">6c070</span> &lt;runtime.gcWriteBarrier&gt;
+</span></span></span><span style="display:flex;"><span>   <span style="color:#f00">90080:</span>       ff1db0ef                jal     ra,<span style="color:#ff0;font-weight:bold">6c070</span> &lt;runtime.gcWriteBarrier&gt;
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90084:</span>       <span style="color:#f00">0040006</span>f                j       <span style="color:#ff0;font-weight:bold">90088</span> &lt;main.first+<span style="color:#ff0;font-weight:bold">0x68</span>&gt;
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90088:</span>       <span style="color:#f00">00013083</span>                ld      ra,<span style="color:#ff0;font-weight:bold">0</span>(sp)
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">9008</span>c:       <span style="color:#f00">02810113</span>                addi    sp,sp,<span style="color:#ff0;font-weight:bold">40</span>
@@ -664,10 +704,10 @@ pointer (<code>sp</code>) to what is the current goroutine&rsquo;s &ldquo;stack 
 the goroutine stack via a call to <code>runtime.morestack</code>.</p>
 <p>However, what we primarily care about for the purposes of this post is the
 following instructions in <code>first()</code>:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90038:</span>       <span style="color:#f00">00016297</span>                auipc   t0,<span style="color:#ff0;font-weight:bold">0x16</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">9003</span>c:       <span style="color:#f00">68828293</span>                addi    t0,t0,<span style="color:#ff0;font-weight:bold">1672</span> <span style="color:#007f7f"># a66c0 &lt;type.*+0x66c0&gt;
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>   <span style="color:#f00">90040:</span>       <span style="color:#f00">00513423</span>                sd      t0,<span style="color:#ff0;font-weight:bold">8</span>(sp)
+</span></span></span><span style="display:flex;"><span>   <span style="color:#f00">90040:</span>       <span style="color:#f00">00513423</span>                sd      t0,<span style="color:#ff0;font-weight:bold">8</span>(sp)
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90044:</span>       ff58a0ef                jal     ra,<span style="color:#ff0;font-weight:bold">1b038</span> &lt;runtime.newobject&gt;
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90048:</span>       <span style="color:#f00">01013283</span>                ld      t0,<span style="color:#ff0;font-weight:bold">16</span>(sp)
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">9004</span>c:       <span style="color:#f00">02513023</span>                sd      t0,<span style="color:#ff0;font-weight:bold">32</span>(sp)
@@ -678,16 +718,16 @@ following instructions in <code>first()</code>:</p>
 </span></span></code></pre></div><p>In contrast to just loading the value (<code>1</code>) into a register then storing to the
 stack, we are:</p>
 <ol>
-<li>Storing a reference to the type information of the object (<a href="https://github.com/golang/go/blob/f32519e5fbcf1b12f9654a6175e5e72b09ae8f3a/src/runtime/type.go#L35">of type
+<li>Storing a reference to the type information of the object (<a href="https://github.com/golang/go/blob/f32519e5fbcf1b12f9654a6175e5e72b09ae8f3a/src/runtime/type.go#L35"  class="external-link" target="_blank" rel="noopener">of type
 <code>*_type</code></a>).
 In this case, the <code>066c0</code> address just points to a value of <code>0x8</code> in memory,
 as the 64-bit integer we are storing has size of <code>8</code> bytes. (instructions:
 <code>90038</code> - <code>9003c</code>).</li>
 <li>Passing that type information (on the stack, more on this in a moment) to
 <code>runtime.newobject</code>
-(<a href="https://github.com/golang/go/blob/f32519e5fbcf1b12f9654a6175e5e72b09ae8f3a/src/runtime/malloc.go#L1191">ref</a>).
+(<a href="https://github.com/golang/go/blob/f32519e5fbcf1b12f9654a6175e5e72b09ae8f3a/src/runtime/malloc.go#L1191"  class="external-link" target="_blank" rel="noopener">ref</a>).
 This function ultimately calls <code>runtime.mallocgc</code>
-(<a href="https://github.com/golang/go/blob/f32519e5fbcf1b12f9654a6175e5e72b09ae8f3a/src/runtime/malloc.go#L842">ref</a>),
+(<a href="https://github.com/golang/go/blob/f32519e5fbcf1b12f9654a6175e5e72b09ae8f3a/src/runtime/malloc.go#L842"  class="external-link" target="_blank" rel="noopener">ref</a>),
 which allocates the necessary memory on the heap, and returns an address to
 it. (instructions: <code>90040</code> - <code>90044</code>)</li>
 <li>Loading the value of <code>1</code> into <code>t1</code>, then storing it in memory to the address
@@ -698,33 +738,33 @@ returned from <code>runtime.newobject</code> (which is now in <code>t0</code>). 
 convention&rdquo;, meaning that all arguments and return values are passed from one
 procedure to another on the stack. There is work being done to instead utilize
 registers, which modern CPUs can access <em>much</em> faster in many scenarios, as
-described in <a href="https://go.googlesource.com/proposal/+/master/design/40724-register-calling.md">this
+described in <a href="https://go.googlesource.com/proposal/&#43;/master/design/40724-register-calling.md"  class="external-link" target="_blank" rel="noopener">this
 proposal</a>.
-You can read more about <a href="https://danielmangum.com/posts/risc-v-bytes-passing-on-the-stack/">passing on the
+You can read more about <a href="https://danielmangum.com/posts/risc-v-bytes-passing-on-the-stack/"  class="external-link" target="_blank" rel="noopener">passing on the
 stack</a> in
-RISC-V in an earlier post in the <a href="https://danielmangum.com/categories/risc-v-bytes/">RISC-V Bytes
+RISC-V in an earlier post in the <a href="https://danielmangum.com/categories/risc-v-bytes/"  class="external-link" target="_blank" rel="noopener">RISC-V Bytes
 series</a>.</p>
 <blockquote>
 <p>Note: it appears that RISC-V support for the register-based calling convention
-<a href="https://github.com/golang/go/issues/40724#issuecomment-1131062687">will be available in Go
+<a href="https://github.com/golang/go/issues/40724#issuecomment-1131062687"  class="external-link" target="_blank" rel="noopener">will be available in Go
 1.19</a>! A
 future post will compare this updated calling convention with the generated
 machine code we are exploring today.</p>
 </blockquote>
 <p>Now that we have stored <code>1</code> on the heap, we need to update the address that <code>g</code>
 contains. This occurs in the subsequent instructions:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90058:</span>       <span style="color:#f00">000</span>e5297                auipc   t0,<span style="color:#ff0;font-weight:bold">0xe5</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">9005</span>c:       <span style="color:#f00">2</span>b82e283                lwu     t0,<span style="color:#ff0;font-weight:bold">696</span>(t0) <span style="color:#007f7f"># 175310 &lt;runtime.writeBarrier&gt;
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>   <span style="color:#f00">90060:</span>       <span style="color:#f00">02013303</span>                ld      t1,<span style="color:#ff0;font-weight:bold">32</span>(sp)
+</span></span></span><span style="display:flex;"><span>   <span style="color:#f00">90060:</span>       <span style="color:#f00">02013303</span>                ld      t1,<span style="color:#ff0;font-weight:bold">32</span>(sp)
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90064:</span>       <span style="color:#f00">00028463</span>                beqz    t0,<span style="color:#ff0;font-weight:bold">9006c</span> &lt;main.first+<span style="color:#ff0;font-weight:bold">0x4c</span>&gt;
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90068:</span>       <span style="color:#f00">0100006</span>f                j       <span style="color:#ff0;font-weight:bold">90078</span> &lt;main.first+<span style="color:#ff0;font-weight:bold">0x58</span>&gt;
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">9006</span>c:       <span style="color:#f00">000</span>b8f97                auipc   t6,<span style="color:#ff0;font-weight:bold">0xb8</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90070:</span>       <span style="color:#f00">086</span>fba23                sd      t1,<span style="color:#ff0;font-weight:bold">148</span>(t6) <span style="color:#007f7f"># 148100 &lt;main.g&gt;
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>   <span style="color:#f00">90074:</span>       <span style="color:#f00">0140006</span>f                j       <span style="color:#ff0;font-weight:bold">90088</span> &lt;main.first+<span style="color:#ff0;font-weight:bold">0x68</span>&gt;
+</span></span></span><span style="display:flex;"><span>   <span style="color:#f00">90074:</span>       <span style="color:#f00">0140006</span>f                j       <span style="color:#ff0;font-weight:bold">90088</span> &lt;main.first+<span style="color:#ff0;font-weight:bold">0x68</span>&gt;
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90078:</span>       <span style="color:#f00">000</span>b8297                auipc   t0,<span style="color:#ff0;font-weight:bold">0xb8</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">9007</span>c:       <span style="color:#f00">08828293</span>                addi    t0,t0,<span style="color:#ff0;font-weight:bold">136</span> <span style="color:#007f7f"># 148100 &lt;main.g&gt;
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>   <span style="color:#f00">90080:</span>       ff1db0ef                jal     ra,<span style="color:#ff0;font-weight:bold">6c070</span> &lt;runtime.gcWriteBarrier&gt;
+</span></span></span><span style="display:flex;"><span>   <span style="color:#f00">90080:</span>       ff1db0ef                jal     ra,<span style="color:#ff0;font-weight:bold">6c070</span> &lt;runtime.gcWriteBarrier&gt;
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90084:</span>       <span style="color:#f00">0040006</span>f                j       <span style="color:#ff0;font-weight:bold">90088</span> &lt;main.first+<span style="color:#ff0;font-weight:bold">0x68</span>&gt;
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">90088:</span>       <span style="color:#f00">00013083</span>                ld      ra,<span style="color:#ff0;font-weight:bold">0</span>(sp)
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">9008</span>c:       <span style="color:#f00">02810113</span>                addi    sp,sp,<span style="color:#ff0;font-weight:bold">40</span>
@@ -735,26 +775,26 @@ that update <code>g</code> (i.e. <code>&lt;main.g&gt;</code>). However, any exec
 result in only one of these operations being performed, with the deciding factor
 being the state of the garbage collector. If the garbage collector is in either
 the <code>_GCmark</code>
-(<a href="https://github.com/golang/go/blob/8f9bfa9b7b7739324e73b4f19280caa2011e6ae8/src/runtime/mgc.go#L208">ref</a>)
+(<a href="https://github.com/golang/go/blob/8f9bfa9b7b7739324e73b4f19280caa2011e6ae8/src/runtime/mgc.go#L208"  class="external-link" target="_blank" rel="noopener">ref</a>)
 or <code>_GCmarktermination</code>
-(<a href="https://github.com/golang/go/blob/8f9bfa9b7b7739324e73b4f19280caa2011e6ae8/src/runtime/mgc.go#L209">ref</a>)
+(<a href="https://github.com/golang/go/blob/8f9bfa9b7b7739324e73b4f19280caa2011e6ae8/src/runtime/mgc.go#L209"  class="external-link" target="_blank" rel="noopener">ref</a>)
 phases the <code>runtime.writeBarrier</code> <code>enabled</code> flag
-(<a href="https://github.com/golang/go/blob/8f9bfa9b7b7739324e73b4f19280caa2011e6ae8/src/runtime/mgc.go#L193">ref</a>)
-<a href="https://github.com/golang/go/blob/8f9bfa9b7b7739324e73b4f19280caa2011e6ae8/src/runtime/mgc.go#L215">will be
+(<a href="https://github.com/golang/go/blob/8f9bfa9b7b7739324e73b4f19280caa2011e6ae8/src/runtime/mgc.go#L193"  class="external-link" target="_blank" rel="noopener">ref</a>)
+<a href="https://github.com/golang/go/blob/8f9bfa9b7b7739324e73b4f19280caa2011e6ae8/src/runtime/mgc.go#L215"  class="external-link" target="_blank" rel="noopener">will be
 set</a>.
 For our purposes, this just means that we have to inform the garbage collector
 when we are performing certain memory write operations. In this case, we are
-preforming a <a href="https://github.com/golang/go/blob/8f9bfa9b7b7739324e73b4f19280caa2011e6ae8/src/runtime/mbarrier.go#L121">global
+preforming a <a href="https://github.com/golang/go/blob/8f9bfa9b7b7739324e73b4f19280caa2011e6ae8/src/runtime/mbarrier.go#L121"  class="external-link" target="_blank" rel="noopener">global
 write</a>,
 and we must write through <code>runtime.gcWriteBarrier</code>
-(<a href="https://github.com/golang/go/blob/7ec6ef432a85a390365f2daed788f0d14c830c73/src/runtime/asm_riscv64.s#L720">ref</a>)
+(<a href="https://github.com/golang/go/blob/7ec6ef432a85a390365f2daed788f0d14c830c73/src/runtime/asm_riscv64.s#L720"  class="external-link" target="_blank" rel="noopener">ref</a>)
 if <code>runtime.writeBarrier.enabled</code> is set.</p>
 <blockquote>
-<p>Note: you can read more about <a href="https://github.com/golang/go/blob/8f9bfa9b7b7739324e73b4f19280caa2011e6ae8/src/runtime/mbarrier.go#L22">write
+<p>Note: you can read more about <a href="https://github.com/golang/go/blob/8f9bfa9b7b7739324e73b4f19280caa2011e6ae8/src/runtime/mbarrier.go#L22"  class="external-link" target="_blank" rel="noopener">write
 barriers</a>
-and the <a href="https://github.com/golang/go/blob/8f9bfa9b7b7739324e73b4f19280caa2011e6ae8/src/runtime/mgc.go#L5">garbage
+and the <a href="https://github.com/golang/go/blob/8f9bfa9b7b7739324e73b4f19280caa2011e6ae8/src/runtime/mgc.go#L5"  class="external-link" target="_blank" rel="noopener">garbage
 collector</a>
-in the heavily documented Go <a href="https://github.com/golang/go/tree/8f9bfa9b7b7739324e73b4f19280caa2011e6ae8/src/runtime">runtime source
+in the heavily documented Go <a href="https://github.com/golang/go/tree/8f9bfa9b7b7739324e73b4f19280caa2011e6ae8/src/runtime"  class="external-link" target="_blank" rel="noopener">runtime source
 code</a>.</p>
 </blockquote>
 <p>In full, we are performing the following steps:</p>
@@ -776,16 +816,16 @@ returning. (instructions: <code>90088</code> - <code>90090</code>)</li>
 <blockquote>
 <p>Note: the aforementioned &ldquo;stack-based calling convention&rdquo; is not applied with
 <code>runtime.gcWriteBarrier</code>, which receives the destination write address in
-<code>t0</code>, and the source value in <code>t1</code>. This is called out <a href="https://github.com/golang/go/blob/7ec6ef432a85a390365f2daed788f0d14c830c73/src/runtime/asm_riscv64.s#L722">in the
+<code>t0</code>, and the source value in <code>t1</code>. This is called out <a href="https://github.com/golang/go/blob/7ec6ef432a85a390365f2daed788f0d14c830c73/src/runtime/asm_riscv64.s#L722"  class="external-link" target="_blank" rel="noopener">in the
 implementation</a>.</p>
 </blockquote>
 <p>Because the address in <code>g</code> lives on the heap, we won&rsquo;t encounter the same issue
 we saw in our C program when we subsequently call <code>second()</code> and write <code>2</code> on
 the stack for <code>b</code>. Let&rsquo;s fire up GDB to see this in action.</p>
 <p>Start QEMU:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ qemu-riscv64 -g 1234 main
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ qemu-riscv64 -g 1234 main
 </span></span></code></pre></div><p>Start GDB:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>$ riscv64-unknown-linux-gnu-gdb main -ex &#34;target remote :1234&#34; -ex &#34;break main.first&#34; -ex &#34;break main.second&#34;
 </span></span><span style="display:flex;"><span>Breakpoint 1 at 0x90044: file /home/dan/code/github.com/hasheddan/blog-code/main.go, line 8.
 </span></span><span style="display:flex;"><span>Breakpoint 2 at 0x900b0: file /home/dan/code/github.com/hasheddan/blog-code/main.go, line 13.
@@ -828,7 +868,7 @@ the stack for <code>b</code>. Let&rsquo;s fire up GDB to see this in action.</p>
 </span></span></code></pre></div><p>So far we have seen that <code>runtime.newobject</code> did in fact give us an address on
 the heap, and that we have written <code>1</code> to that address. Next, let&rsquo;s check
 whether <code>runtime.writeBarrier.enabled</code> is set.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) si
 </span></span><span style="display:flex;"><span>0x000000000009005c	9		g = &amp;a
 </span></span><span style="display:flex;"><span>(gdb) si
@@ -837,7 +877,7 @@ whether <code>runtime.writeBarrier.enabled</code> is set.</p>
 </span></span><span style="display:flex;"><span>t0             0x0	0
 </span></span></code></pre></div><p>Because the write barrier is not enabled (i.e. <code>t0</code> = <code>0</code>), we should break and
 write directly to <code>g</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) x/8i $pc
 </span></span><span style="display:flex;"><span>=&gt; 0x90060 &lt;main.first+64&gt;:	ld	t1,32(sp)
 </span></span><span style="display:flex;"><span>   0x90064 &lt;main.first+68&gt;:	beqz	t0,0x9006c &lt;main.first+76&gt;
@@ -862,7 +902,7 @@ write directly to <code>g</code>.</p>
 </span></span><span style="display:flex;"><span>   0x90088 &lt;main.first+104&gt;:	ld	ra,0(sp)
 </span></span></code></pre></div><p>And we do! Finally, let&rsquo;s continue to <code>second()</code> and take a look at the stack
 address that <code>2</code> is written to.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) c
 </span></span><span style="display:flex;"><span>Continuing.
 </span></span><span style="display:flex;"><span>
@@ -902,7 +942,7 @@ write of <code>2</code> to the stack in <code>second()</code>.</p>
 <h2 id="how-does-rust-handle-this">
   How does Rust handle this?
   <a class="heading-link" href="#how-does-rust-handle-this">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -924,7 +964,7 @@ error messages to help us understand why the operation we are trying to perform
 may lead to undesirable behavior. This is exemplified if we try to reproduce a
 program that looks similar to our C and Go implementations.</p>
 <p><code>main.rs</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">static</span> <span style="color:#fff;font-weight:bold">mut</span> G: <span style="color:#fff;font-weight:bold">&amp;</span><span style="color:#fff;font-weight:bold">i32</span> = &amp;<span style="color:#ff0;font-weight:bold">0</span>;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">fn</span> first() {
@@ -942,15 +982,15 @@ program that looks similar to our C and Go implementations.</p>
 </span></span><span style="display:flex;"><span>    println!(<span style="color:#0ff;font-weight:bold">&#34;</span><span style="color:#0ff;font-weight:bold">{}</span><span style="color:#0ff;font-weight:bold">&#34;</span>, *G)
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>Attempting to compile this program results in three errors:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-mysql" data-lang="mysql"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-mysql" data-lang="mysql"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#f00">$</span> cargo build
 </span></span><span style="display:flex;"><span>   Compiling blog-code v0.<span style="color:#ff0;font-weight:bold">1</span>.<span style="color:#ff0;font-weight:bold">0</span> (/home/dan/code/github.com/hasheddan/blog-code)
 </span></span><span style="display:flex;"><span>error[E0597]: `a` does <span style="color:#fff;font-weight:bold">not</span> live <span style="color:#fff;font-weight:bold">long</span> enough
-</span></span><span style="display:flex;"><span> --&gt; main.rs:<span style="color:#ff0;font-weight:bold">5</span>:<span style="color:#ff0;font-weight:bold">9</span>
-</span></span><span style="display:flex;"><span>  |
+</span></span><span style="display:flex;"><span> <span style="color:#007f7f">--&gt; main.rs:5:9
+</span></span></span><span style="display:flex;"><span>  |
 </span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">5</span> |     G = &amp;a;
-</span></span><span style="display:flex;"><span>  |     ----^^
-</span></span><span style="display:flex;"><span>  |     |   |
+</span></span><span style="display:flex;"><span>  |     <span style="color:#007f7f">----^^
+</span></span></span><span style="display:flex;"><span>  |     |   |
 </span></span><span style="display:flex;"><span>  |     |   borrowed value does <span style="color:#fff;font-weight:bold">not</span> live <span style="color:#fff;font-weight:bold">long</span> enough
 </span></span><span style="display:flex;"><span>  |     assignment requires that `a` <span style="color:#fff;font-weight:bold">is</span> borrowed <span style="color:#fff;font-weight:bold">for</span> `<span style="color:#0ff;font-weight:bold">&#39;static`
 </span></span></span><span style="display:flex;"><span><span style="color:#0ff;font-weight:bold">6 | }
@@ -976,9 +1016,9 @@ program that looks similar to our C and Go implementations.</p>
 </blockquote>
 <blockquote>
 <p>Note: for more information on how to cross-compile Rust programs for RISC-V,
-check out this <a href="https://danielmangum.com/posts/risc-v-bytes-rust-cross-compilation/">earlier
+check out this <a href="https://danielmangum.com/posts/risc-v-bytes-rust-cross-compilation/"  class="external-link" target="_blank" rel="noopener">earlier
 post</a> in
-the <a href="https://danielmangum.com/categories/risc-v-bytes/">RISC-V Bytes series</a>.</p>
+the <a href="https://danielmangum.com/categories/risc-v-bytes/"  class="external-link" target="_blank" rel="noopener">RISC-V Bytes series</a>.</p>
 </blockquote>
 <p>The second two are more obvious than the first, and actually happen to be the
 same error (<code>error[E0133]</code>) in two different locations. Fortunately, the
@@ -990,14 +1030,14 @@ protect us from mutating a global variable (variables with <code>'static</code> 
 outlive all other lifetimes), which, as the additional note in our Rust compiler
 error states, can lead to complex and dangerous bugs in multi-threaded programs.</p>
 <p>However, Rust doesn&rsquo;t say that we just can&rsquo;t use mutable static variables. In
-fact, <a href="https://doc.rust-lang.org/reference/items/static-items.html#mutable-statics">the
+fact, <a href="https://doc.rust-lang.org/reference/items/static-items.html#mutable-statics"  class="external-link" target="_blank" rel="noopener">the
 documentation</a>
 points out that mutable statics &ldquo;are still very useful&rdquo;, especially when
 integrating with C libraries. What Rust does force us to do is denote that their
 usage is <code>unsafe</code>, making it quite obvious that the block of code should be
 handled with care. Let&rsquo;s update our program as instructed and recompile.</p>
 <p><code>main.rs</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">static</span> <span style="color:#fff;font-weight:bold">mut</span> G: <span style="color:#fff;font-weight:bold">&amp;</span><span style="color:#fff;font-weight:bold">i32</span> = &amp;<span style="color:#ff0;font-weight:bold">0</span>;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">fn</span> first() {
@@ -1018,15 +1058,15 @@ handled with care. Let&rsquo;s update our program as instructed and recompile.</
 </span></span><span style="display:flex;"><span>        println!(<span style="color:#0ff;font-weight:bold">&#34;</span><span style="color:#0ff;font-weight:bold">{}</span><span style="color:#0ff;font-weight:bold">&#34;</span>, *G)
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-mysql" data-lang="mysql"><span style="display:flex;"><span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-mysql" data-lang="mysql"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#f00">$</span> cargo build
 </span></span><span style="display:flex;"><span>   Compiling blog-code v0.<span style="color:#ff0;font-weight:bold">1</span>.<span style="color:#ff0;font-weight:bold">0</span> (/home/dan/code/github.com/hasheddan/blog-code)
 </span></span><span style="display:flex;"><span>error[E0597]: `a` does <span style="color:#fff;font-weight:bold">not</span> live <span style="color:#fff;font-weight:bold">long</span> enough
-</span></span><span style="display:flex;"><span> --&gt; main.rs:<span style="color:#ff0;font-weight:bold">6</span>:<span style="color:#ff0;font-weight:bold">13</span>
-</span></span><span style="display:flex;"><span>  |
+</span></span><span style="display:flex;"><span> <span style="color:#007f7f">--&gt; main.rs:6:13
+</span></span></span><span style="display:flex;"><span>  |
 </span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">6</span> |         G = &amp;a;
-</span></span><span style="display:flex;"><span>  |         ----^^
-</span></span><span style="display:flex;"><span>  |         |   |
+</span></span><span style="display:flex;"><span>  |         <span style="color:#007f7f">----^^
+</span></span></span><span style="display:flex;"><span>  |         |   |
 </span></span><span style="display:flex;"><span>  |         |   borrowed value does <span style="color:#fff;font-weight:bold">not</span> live <span style="color:#fff;font-weight:bold">long</span> enough
 </span></span><span style="display:flex;"><span>  |         assignment requires that `a` <span style="color:#fff;font-weight:bold">is</span> borrowed <span style="color:#fff;font-weight:bold">for</span> `<span style="color:#0ff;font-weight:bold">&#39;static`
 </span></span></span><span style="display:flex;"><span><span style="color:#0ff;font-weight:bold">7 |     }
@@ -1043,7 +1083,7 @@ annotation not only allows us to compile successfully, but also ensures that <co
 does not live on the stack, meaning that a future procedure cannot overwrite its
 value in memory.</p>
 <p><code>main.rs</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">static</span> <span style="color:#fff;font-weight:bold">mut</span> G: <span style="color:#fff;font-weight:bold">&amp;</span><span style="color:#fff;font-weight:bold">i32</span> = &amp;<span style="color:#ff0;font-weight:bold">0</span>;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">fn</span> first() {
@@ -1064,24 +1104,24 @@ value in memory.</p>
 </span></span><span style="display:flex;"><span>        println!(<span style="color:#0ff;font-weight:bold">&#34;</span><span style="color:#0ff;font-weight:bold">{}</span><span style="color:#0ff;font-weight:bold">&#34;</span>, *G)
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>$ cargo build
 </span></span><span style="display:flex;"><span>    Finished dev [unoptimized + debuginfo] target(s) in 0.00s
 </span></span></code></pre></div><p>Running our program will result in the expected output of <code>1</code>:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>$ ./target/riscv64gc-unknown-linux-gnu/debug/blog-code 
 </span></span><span style="display:flex;"><span>1
 </span></span></code></pre></div><p>For completeness, let&rsquo;s dump the machine code and bring out GDB to see what is
 actually being executed.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#f00">000000000001234</span>a <span style="color:#f00">&lt;</span>_ZN9blog_code5first17h704821ce71949405E<span style="color:#f00">&gt;</span>:
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">1234</span>a:       <span style="color:#f00">1141</span>                    addi    sp,sp,-<span style="color:#ff0;font-weight:bold">16</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">1234</span>c:       <span style="color:#f00">00078517</span>                auipc   a0,<span style="color:#ff0;font-weight:bold">0x78</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">12350:</span>       ae850513                addi    a0,a0,-<span style="color:#ff0;font-weight:bold">1304</span> <span style="color:#007f7f"># 89e34 &lt;buffer_free+0x32&gt;
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>   <span style="color:#f00">12354:</span>       e42a                    sd      a0,<span style="color:#ff0;font-weight:bold">8</span>(sp)
+</span></span></span><span style="display:flex;"><span>   <span style="color:#f00">12354:</span>       e42a                    sd      a0,<span style="color:#ff0;font-weight:bold">8</span>(sp)
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">12356:</span>       <span style="color:#f00">000</span>ab597                auipc   a1,<span style="color:#ff0;font-weight:bold">0xab</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">1235</span>a:       <span style="color:#f00">78</span>a58593                addi    a1,a1,<span style="color:#ff0;font-weight:bold">1930</span> <span style="color:#007f7f"># bdae0 &lt;_ZN9blog_code1G17hdf4e2a24b3404040E&gt;
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>   <span style="color:#f00">1235</span>e:       e188                    sd      a0,<span style="color:#ff0;font-weight:bold">0</span>(a1)
+</span></span></span><span style="display:flex;"><span>   <span style="color:#f00">1235</span>e:       e188                    sd      a0,<span style="color:#ff0;font-weight:bold">0</span>(a1)
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">12360:</span>       <span style="color:#f00">0141</span>                    addi    sp,sp,<span style="color:#ff0;font-weight:bold">16</span>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">12362:</span>       <span style="color:#f00">8082</span>                    ret
 </span></span><span style="display:flex;"><span>
@@ -1093,10 +1133,10 @@ actually being executed.</p>
 </span></span><span style="display:flex;"><span>   <span style="color:#f00">1236</span>c:       <span style="color:#f00">8082</span>                    ret
 </span></span></code></pre></div><blockquote>
 <p>What are those funky symbols for <code>first()</code> and <code>second()</code>? They are the result
-of <a href="https://en.wikipedia.org/wiki/Name_mangling">name mangling</a>, which allows
+of <a href="https://en.wikipedia.org/wiki/Name_mangling"  class="external-link" target="_blank" rel="noopener">name mangling</a>, which allows
 languages to avoid symbol name conflicts when supporting features such as
 generics. You can read more about the <code>legacy</code> and <code>v0</code> name mangling schemes
-in Rust in the <a href="https://rust-lang.github.io/rfcs/2603-rust-symbol-name-mangling-v0.html">v0
+in Rust in the <a href="https://rust-lang.github.io/rfcs/2603-rust-symbol-name-mangling-v0.html"  class="external-link" target="_blank" rel="noopener">v0
 RFC</a>.</p>
 </blockquote>
 <p>This looks much more similar to our original C program, and we once again see
@@ -1109,9 +1149,9 @@ address of <code>a</code> is actually in <code>.rodata</code>), so even though <
 <code>16</code> byte stack frame and writes <code>2</code> to <code>8(sp)</code>, it will not impact the value
 that <code>G</code> points to. We can see this in action in our debugger.</p>
 <p>Start QEMU:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ qemu-riscv64 -g 1234 target/riscv64gc-unknown-linux-gnu/debug/blog-code
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ qemu-riscv64 -g 1234 target/riscv64gc-unknown-linux-gnu/debug/blog-code
 </span></span></code></pre></div><p>Start GDB:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>$ riscv64-unknown-linux-gnu-gdb target/riscv64gc-unknown-linux-gnu/debug/blog-code -ex &#34;target remote :1234&#34; -ex &#34;break first&#34; -ex &#34;break second&#34;
 </span></span><span style="display:flex;"><span>(gdb) c
 </span></span><span style="display:flex;"><span>Continuing.
@@ -1150,7 +1190,7 @@ that <code>G</code> points to. We can see this in action in our debugger.</p>
 </span></span></code></pre></div><p>After stepping through the body of <code>first()</code> we see that <code>G</code> (<code>0xbdae0</code>)
 contains <code>0x00089e34</code>, which contains the value <code>1</code>. If we also step through
 <code>second()</code>, we can see that all it does is write <code>2</code> to the stack.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) c
 </span></span><span style="display:flex;"><span>Continuing.
 </span></span><span style="display:flex;"><span>
@@ -1191,7 +1231,7 @@ and explicitly where not.</p>
 <h2 id="concluding-thoughts">
   Concluding Thoughts
   <a class="heading-link" href="#concluding-thoughts">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -1206,7 +1246,7 @@ mutability, and more.</p>
 interested in learning more about RISC-V and low-level software in general. If I
 can do a better job of reaching that goal, or you have any questions or
 comments, please feel free to send me a message
-<a href="https://twitter.com/hasheddan">@hasheddan</a> on Twitter!</p>
+<a href="https://twitter.com/hasheddan"  class="external-link" target="_blank" rel="noopener">@hasheddan</a> on Twitter!</p>
 
       </div>
 
@@ -1215,6 +1255,10 @@ comments, please feel free to send me a message
         
 
 
+        
+        
+        
+        
         
         
         
@@ -1234,7 +1278,7 @@ comments, please feel free to send me a message
      Daniel Mangum 
     ·
     
-    Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>
@@ -1245,24 +1289,34 @@ comments, please feel free to send me a message
 
   
   
-  <script src="https://danielmangum.com/js/coder.min.27afce394fb6284f521b3fbc9f6a8326342333c3092267f3944d770489876fed.js" integrity="sha256-J6/OOU&#43;2KE9SGz&#43;8n2qDJjQjM8MJImfzlE13BImHb&#43;0="></script>
+  <script src="https://danielmangum.com/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
   
 
   
 
   
-<script type="application/javascript">
-var doNotTrack = false;
-if (!doNotTrack) {
-	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-	ga('create', 'UA-116820283-1', 'auto');
-	
-	ga('send', 'pageview');
-}
-</script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 

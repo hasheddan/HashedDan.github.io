@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>
+
+<head>
+  <title>
   USB On-The-Go on the ESP32-S3 · Daniel Mangum
 </title>
-    <meta charset="utf-8">
+  <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 
@@ -12,27 +13,48 @@
 
 
 <meta name="author" content="Daniel Mangum">
-<meta name="description" content="The ESP32-S3 is a popular microcontroller (MCU) for a variety of reasons, such as its support for external pseudostatic RAM (PSRAM). One of its lesser known features is its Universal Serial Bus (USB) On-The-Go (OTG) controller.
-The previously released ESP32-S2, as well as the new ESP32-P4, also have USB OTG support, with the latter having two controllers.
-USB OTG devices can act as a device or as a host. This is a popular feature for smartphones, which, when attached to a laptop or desktop should act as a device, but may want to act as a host for some peripherals, such as a keyboard, that may be attached to it.">
+<meta name="description" content="The ESP32-S3 is a popular
+microcontroller (MCU) for a variety of reasons, such as its support for
+external pseudostatic RAM
+(PSRAM). One
+of its lesser known features is its Universal Serial Bus
+(USB) On-The-Go
+(OTG) controller.
+
+The previously released
+ESP32-S2, as well as
+the new ESP32-P4, also
+have USB OTG support, with the latter having two controllers.
+
+USB OTG devices can act as a device or as a host. This is a popular feature for
+smartphones, which, when attached to a laptop or desktop should act as a device,
+but may want to act as a host for some peripherals, such as a keyboard, that may
+be attached to it. The same can be true for a microcontroller, which may be
+programmed or debugged as a USB device, but may want to act as a host during
+normal operation.">
 <meta name="keywords" content="blog,developer,personal">
 
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png"/>
 
-<meta name="twitter:title" content="USB On-The-Go on the ESP32-S3"/>
-<meta name="twitter:description" content="The ESP32-S3 is a popular microcontroller (MCU) for a variety of reasons, such as its support for external pseudostatic RAM (PSRAM). One of its lesser known features is its Universal Serial Bus (USB) On-The-Go (OTG) controller.
-The previously released ESP32-S2, as well as the new ESP32-P4, also have USB OTG support, with the latter having two controllers.
-USB OTG devices can act as a device or as a host. This is a popular feature for smartphones, which, when attached to a laptop or desktop should act as a device, but may want to act as a host for some peripherals, such as a keyboard, that may be attached to it."/>
 
-<meta property="og:title" content="USB On-The-Go on the ESP32-S3" />
-<meta property="og:description" content="The ESP32-S3 is a popular microcontroller (MCU) for a variety of reasons, such as its support for external pseudostatic RAM (PSRAM). One of its lesser known features is its Universal Serial Bus (USB) On-The-Go (OTG) controller.
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png">
+	<meta name="twitter:title" content="USB On-The-Go on the ESP32-S3">
+	<meta name="twitter:description" content="The ESP32-S3 is a popular microcontroller (MCU) for a variety of reasons, such as its support for external pseudostatic RAM (PSRAM). One of its lesser known features is its Universal Serial Bus (USB) On-The-Go (OTG) controller.
 The previously released ESP32-S2, as well as the new ESP32-P4, also have USB OTG support, with the latter having two controllers.
-USB OTG devices can act as a device or as a host. This is a popular feature for smartphones, which, when attached to a laptop or desktop should act as a device, but may want to act as a host for some peripherals, such as a keyboard, that may be attached to it." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://danielmangum.com/posts/usb-otg-esp32s3/" /><meta property="og:image" content="https://danielmangum.com/images/twitter-card.png"/><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2024-11-11T01:41:34-06:00" />
-<meta property="article:modified_time" content="2024-11-11T01:41:34-06:00" />
+USB OTG devices can act as a device or as a host. This is a popular feature for smartphones, which, when attached to a laptop or desktop should act as a device, but may want to act as a host for some peripherals, such as a keyboard, that may be attached to it. The same can be true for a microcontroller, which may be programmed or debugged as a USB device, but may want to act as a host during normal operation.">
+
+<meta property="og:url" content="https://danielmangum.com/posts/usb-otg-esp32s3/">
+	<meta property="og:site_name" content="Daniel Mangum">
+	<meta property="og:title" content="USB On-The-Go on the ESP32-S3">
+	<meta property="og:description" content="The ESP32-S3 is a popular microcontroller (MCU) for a variety of reasons, such as its support for external pseudostatic RAM (PSRAM). One of its lesser known features is its Universal Serial Bus (USB) On-The-Go (OTG) controller.
+The previously released ESP32-S2, as well as the new ESP32-P4, also have USB OTG support, with the latter having two controllers.
+USB OTG devices can act as a device or as a host. This is a popular feature for smartphones, which, when attached to a laptop or desktop should act as a device, but may want to act as a host for some peripherals, such as a keyboard, that may be attached to it. The same can be true for a microcontroller, which may be programmed or debugged as a USB device, but may want to act as a host during normal operation.">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2024-11-11T01:41:34-06:00">
+		<meta property="article:modified_time" content="2024-11-11T01:41:34-06:00">
+		<meta property="og:image" content="https://danielmangum.com/images/twitter-card.png">
 
 
 
@@ -40,12 +62,14 @@ USB OTG devices can act as a device or as a host. This is a popular feature for 
 <link rel="canonical" href="https://danielmangum.com/posts/usb-otg-esp32s3/">
 
 
-<link rel="preload" href="https://danielmangum.com/fonts/forkawesome-webfont.woff2?v=1.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.36f76aaf39a14ecf5c3a3c6250dcaf06c238b3d8365d17d646f95cb1874e852b.css" integrity="sha256-NvdqrzmhTs9cOjxiUNyvBsI4s9g2XRfWRvlcsYdOhSs=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.99567d92fecf5fea9cb7334988cf143f47317b7af46c0b00d9d2f887406436ff.css" integrity="sha256-mVZ9kv7PX&#43;qctzNJiM8UP0cxe3r0bAsA2dL4h0BkNv8=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -55,7 +79,7 @@ USB OTG devices can act as a device or as a host. This is a popular feature for 
   
     
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.216e36d3eaf6f4cdfd67dc1200c49a8169e6478102977b3e9ac51a064c57054c.css" integrity="sha256-IW420&#43;r29M39Z9wSAMSagWnmR4ECl3s&#43;msUaBkxXBUw=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.18009bfd4d743e18b114540e52f4779776386464bc365c00d3717af96f8936b2.css" integrity="sha256-GACb/U10PhixFFQOUvR3l3Y4ZGS8NlwA03F6&#43;W&#43;JNrI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -63,13 +87,14 @@ USB OTG devices can act as a device or as a host. This is a popular feature for 
  
   
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.7eb906735c986306997653e3c0f049b4c53e1ab1f240f25728f2c1c67d31cd61.css" integrity="sha256-frkGc1yYYwaZdlPjwPBJtMU&#43;GrHyQPJXKPLBxn0xzWE=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.0a323dfbe34c80271fad4482c4dfdc3cf4cfba74fb483668b41b610b2319f58a.css" integrity="sha256-CjI9&#43;&#43;NMgCcfrUSCxN/cPPTPunT7SDZotBthCyMZ9Yo=" crossorigin="anonymous" media="screen" />
   
 
 
 
 
 
+<link rel="icon" type="image/svg+xml" href="https://danielmangum.com/images/favicon.svg" sizes="any">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-16x16.png" sizes="16x16">
 
@@ -82,13 +107,12 @@ USB OTG devices can act as a device or as a host. This is a popular feature for 
 
 
 
-<meta name="generator" content="Hugo 0.111.3">
 
 
 
 
 
-  </head>
+</head>
 
 
 
@@ -99,7 +123,7 @@ USB OTG devices can act as a device or as a host. This is a popular feature for 
   
 <div class="float-container">
     <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
     </a>
 </div>
 
@@ -107,31 +131,50 @@ USB OTG devices can act as a device or as a host. This is a popular feature for 
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
+    
     <a class="navigation-title" href="https://danielmangum.com/">
       Daniel Mangum
     </a>
     
+    
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa fa-bars fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
       <ul class="navigation-list">
         
+        
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/categories/risc-v-bytes/">[RISC-V Bytes]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/categories/risc-v-bytes/">
+                [RISC-V Bytes]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/risc-v-tips/">[RISC-V Tips]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/risc-v-tips/">
+                [RISC-V Tips]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/posts/">[Blog]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/posts/">
+                [Blog]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/about/">[About]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/about/">
+                [About]
+	            </a>
             </li>
           
         
@@ -157,13 +200,13 @@ USB OTG devices can act as a device or as a host. This is a popular feature for 
         <div class="post-meta">
           <div class="date">
             <span class="posted-on">
-              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2024-11-11T01:41:34-06:00">
                 November 11, 2024
               </time>
             </span>
             <span class="reading-time">
-              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
               9-minute read
             </span>
           </div>
@@ -173,19 +216,22 @@ USB OTG devices can act as a device or as a host. This is a popular feature for 
         </div>
       </header>
 
+      
+
+
       <div class="post-content">
         
-        <p>The <a href="https://www.espressif.com/en/products/socs/esp32-s3">ESP32-S3</a> is a popular
-microcontroller (MCU) for a variety of reasons, such as its <a href="https://danielmangum.com/posts/static-alloc-external-ram-esp32/">support for
+        <p>The <a href="https://www.espressif.com/en/products/socs/esp32-s3"  class="external-link" target="_blank" rel="noopener">ESP32-S3</a> is a popular
+microcontroller (MCU) for a variety of reasons, such as its <a href="https://danielmangum.com/posts/static-alloc-external-ram-esp32/"  class="external-link" target="_blank" rel="noopener">support for
 external pseudostatic RAM
 (PSRAM)</a>. One
-of its lesser known features is its <a href="https://en.wikipedia.org/wiki/USB">Universal Serial Bus
-(USB)</a> <a href="https://en.wikipedia.org/wiki/USB_On-The-Go">On-The-Go
+of its lesser known features is its <a href="https://en.wikipedia.org/wiki/USB"  class="external-link" target="_blank" rel="noopener">Universal Serial Bus
+(USB)</a> <a href="https://en.wikipedia.org/wiki/USB_On-The-Go"  class="external-link" target="_blank" rel="noopener">On-The-Go
 (OTG)</a> controller.</p>
 <blockquote>
 <p>The previously released
-<a href="https://www.espressif.com/en/products/socs/esp32-s2">ESP32-S2</a>, as well as
-the new <a href="https://www.espressif.com/en/products/socs/esp32-p4">ESP32-P4</a>, also
+<a href="https://www.espressif.com/en/products/socs/esp32-s2"  class="external-link" target="_blank" rel="noopener">ESP32-S2</a>, as well as
+the new <a href="https://www.espressif.com/en/products/socs/esp32-p4"  class="external-link" target="_blank" rel="noopener">ESP32-P4</a>, also
 have USB OTG support, with the latter having two controllers.</p>
 </blockquote>
 <p>USB OTG devices can act as a device or as a host. This is a popular feature for
@@ -194,18 +240,18 @@ but may want to act as a host for some peripherals, such as a keyboard, that may
 be attached to it. The same can be true for a microcontroller, which may be
 programmed or debugged as a USB device, but may want to act as a host during
 normal operation.</p>
-<p>Espressif&rsquo;s <a href="https://github.com/espressif/esp-idf">esp-idf</a> includes a <a href="https://docs.espressif.com/projects/esp-idf/en/v5.2.3/esp32s3/api-reference/peripherals/usb_host.html">USB Host
+<p>Espressif&rsquo;s <a href="https://github.com/espressif/esp-idf"  class="external-link" target="_blank" rel="noopener">esp-idf</a> includes a <a href="https://docs.espressif.com/projects/esp-idf/en/v5.2.3/esp32s3/api-reference/peripherals/usb_host.html"  class="external-link" target="_blank" rel="noopener">USB Host
 Library</a>,
 which can configure the USB controller to act as an OTG host, then exposes
 operations via higher level APIs. Though Espressif doesn&rsquo;t document it anywhere,
 looking through the USB device and host driver implementations reveals that the
-ESP32-S3 uses the popular <a href="https://www.synopsys.com/dw/ipdir.php?ds=dwc_usb_2_0_hs_otg">Synopsys DesignWare Core (DWC2) USB 2.0 OTG
+ESP32-S3 uses the popular <a href="https://www.synopsys.com/dw/ipdir.php?ds=dwc_usb_2_0_hs_otg"  class="external-link" target="_blank" rel="noopener">Synopsys DesignWare Core (DWC2) USB 2.0 OTG
 Controller</a>, which
-is also used by <a href="https://www.st.com/en/microcontrollers-microprocessors.html">STM32
+is also used by <a href="https://www.st.com/en/microcontrollers-microprocessors.html"  class="external-link" target="_blank" rel="noopener">STM32
 MCUs</a> and many
 others. Most of the configuration of the controller has to be reverse engineered
 because Synopsys does not publish documentation on its cores, nor does it allow
-for manufacturers to do so. The <a href="https://www.espressif.com/sites/default/files/documentation/esp32-s3_technical_reference_manual_en.pdf">ESP32-S3 Technical Reference
+for manufacturers to do so. The <a href="https://www.espressif.com/sites/default/files/documentation/esp32-s3_technical_reference_manual_en.pdf"  class="external-link" target="_blank" rel="noopener">ESP32-S3 Technical Reference
 Manual</a>
 only says the following in USB OTG controller register documentation (section
 32.5):</p>
@@ -223,24 +269,24 @@ accessed via abstractions offered by the Host Library.</p>
 <li>USB Hub Driver</li>
 </ul>
 <p>These layers are configured on a call to
-<a href="https://github.com/espressif/esp-idf/blob/ce6085349f8d5a95fc857e28e2d73d73dd3629b5/components/usb/usb_host.c#L438"><code>usb_host_install()</code></a>.
+<a href="https://github.com/espressif/esp-idf/blob/ce6085349f8d5a95fc857e28e2d73d73dd3629b5/components/usb/usb_host.c#L438"  class="external-link" target="_blank" rel="noopener"><code>usb_host_install()</code></a>.
 While there are a number of steps required for configuration, the most pertitent
 to enabling OTG host functionality is setting the proper signals in the USB PHY.
 In
-<a href="https://github.com/espressif/esp-idf/blob/ce6085349f8d5a95fc857e28e2d73d73dd3629b5/components/usb/usb_phy.c#L275"><code>usb_phy_new()</code></a>,
+<a href="https://github.com/espressif/esp-idf/blob/ce6085349f8d5a95fc857e28e2d73d73dd3629b5/components/usb/usb_phy.c#L275"  class="external-link" target="_blank" rel="noopener"><code>usb_phy_new()</code></a>,
 the call to
-<a href="https://github.com/espressif/esp-idf/blob/ce6085349f8d5a95fc857e28e2d73d73dd3629b5/components/usb/usb_phy.c#L122"><code>usb_phy_otg_set_mode()</code></a>
+<a href="https://github.com/espressif/esp-idf/blob/ce6085349f8d5a95fc857e28e2d73d73dd3629b5/components/usb/usb_phy.c#L122"  class="external-link" target="_blank" rel="noopener"><code>usb_phy_otg_set_mode()</code></a>
 configures the PHY in host or device mode by connecting the proper peripheral
 signals to logical 0 (<code>GPIO_MATRIX_CONST_ZERO_INPUT</code>) or 1
 (<code>GPIO_MATRIX_CONST_ONE_INPUT</code>).</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">if</span> (mode == USB_OTG_MODE_HOST) {
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">if</span> (mode == USB_OTG_MODE_HOST) {
 </span></span><span style="display:flex;"><span>        esp_rom_gpio_connect_in_signal(GPIO_MATRIX_CONST_ZERO_INPUT, USB_OTG_IDDIG_IN_IDX, <span style="color:#fff;font-weight:bold">false</span>);     <span style="color:#007f7f">// connected connector is A side
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>        esp_rom_gpio_connect_in_signal(GPIO_MATRIX_CONST_ZERO_INPUT, USB_SRP_BVALID_IN_IDX, <span style="color:#fff;font-weight:bold">false</span>);
+</span></span></span><span style="display:flex;"><span>        esp_rom_gpio_connect_in_signal(GPIO_MATRIX_CONST_ZERO_INPUT, USB_SRP_BVALID_IN_IDX, <span style="color:#fff;font-weight:bold">false</span>);
 </span></span><span style="display:flex;"><span>        esp_rom_gpio_connect_in_signal(GPIO_MATRIX_CONST_ONE_INPUT, USB_OTG_VBUSVALID_IN_IDX, <span style="color:#fff;font-weight:bold">false</span>);  <span style="color:#007f7f">// receiving a valid Vbus from host
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>        esp_rom_gpio_connect_in_signal(GPIO_MATRIX_CONST_ONE_INPUT, USB_OTG_AVALID_IN_IDX, <span style="color:#fff;font-weight:bold">false</span>);     <span style="color:#007f7f">// HIGH to force USB host mode
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>        <span style="color:#fff;font-weight:bold">if</span> (handle-&gt;target == USB_PHY_TARGET_INT) {
+</span></span></span><span style="display:flex;"><span>        esp_rom_gpio_connect_in_signal(GPIO_MATRIX_CONST_ONE_INPUT, USB_OTG_AVALID_IN_IDX, <span style="color:#fff;font-weight:bold">false</span>);     <span style="color:#007f7f">// HIGH to force USB host mode
+</span></span></span><span style="display:flex;"><span>        <span style="color:#fff;font-weight:bold">if</span> (handle-&gt;target == USB_PHY_TARGET_INT) {
 </span></span><span style="display:flex;"><span>            <span style="color:#007f7f">// Configure pull resistors for host
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>            <span style="color:#fff;font-weight:bold">usb_wrap_pull_override_vals_t</span> vals = {
+</span></span></span><span style="display:flex;"><span>            <span style="color:#fff;font-weight:bold">usb_wrap_pull_override_vals_t</span> vals = {
 </span></span><span style="display:flex;"><span>                .dp_pu = <span style="color:#fff;font-weight:bold">false</span>,
 </span></span><span style="display:flex;"><span>                .dm_pu = <span style="color:#fff;font-weight:bold">false</span>,
 </span></span><span style="display:flex;"><span>                .dp_pd = <span style="color:#fff;font-weight:bold">true</span>,
@@ -250,28 +296,28 @@ signals to logical 0 (<code>GPIO_MATRIX_CONST_ZERO_INPUT</code>) or 1
 </span></span><span style="display:flex;"><span>        }
 </span></span><span style="display:flex;"><span>    } <span style="color:#fff;font-weight:bold">else</span> <span style="color:#fff;font-weight:bold">if</span> (mode == USB_OTG_MODE_DEVICE) {
 </span></span><span style="display:flex;"><span>        esp_rom_gpio_connect_in_signal(GPIO_MATRIX_CONST_ONE_INPUT, USB_OTG_IDDIG_IN_IDX, <span style="color:#fff;font-weight:bold">false</span>);      <span style="color:#007f7f">// connected connector is mini-B side
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>        esp_rom_gpio_connect_in_signal(GPIO_MATRIX_CONST_ONE_INPUT, USB_SRP_BVALID_IN_IDX, <span style="color:#fff;font-weight:bold">false</span>);     <span style="color:#007f7f">// HIGH to force USB device mode
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>        esp_rom_gpio_connect_in_signal(GPIO_MATRIX_CONST_ONE_INPUT, USB_OTG_VBUSVALID_IN_IDX, <span style="color:#fff;font-weight:bold">false</span>);  <span style="color:#007f7f">// receiving a valid Vbus from device
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>        esp_rom_gpio_connect_in_signal(GPIO_MATRIX_CONST_ZERO_INPUT, USB_OTG_AVALID_IN_IDX, <span style="color:#fff;font-weight:bold">false</span>);
+</span></span></span><span style="display:flex;"><span>        esp_rom_gpio_connect_in_signal(GPIO_MATRIX_CONST_ONE_INPUT, USB_SRP_BVALID_IN_IDX, <span style="color:#fff;font-weight:bold">false</span>);     <span style="color:#007f7f">// HIGH to force USB device mode
+</span></span></span><span style="display:flex;"><span>        esp_rom_gpio_connect_in_signal(GPIO_MATRIX_CONST_ONE_INPUT, USB_OTG_VBUSVALID_IN_IDX, <span style="color:#fff;font-weight:bold">false</span>);  <span style="color:#007f7f">// receiving a valid Vbus from device
+</span></span></span><span style="display:flex;"><span>        esp_rom_gpio_connect_in_signal(GPIO_MATRIX_CONST_ZERO_INPUT, USB_OTG_AVALID_IN_IDX, <span style="color:#fff;font-weight:bold">false</span>);
 </span></span><span style="display:flex;"><span>    }
 </span></span></code></pre></div><p>After installation of the host library,
-<a href="https://github.com/espressif/esp-idf/blob/ce6085349f8d5a95fc857e28e2d73d73dd3629b5/components/usb/usb_host.c#L624"><code>usb_host_lib_handle_events()</code></a>
+<a href="https://github.com/espressif/esp-idf/blob/ce6085349f8d5a95fc857e28e2d73d73dd3629b5/components/usb/usb_host.c#L624"  class="external-link" target="_blank" rel="noopener"><code>usb_host_lib_handle_events()</code></a>
 must be called in a loop to process USB host administrative events. Actual
 interaction with devices is handled by
-<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/usb_host.html#clients">clients</a>,
+<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/usb_host.html#clients"  class="external-link" target="_blank" rel="noopener">clients</a>,
 which are registered by calling
-<a href="https://github.com/espressif/esp-idf/blob/ce6085349f8d5a95fc857e28e2d73d73dd3629b5/components/usb/usb_host.c#L771"><code>usb_host_client_register()</code></a>.
-The <a href="https://github.com/espressif/esp-usb">esp-usb</a> project includes <a href="https://github.com/espressif/esp-usb/tree/3aa598dcd98eff4334c289b477f46af939e2ffb2/host/class">a number
+<a href="https://github.com/espressif/esp-idf/blob/ce6085349f8d5a95fc857e28e2d73d73dd3629b5/components/usb/usb_host.c#L771"  class="external-link" target="_blank" rel="noopener"><code>usb_host_client_register()</code></a>.
+The <a href="https://github.com/espressif/esp-usb"  class="external-link" target="_blank" rel="noopener">esp-usb</a> project includes <a href="https://github.com/espressif/esp-usb/tree/3aa598dcd98eff4334c289b477f46af939e2ffb2/host/class"  class="external-link" target="_blank" rel="noopener">a number
 of client
 implementations</a>
-(i.e. &ldquo;device class drivers&rdquo;) for different device classes, but there is also <a href="https://github.com/espressif/esp-idf/tree/master/examples/peripherals/usb/host/usb_host_lib">a
+(i.e. &ldquo;device class drivers&rdquo;) for different device classes, but there is also <a href="https://github.com/espressif/esp-idf/tree/master/examples/peripherals/usb/host/usb_host_lib"  class="external-link" target="_blank" rel="noopener">a
 helpful
 example</a>
 of installing a custom client, which only prints device information.</p>
 <p>In order to run this example, we need to be able to connect devices to an
 ESP32-S3&rsquo;s USB OTG peripheral. The ESP32-S3&rsquo;s USB data lines are connected to
 fixed GPIO pins 19 (D-) and 20 (D+). Fortunately, on the
-<a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html">ESP32-S3-DevKitC-1</a>,
+<a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html"  class="external-link" target="_blank" rel="noopener">ESP32-S3-DevKitC-1</a>,
 these pins are wired to an onboard Micro-USB connector.</p>
 
 
@@ -283,10 +329,10 @@ these pins are wired to an onboard Micro-USB connector.</p>
   />
 </div>
 <p>However, to connect a USB device to the DevKitC, we&rsquo;ll need an OTG cable, such
-as a Micro-USB to Micro-USB, or an OTG adapter. I purchased a <a href="https://www.amazon.com/dp/B0CRP9FPJQ">small adapter
+as a Micro-USB to Micro-USB, or an OTG adapter. I purchased a <a href="https://www.amazon.com/dp/B0CRP9FPJQ"  class="external-link" target="_blank" rel="noopener">small adapter
 from Amazon</a> that has a nice feature of
 supporting Micro-USB to USB-A or USB-C to USB-A. Because the DevKitC also
-includes a <a href="https://www.silabs.com/interface/usb-bridges/usbxpress/device.cp2102n-gqfn20?tab=specs">Silicon Labs CP210x USB-to-UART
+includes a <a href="https://www.silabs.com/interface/usb-bridges/usbxpress/device.cp2102n-gqfn20?tab=specs"  class="external-link" target="_blank" rel="noopener">Silicon Labs CP210x USB-to-UART
 bridge</a>
 that is accessible via a separate Micro-USB port, we can power, program, and
 monitor the output of the ESP32-S3 while its USB peripheral is connected to
@@ -307,36 +353,36 @@ world program and serving as a USB OTG device.</p>
   />
 </div>
 <table>
-<thead>
-<tr>
-<th><strong>ESP32-S3-DevKitC</strong></th>
-<th><strong>USB-to-UART Port</strong></th>
-<th><strong>USB OTG Port</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>OTG Host</strong></td>
-<td>Connected to Laptop</td>
-<td>Connected to OTG Device via Adapter</td>
-</tr>
-<tr>
-<td><strong>OTG Device</strong></td>
-<td>Connected to Laptop</td>
-<td>Connected to OTG Host via Adapter</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th><strong>ESP32-S3-DevKitC</strong></th>
+					<th><strong>USB-to-UART Port</strong></th>
+					<th><strong>USB OTG Port</strong></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>OTG Host</strong></td>
+					<td>Connected to Laptop</td>
+					<td>Connected to OTG Device via Adapter</td>
+			</tr>
+			<tr>
+					<td><strong>OTG Device</strong></td>
+					<td>Connected to Laptop</td>
+					<td>Connected to OTG Host via Adapter</td>
+			</tr>
+	</tbody>
 </table>
 <p>With both kits connected to a laptop as serial devices, we can monitor the
 output of each (Host: <code>ttyUSB0</code>, Device: <code>ttyUSB1</code>).</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ idf.py -p /dev/ttyUSB0 monitor
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ idf.py -p /dev/ttyUSB0 monitor
 </span></span><span style="display:flex;"><span>I (296) main_task: Started on CPU0
 </span></span><span style="display:flex;"><span>I (306) main_task: Calling app_main()
 </span></span><span style="display:flex;"><span>I (306) USB host library example
 </span></span><span style="display:flex;"><span>I (306) Installing USB Host Library
 </span></span><span style="display:flex;"><span>I (346) Registering Client
 </span></span><span style="display:flex;"><span>...
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ idf.py -p /dev/ttyUSB1 monitor
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ idf.py -p /dev/ttyUSB1 monitor
 </span></span><span style="display:flex;"><span>I (295) main_task: Started on CPU0
 </span></span><span style="display:flex;"><span>I (315) main_task: Calling app_main()
 </span></span><span style="display:flex;"><span>Hello world!
@@ -354,7 +400,7 @@ output of each (Host: <code>ttyUSB0</code>, Device: <code>ttyUSB1</code>).</p>
 can see that it is able to successfully fetch device, configuration, interface,
 and endpoint descriptors, as well as string descriptors for manufacturer,
 product, and serial number, from the second DevKitC.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>...
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>...
 </span></span><span style="display:flex;"><span>I (726) Opening device at address 1
 </span></span><span style="display:flex;"><span>I (726) Getting device information
 </span></span><span style="display:flex;"><span>I (726) 	Full speed
@@ -467,12 +513,12 @@ product, and serial number, from the second DevKitC.</p>
 </span></span><span style="display:flex;"><span>68:B6:B3:4D:80:10
 </span></span></code></pre></div><p>I wanted to test this out with some other devices, and being a big fan of
 Raspberry Pi&rsquo;s MCUs, I always have a few
-<a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html">Pico&rsquo;s</a>
+<a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html"  class="external-link" target="_blank" rel="noopener">Pico&rsquo;s</a>
 around the office. I still had one programmed with
-<a href="https://github.com/raspberrypi/debugprobe">picoprobe</a> from <a href="https://danielmangum.com/posts/risc-v-bytes-accessing-pinecil-uart-picoprobe/">my
+<a href="https://github.com/raspberrypi/debugprobe"  class="external-link" target="_blank" rel="noopener">picoprobe</a> from <a href="https://danielmangum.com/posts/risc-v-bytes-accessing-pinecil-uart-picoprobe/"  class="external-link" target="_blank" rel="noopener">my
 post</a>
 about accessing the
-<a href="https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/">Pinecil</a>
+<a href="https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/"  class="external-link" target="_blank" rel="noopener">Pinecil</a>
 UART. I used a second Pico to power the first by connecting the second to the
 laptop, then connecting its VBUS (pin 40) and GND (pin 38) to the VBUS and GND
 on the first. I then connected the first to the OTG host DevKitC.</p>
@@ -487,7 +533,7 @@ on the first. I then connected the first to the OTG host DevKitC.</p>
 </div>
 <p>Sure enough, the USB Host Library client was able to fetch the same information
 from the Pico, identifying it as a <code>Picoprobe (CMSIS-DAP)</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>I (284686) Opening device at address 1
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>I (284686) Opening device at address 1
 </span></span><span style="display:flex;"><span>I (284686) Getting device information
 </span></span><span style="display:flex;"><span>I (284686) 	Full speed
 </span></span><span style="display:flex;"><span>I (284686) 	bConfigurationValue 1
@@ -612,6 +658,10 @@ stack, and examine what capabilities are offered by different types of devices.<
         
         
         
+        
+        
+        
+        
       </footer>
     </article>
 
@@ -628,7 +678,7 @@ stack, and examine what capabilities are offered by different types of devices.<
      Daniel Mangum 
     ·
     
-    Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>
@@ -639,24 +689,34 @@ stack, and examine what capabilities are offered by different types of devices.<
 
   
   
-  <script src="https://danielmangum.com/js/coder.min.27afce394fb6284f521b3fbc9f6a8326342333c3092267f3944d770489876fed.js" integrity="sha256-J6/OOU&#43;2KE9SGz&#43;8n2qDJjQjM8MJImfzlE13BImHb&#43;0="></script>
+  <script src="https://danielmangum.com/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
   
 
   
 
   
-<script type="application/javascript">
-var doNotTrack = false;
-if (!doNotTrack) {
-	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-	ga('create', 'UA-116820283-1', 'auto');
-	
-	ga('send', 'pageview');
-}
-</script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 

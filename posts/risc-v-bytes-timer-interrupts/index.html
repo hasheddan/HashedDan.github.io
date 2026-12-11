@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>
+
+<head>
+  <title>
   RISC-V Bytes: Timer Interrupts · Daniel Mangum
 </title>
-    <meta charset="utf-8">
+  <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 
@@ -12,24 +13,44 @@
 
 
 <meta name="author" content="Daniel Mangum">
-<meta name="description" content="Operating systems do great work, but sometimes they need a little bit of help to know when to switch from one task to another. Thankfully, hardware is there to help! Today we are going to take a look at how operating systems schedule reminders for themselves using timer interrupts.
-Sections Link to heading Don&rsquo;t care about the why and just want to see the code? Jump ahead to The Full Picture.">
+<meta name="description" content="Operating systems do great work, but sometimes they need a little bit of help to
+know when to switch from one task to another. Thankfully, hardware is there to
+help! Today we are going to take a look at how operating systems schedule
+reminders for themselves using timer interrupts.
+
+
+  Sections
+  
+    
+    Link to heading
+  
+
+
+Don&rsquo;t care about the why and just want to see the code? Jump ahead to The
+Full
+Picture.
+">
 <meta name="keywords" content="blog,developer,personal">
 
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png"/>
 
-<meta name="twitter:title" content="RISC-V Bytes: Timer Interrupts"/>
-<meta name="twitter:description" content="Operating systems do great work, but sometimes they need a little bit of help to know when to switch from one task to another. Thankfully, hardware is there to help! Today we are going to take a look at how operating systems schedule reminders for themselves using timer interrupts.
-Sections Link to heading Don&rsquo;t care about the why and just want to see the code? Jump ahead to The Full Picture."/>
 
-<meta property="og:title" content="RISC-V Bytes: Timer Interrupts" />
-<meta property="og:description" content="Operating systems do great work, but sometimes they need a little bit of help to know when to switch from one task to another. Thankfully, hardware is there to help! Today we are going to take a look at how operating systems schedule reminders for themselves using timer interrupts.
-Sections Link to heading Don&rsquo;t care about the why and just want to see the code? Jump ahead to The Full Picture." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts/" /><meta property="og:image" content="https://danielmangum.com/images/twitter-card.png"/><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2022-12-27T00:10:34-06:00" />
-<meta property="article:modified_time" content="2022-12-27T00:10:34-06:00" />
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png">
+	<meta name="twitter:title" content="RISC-V Bytes: Timer Interrupts">
+	<meta name="twitter:description" content="Operating systems do great work, but sometimes they need a little bit of help to know when to switch from one task to another. Thankfully, hardware is there to help! Today we are going to take a look at how operating systems schedule reminders for themselves using timer interrupts.
+Sections Link to heading Don’t care about the why and just want to see the code? Jump ahead to The Full Picture.">
+
+<meta property="og:url" content="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts/">
+	<meta property="og:site_name" content="Daniel Mangum">
+	<meta property="og:title" content="RISC-V Bytes: Timer Interrupts">
+	<meta property="og:description" content="Operating systems do great work, but sometimes they need a little bit of help to know when to switch from one task to another. Thankfully, hardware is there to help! Today we are going to take a look at how operating systems schedule reminders for themselves using timer interrupts.
+Sections Link to heading Don’t care about the why and just want to see the code? Jump ahead to The Full Picture.">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2022-12-27T00:10:34-06:00">
+		<meta property="article:modified_time" content="2022-12-27T00:10:34-06:00">
+		<meta property="og:image" content="https://danielmangum.com/images/twitter-card.png">
 
 
 
@@ -37,12 +58,14 @@ Sections Link to heading Don&rsquo;t care about the why and just want to see the
 <link rel="canonical" href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts/">
 
 
-<link rel="preload" href="https://danielmangum.com/fonts/forkawesome-webfont.woff2?v=1.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.36f76aaf39a14ecf5c3a3c6250dcaf06c238b3d8365d17d646f95cb1874e852b.css" integrity="sha256-NvdqrzmhTs9cOjxiUNyvBsI4s9g2XRfWRvlcsYdOhSs=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.99567d92fecf5fea9cb7334988cf143f47317b7af46c0b00d9d2f887406436ff.css" integrity="sha256-mVZ9kv7PX&#43;qctzNJiM8UP0cxe3r0bAsA2dL4h0BkNv8=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -52,7 +75,7 @@ Sections Link to heading Don&rsquo;t care about the why and just want to see the
   
     
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.216e36d3eaf6f4cdfd67dc1200c49a8169e6478102977b3e9ac51a064c57054c.css" integrity="sha256-IW420&#43;r29M39Z9wSAMSagWnmR4ECl3s&#43;msUaBkxXBUw=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.18009bfd4d743e18b114540e52f4779776386464bc365c00d3717af96f8936b2.css" integrity="sha256-GACb/U10PhixFFQOUvR3l3Y4ZGS8NlwA03F6&#43;W&#43;JNrI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -60,13 +83,14 @@ Sections Link to heading Don&rsquo;t care about the why and just want to see the
  
   
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.7eb906735c986306997653e3c0f049b4c53e1ab1f240f25728f2c1c67d31cd61.css" integrity="sha256-frkGc1yYYwaZdlPjwPBJtMU&#43;GrHyQPJXKPLBxn0xzWE=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.0a323dfbe34c80271fad4482c4dfdc3cf4cfba74fb483668b41b610b2319f58a.css" integrity="sha256-CjI9&#43;&#43;NMgCcfrUSCxN/cPPTPunT7SDZotBthCyMZ9Yo=" crossorigin="anonymous" media="screen" />
   
 
 
 
 
 
+<link rel="icon" type="image/svg+xml" href="https://danielmangum.com/images/favicon.svg" sizes="any">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-16x16.png" sizes="16x16">
 
@@ -79,13 +103,12 @@ Sections Link to heading Don&rsquo;t care about the why and just want to see the
 
 
 
-<meta name="generator" content="Hugo 0.111.3">
 
 
 
 
 
-  </head>
+</head>
 
 
 
@@ -96,7 +119,7 @@ Sections Link to heading Don&rsquo;t care about the why and just want to see the
   
 <div class="float-container">
     <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
     </a>
 </div>
 
@@ -104,31 +127,50 @@ Sections Link to heading Don&rsquo;t care about the why and just want to see the
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
+    
     <a class="navigation-title" href="https://danielmangum.com/">
       Daniel Mangum
     </a>
     
+    
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa fa-bars fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
       <ul class="navigation-list">
         
+        
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/categories/risc-v-bytes/">[RISC-V Bytes]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/categories/risc-v-bytes/">
+                [RISC-V Bytes]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/risc-v-tips/">[RISC-V Tips]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/risc-v-tips/">
+                [RISC-V Tips]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/posts/">[Blog]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/posts/">
+                [Blog]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/about/">[About]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/about/">
+                [About]
+	            </a>
             </li>
           
         
@@ -154,24 +196,27 @@ Sections Link to heading Don&rsquo;t care about the why and just want to see the
         <div class="post-meta">
           <div class="date">
             <span class="posted-on">
-              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2022-12-27T00:10:34-06:00">
                 December 27, 2022
               </time>
             </span>
             <span class="reading-time">
-              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
               21-minute read
             </span>
           </div>
           
           <div class="categories">
-  <i class="fa fa-folder" aria-hidden="true"></i>
-    <a href="https://danielmangum.com/categories/risc-v-bytes/">RISC-V Bytes</a></div>
+  <i class="fa-solid fa-folder" aria-hidden="true"></i>
+    <a href="https://danielmangum.com/categories/risc-v-bytes/">RISC-v Bytes</a></div>
 
           
         </div>
       </header>
+
+      
+
 
       <div class="post-content">
         
@@ -183,51 +228,51 @@ reminders for themselves using timer interrupts.</p>
 <h3 id="sections">
   Sections
   <a class="heading-link" href="#sections">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <blockquote>
-<p>Don&rsquo;t care about the why and just want to see the code? Jump ahead to <a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#the-full-picture">The
+<p>Don&rsquo;t care about the why and just want to see the code? Jump ahead to <a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#the-full-picture"  class="external-link" target="_blank" rel="noopener">The
 Full
 Picture</a>.</p>
 </blockquote>
 <ul>
-<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#hardware-threads">Hardware
+<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#hardware-threads"  class="external-link" target="_blank" rel="noopener">Hardware
 Threads</a></li>
-<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#exceptions-interrupts-and-traps">Exceptions, Interrupts, and
+<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#exceptions-interrupts-and-traps"  class="external-link" target="_blank" rel="noopener">Exceptions, Interrupts, and
 Traps</a></li>
-<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#memory-mapped-registers">Memory-Mapped
+<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#memory-mapped-registers"  class="external-link" target="_blank" rel="noopener">Memory-Mapped
 Registers</a></li>
-<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#enabling-timer-interrupts">Enabling Timer
+<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#enabling-timer-interrupts"  class="external-link" target="_blank" rel="noopener">Enabling Timer
 Interrupts</a>
 <ul>
-<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#step-0-differentiating-machine-and-supervisor-timer-interrupts">Step 0: Differentiating Machine and Supervisor Timer
+<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#step-0-differentiating-machine-and-supervisor-timer-interrupts"  class="external-link" target="_blank" rel="noopener">Step 0: Differentiating Machine and Supervisor Timer
 Interrupts</a></li>
-<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#step-1-enabling-global-interrupts">Step 1: Enabling Global
+<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#step-1-enabling-global-interrupts"  class="external-link" target="_blank" rel="noopener">Step 1: Enabling Global
 Interrupts</a></li>
-<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#step-2-enabling-timer-interrupts">Step 2: Enabling Timer
+<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#step-2-enabling-timer-interrupts"  class="external-link" target="_blank" rel="noopener">Step 2: Enabling Timer
 Interrupts</a></li>
-<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#step-3-delegating-supervisor-timer-interrupts-to-supervisor-mode">Step 3: Delegating Supervisor Timer Interrupts to Supervisor
+<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#step-3-delegating-supervisor-timer-interrupts-to-supervisor-mode"  class="external-link" target="_blank" rel="noopener">Step 3: Delegating Supervisor Timer Interrupts to Supervisor
 Mode</a></li>
 </ul>
 </li>
-<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#setting-the-timer">Setting the
+<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#setting-the-timer"  class="external-link" target="_blank" rel="noopener">Setting the
 Timer</a></li>
-<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#jumping-to-supervisor-mode">Jumping to Supervisor
+<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#jumping-to-supervisor-mode"  class="external-link" target="_blank" rel="noopener">Jumping to Supervisor
 Mode</a></li>
-<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#setting-up-a-supervisor-trap-handler">Setting Up a Supervisor Trap
+<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#setting-up-a-supervisor-trap-handler"  class="external-link" target="_blank" rel="noopener">Setting Up a Supervisor Trap
 Handler</a></li>
-<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#the-full-picture">The Full
+<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#the-full-picture"  class="external-link" target="_blank" rel="noopener">The Full
 Picture</a></li>
-<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#running">Running</a></li>
-<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#concluding-thoughts">Concluding
+<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#running"  class="external-link" target="_blank" rel="noopener">Running</a></li>
+<li><a href="https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#concluding-thoughts"  class="external-link" target="_blank" rel="noopener">Concluding
 Thoughts</a></li>
 </ul>
 <h2 id="hardware-threads">
   Hardware Threads
   <a class="heading-link" href="#hardware-threads">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -277,7 +322,7 @@ efficiently.</p>
 <h2 id="exceptions-interrupts-and-traps">
   Exceptions, Interrupts, and Traps
   <a class="heading-link" href="#exceptions-interrupts-and-traps">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -285,7 +330,7 @@ efficiently.</p>
 offered by hardware. Because the hardware is ultimately executing the
 instructions of software, it has the ability to pause execution of the current
 sequence and jump to another set of instructions. When this behavior is
-triggered, it is referred to as a <strong>trap</strong>. RISC-V adheres the the <a href="https://en.wikipedia.org/wiki/IEEE_754">IEEE
+triggered, it is referred to as a <strong>trap</strong>. RISC-V adheres the the <a href="https://en.wikipedia.org/wiki/IEEE_754"  class="external-link" target="_blank" rel="noopener">IEEE
 754</a> floating point specification in
 defining traps as:</p>
 <blockquote>
@@ -310,7 +355,7 @@ result of different operations.</p>
 <ul>
 <li><strong>Exceptions</strong>: synchronous operations triggered at runtime as the result of a
 specific instruction being executed. We explored a common form of an
-exception, a <em>syscall</em>, in a <a href="https://danielmangum.com/posts/risc-v-bytes-privilege-levels/">previous
+exception, a <em>syscall</em>, in a <a href="https://danielmangum.com/posts/risc-v-bytes-privilege-levels/"  class="external-link" target="_blank" rel="noopener">previous
 post</a>.</li>
 <li><strong>Interrupts</strong>: asynchronous operations triggered externally and not
 associated with the execution of any specific instruction. A common example of
@@ -325,11 +370,11 @@ response to some sort of notification from the hardware.</p>
 <h2 id="memory-mapped-registers">
   Memory-Mapped Registers
   <a class="heading-link" href="#memory-mapped-registers">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
-<p>We have discussed control and status registers (CSRs) in a <a href="https://danielmangum.com/posts/risc-v-bytes-privilege-levels/#control-and-status-registers-csrs">previous
+<p>We have discussed control and status registers (CSRs) in a <a href="https://danielmangum.com/posts/risc-v-bytes-privilege-levels/#control-and-status-registers-csrs"  class="external-link" target="_blank" rel="noopener">previous
 post</a>.
 CSRs are a form of memory-mapped register, but not every memory-mapped register
 is a CSR. One such example of the latter case is the <code>mtime</code> (&ldquo;machine time&rdquo;)
@@ -359,7 +404,7 @@ setting the value in the <code>mtimecmp</code> register.</p>
 <h2 id="enabling-timer-interrupts">
   Enabling Timer Interrupts
   <a class="heading-link" href="#enabling-timer-interrupts">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -374,7 +419,7 @@ by the operating system, three more steps need to be taken.</p>
 <h3 id="step-0-differentiating-machine-and-supervisor-timer-interrupts">
   Step 0: Differentiating Machine and Supervisor Timer Interrupts
   <a class="heading-link" href="#step-0-differentiating-machine-and-supervisor-timer-interrupts">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
@@ -385,7 +430,7 @@ at the privilege level of the operating system, which does not have access to
 these memory-mapped registers. If a timer interrupt cannot be generated in
 supervisor mode, what makes a timer interrupt a &ldquo;supervisor timer interrupt&rdquo;
 rather than a &ldquo;machine timer interrupt&rdquo;. It requires some careful reading of the
-specification, but ultimately, a <a href="https://groups.google.com/a/groups.riscv.org/g/sw-dev/c/A5XmyE5FE_0/m/jIe997VRBgAJ">supervisor timer interrupt is one that is
+specification, but ultimately, a <a href="https://groups.google.com/a/groups.riscv.org/g/sw-dev/c/A5XmyE5FE_0/m/jIe997VRBgAJ"  class="external-link" target="_blank" rel="noopener">supervisor timer interrupt is one that is
 triggered by
 software</a>.</p>
 <p>While this does mean that &ldquo;going through machine mode&rdquo; is typically required for
@@ -409,7 +454,7 @@ the context of timer interrupts.</p>
 <h3 id="step-1-enabling-global-interrupts">
   Step 1: Enabling Global Interrupts
   <a class="heading-link" href="#step-1-enabling-global-interrupts">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
@@ -443,7 +488,7 @@ value y, xIE is set to xPIE; the privilege mode is changed to y; xPIE is set
 to 1; and xPP is set to the least-privileged supported mode (U if U-mode is
 implemented, else M). If xPP != M, xRET also sets MPRV=0.</p>
 </blockquote>
-<p>The <code>mret</code> and <code>sret</code> instructions were explained and demonstrated in our <a href="https://danielmangum.com/posts/risc-v-bytes-privilege-levels/">post
+<p>The <code>mret</code> and <code>sret</code> instructions were explained and demonstrated in our <a href="https://danielmangum.com/posts/risc-v-bytes-privilege-levels/"  class="external-link" target="_blank" rel="noopener">post
 on privilege
 levels</a>, as were
 the <code>xPP</code> (x Previous Privilege) bits. As a recap: the <code>xPP</code> bits (two bits
@@ -503,7 +548,7 @@ machine previous privilege (<code>mstatus.MPP</code>) to supervisor (<code>01</c
 of these operations, we&rsquo;ll need to first clear <code>mstatus.MPP</code> with the &ldquo;CSR
 clear&rdquo; pseudo-instruction, then set both <code>mstatus.SIE</code> and <code>mstatus.MPP</code> to
 their respective values.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>  li      t0, 0x1800
 </span></span><span style="display:flex;"><span>  csrc    mstatus, t0
 </span></span><span style="display:flex;"><span>  li      t0, 0x802
@@ -511,7 +556,7 @@ their respective values.</p>
 </span></span></code></pre></div><h3 id="step-2-enabling-timer-interrupts">
   Step 2: Enabling Timer Interrupts
   <a class="heading-link" href="#step-2-enabling-timer-interrupts">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
@@ -526,12 +571,12 @@ value is greater than or equal to <code>mtimecmp</code>, so we need to ensure th
 <code>mie.MTIE</code> is set to <code>1</code>. When a machine timer interrupt occurs, we then want to
 inform the operating system via a supervisor timer interrupt, so we also need to
 set <code>mie.STIE = 1</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>li      t0, 0xa0 csrs    mie, t0
 </span></span></code></pre></div><h3 id="step-3-delegating-supervisor-timer-interrupts-to-supervisor-mode">
   Step 3: Delegating Supervisor Timer Interrupts to Supervisor Mode
   <a class="heading-link" href="#step-3-delegating-supervisor-timer-interrupts-to-supervisor-mode">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
@@ -542,7 +587,7 @@ handled in machine mode, but the <code>mideleg</code> (machine interrupt delegat
 interrupts and exceptions to be selectively delegated to supervisor mode. The
 <code>mideleg</code> bit positions correspond to those in <code>mie</code> / <code>mip</code>, so setting bit <code>5</code>
 to <code>1</code> results in supervisor timer interrupts being delegated to supervisor mode.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>  li      t0, 0x20
 </span></span><span style="display:flex;"><span>  csrs    mideleg, t0
 </span></span></code></pre></div><p><img src="../../static/risc_v_timer_interrupts_3.png" alt="risc-v-timer-interrupts-3"></p>
@@ -552,7 +597,7 @@ timer interrupt is raised. Supervisor interrupts can be triggered from machine
 mode by setting the machine interrupt pending (<code>mip</code>) bit that corresponds to
 supervisor timer interrupts (<code>mip.STIP</code>). In the machine mode trap handler,
 we&rsquo;ll set bit <code>5</code> (<code>STIP</code>) in <code>mip</code> and immediately return to supervisor mode.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>mtrap:
 </span></span><span style="display:flex;"><span>  li      t0, 0x20
 </span></span><span style="display:flex;"><span>  csrs    mip, t0
@@ -560,13 +605,13 @@ we&rsquo;ll set bit <code>5</code> (<code>STIP</code>) in <code>mip</code> and i
 </span></span></code></pre></div><p>We&rsquo;ll also need to tell the hardware that we want to jump to the address of the
 <code>mtrap</code> symbol when a trap occurs in machine mode. This can be accomplished by
 loading the address of <code>mtrap</code> into the <code>mtvec</code> (machine trap vector) CSR.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>  la     t0, mtrap
 </span></span><span style="display:flex;"><span>  csrw   mtvec, t0
 </span></span></code></pre></div><h2 id="setting-the-timer">
   Setting the Timer
   <a class="heading-link" href="#setting-the-timer">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -579,14 +624,14 @@ Core Local Interrupt Controller (CLINT) address (<code>0x2000000</code>) and add
 meaning that our <code>hartID = 0</code> and the address of <code>mtimecmp</code> is <code>0x2004000</code>. To
 set <code>mtimecmp</code> generically, we could read our hard identifier from the <code>mhartid</code>
 CSR.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>  li      t0, 500000
 </span></span><span style="display:flex;"><span>  li      t1, 0x2004000
 </span></span><span style="display:flex;"><span>  sd      t0, 0(t1)
 </span></span></code></pre></div><h2 id="jumping-to-supervisor-mode">
   Jumping to Supervisor Mode
   <a class="heading-link" href="#jumping-to-supervisor-mode">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -597,14 +642,14 @@ to return in supervisor mode. Before doing so, we&rsquo;ll load the address of t
 <code>supervisor</code> symbol, which is our yet to be defined supervisor mode entrypoint,
 into the machine exception program counter (<code>mepc</code>) to specify where we want to
 return.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>  la    supervisor, t0
 </span></span><span style="display:flex;"><span>  csrw  mepc, t0
 </span></span><span style="display:flex;"><span>  mret
 </span></span></code></pre></div><h2 id="setting-up-a-supervisor-trap-handler">
   Setting Up a Supervisor Trap Handler
   <a class="heading-link" href="#setting-up-a-supervisor-trap-handler">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -614,7 +659,7 @@ interrupts. We won&rsquo;t actually do anything meaningful in this handler today
 in a real operating system a timer interrupt may signal that it is time to
 switch from one process to another, or perform some sort of I/O operation. Our
 supervisor trap handler will just loop continuously.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>strap:
 </span></span><span style="display:flex;"><span>  j spin
 </span></span><span style="display:flex;"><span>
@@ -624,7 +669,7 @@ supervisor trap handler will just loop continuously.</p>
 where it should jump on a trap to supervisor mode. We&rsquo;ll point it at the address
 of <code>strap</code> in our aforementioned supervisor entrypoint, after which we will jump
 to a loop:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>supervisor:
 </span></span><span style="display:flex;"><span>  la    t0, strap
 </span></span><span style="display:flex;"><span>  csrw  stvec, t0
@@ -632,13 +677,13 @@ to a loop:</p>
 </span></span></code></pre></div><h2 id="the-full-picture">
   The Full Picture
   <a class="heading-link" href="#the-full-picture">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>Putting all the pieces together, our program looks as follows:</p>
 <p><code>timers.S</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>.option norvc
 </span></span><span style="display:flex;"><span>.section .data
 </span></span><span style="display:flex;"><span>.section .text.init
@@ -681,7 +726,7 @@ to a loop:</p>
 </span></span></code></pre></div><p>We can use a minimal linker script to place the program at QEMU&rsquo;s expected
 memory address:</p>
 <p><code>virt.ld</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>SECTIONS
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  . = 0x80000000;
@@ -689,17 +734,17 @@ memory address:</p>
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>With <code>timer.S</code> and <code>virt.ld</code> in the same directory, the following commands can
 be used to assemble and link the program with the our RV64 toolchain:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>$ riscv64-unknown-elf-as timers.S -o timers.o
 </span></span><span style="display:flex;"><span>$ riscv64-unknown-elf-ld -Tvirt.ld timers.o -o timers
 </span></span></code></pre></div><p>We can then emulate a 64-bit RISC-V machine using QEMU in one terminal window:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ qemu-system-riscv64 -machine virt -cpu rv64 -smp 1 -s -S -nographic -bios none -kernel timers
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ qemu-system-riscv64 -machine virt -cpu rv64 -smp 1 -s -S -nographic -bios none -kernel timers
 </span></span></code></pre></div><p>Then attach GDB in another window:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ riscv64-unknown-elf-gdb timers -ex &#34;target remote :1234&#34; -ex &#39;display /i $$pc&#39; -ex &#39;break *_start&#39; -ex &#39;break *supervisor&#39; -ex &#39;break *mtrap&#39; -ex &#39;break *strap&#39; -ex &#39;display *0x2004000&#39; -ex &#39;display *0x200BFF8&#39;
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ riscv64-unknown-elf-gdb timers -ex &#34;target remote :1234&#34; -ex &#39;display /i $$pc&#39; -ex &#39;break *_start&#39; -ex &#39;break *supervisor&#39; -ex &#39;break *mtrap&#39; -ex &#39;break *strap&#39; -ex &#39;display *0x2004000&#39; -ex &#39;display *0x200BFF8&#39;
 </span></span></code></pre></div><h2 id="running">
   Running
   <a class="heading-link" href="#running">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -712,7 +757,7 @@ following:</p>
 <code>mtimecmp</code> (<code>-ex 'display *0x200BFF8'</code>) on each step.</li>
 </ul>
 <p>We can continue to our first breakpoint (<code>_start</code>) using the <code>c</code> command:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) c
 </span></span><span style="display:flex;"><span>Continuing.
 </span></span><span style="display:flex;"><span>
@@ -728,7 +773,7 @@ our program is loaded in memory, and the value in <code>mtime</code> has advance
 to multiple literal instructions, the first being <code>lui t0,0x2</code> (&ldquo;load upper
 immediate&rdquo;). Continuing again, we reach our next breakpoint when we return from
 machine mode to supervisor mode.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) c
 </span></span><span style="display:flex;"><span>Continuing.
 </span></span><span style="display:flex;"><span>
@@ -740,7 +785,7 @@ machine mode to supervisor mode.</p>
 </span></span></code></pre></div><p>We have now performed all of the steps required for enabling timer interrupts,
 so we can see that <code>mtimecmp</code> had been set and is greater than <code>mtime</code>. We
 should also be able to see that all of the CSRs have their proper values.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) i r mie
 </span></span><span style="display:flex;"><span>mie            0xa0	160
 </span></span><span style="display:flex;"><span>(gdb) i r mideleg
@@ -752,7 +797,7 @@ should also be able to see that all of the CSRs have their proper values.</p>
 </span></span></code></pre></div><p>Now that we are in supervisor mode, we can single step to ensure that we
 properly configure our supervisor trap vector (<code>stevec</code>) before entering our
 continuous loop.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>Breakpoint 2, 0x0000000080000060 in supervisor ()
 </span></span><span style="display:flex;"><span>1: x/i $pc
 </span></span><span style="display:flex;"><span>=&gt; 0x80000060 &lt;supervisor&gt;:	li	t0,20
@@ -784,7 +829,7 @@ continuous loop.</p>
 </span></span><span style="display:flex;"><span>3: *0x200BFF8 = 55310
 </span></span></code></pre></div><p>Finally, if we continue we should enter the loop until <code>mtime</code> exceeds
 <code>mtimecmp</code>, at which point we should trap in machine mode.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) c
 </span></span><span style="display:flex;"><span>Continuing.
 </span></span><span style="display:flex;"><span>
@@ -797,7 +842,7 @@ continuous loop.</p>
 <code>mtime</code> is greater than <code>mtimecmp</code>, which has triggered a timer interrupt. We
 can verify the type of interrupt that caused the trap by examining the <code>mcause</code>
 register.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) i r mcause
 </span></span><span style="display:flex;"><span>mcause         0x8000000000000007	-9223372036854775801
 </span></span></code></pre></div><p>Every interrupt and exception has a unique code, with the most significant bit
@@ -808,7 +853,7 @@ a machine timer interrupt. Trap handlers may opt to evaluate the cause and let
 it influence what actions should be taken, but in our case we are always going
 to raise a supervisor timer interrupt in response. Continuing again should land
 us in our supervisor trap handler.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>Breakpoint 4, 0x0000000080000074 in strap ()
 </span></span><span style="display:flex;"><span>1: x/i $pc
 </span></span><span style="display:flex;"><span>=&gt; 0x80000074 &lt;strap&gt;:	j	0x80000078 &lt;spin&gt;
@@ -816,7 +861,7 @@ us in our supervisor trap handler.</p>
 </span></span><span style="display:flex;"><span>3: *0x200BFF8 = 517097
 </span></span></code></pre></div><p>Supervisor mode has a corresponding CSR, <code>scause</code>, which indicates what caused
 the trap in supervisor mode.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) i r scause
 </span></span><span style="display:flex;"><span>scause         0x8000000000000005	-9223372036854775803
 </span></span></code></pre></div><p>Here we once again see that the source was an interrupt (most significant bit =
@@ -827,7 +872,7 @@ trap handler.</p>
 <h2 id="concluding-thoughts">
   Concluding Thoughts
   <a class="heading-link" href="#concluding-thoughts">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -836,14 +881,14 @@ enable timer interrupts, but the small program we have written would not be
 useful in a meaningful scenario. For example, because we never reset <code>mtimecmp</code>,
 we will continue to trap to machine mode every time we try to move forward. If
 interested in another minimal example of handling timer interrupts in a more
-robust fashion, check out the <a href="https://github.com/mit-pdos/xv6-riscv/blob/f5b93ef12f7159f74f80f94729ee4faabe42c360/kernel/start.c#L57">xv6 operating
+robust fashion, check out the <a href="https://github.com/mit-pdos/xv6-riscv/blob/f5b93ef12f7159f74f80f94729ee4faabe42c360/kernel/start.c#L57"  class="external-link" target="_blank" rel="noopener">xv6 operating
 system</a>.</p>
 <p>As always, these posts are meant to serve as a useful resource for folks who are
 interested in learning more about RISC-V and low-level software in general. If I
 can do a better job of reaching that goal, or you have any questions or
 comments, please feel free to send me a message
-<a href="https://twitter.com/hasheddan">@hasheddan</a> on Twitter or
-<a href="https://types.pl/web/@hasheddan">@hasheddan@types.pl</a> on Mastodon!</p>
+<a href="https://twitter.com/hasheddan"  class="external-link" target="_blank" rel="noopener">@hasheddan</a> on Twitter or
+<a href="https://types.pl/web/@hasheddan"  class="external-link" target="_blank" rel="noopener">@hasheddan@types.pl</a> on Mastodon!</p>
 
       </div>
 
@@ -852,6 +897,10 @@ comments, please feel free to send me a message
         
 
 
+        
+        
+        
+        
         
         
         
@@ -871,7 +920,7 @@ comments, please feel free to send me a message
      Daniel Mangum 
     ·
     
-    Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>
@@ -882,24 +931,34 @@ comments, please feel free to send me a message
 
   
   
-  <script src="https://danielmangum.com/js/coder.min.27afce394fb6284f521b3fbc9f6a8326342333c3092267f3944d770489876fed.js" integrity="sha256-J6/OOU&#43;2KE9SGz&#43;8n2qDJjQjM8MJImfzlE13BImHb&#43;0="></script>
+  <script src="https://danielmangum.com/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
   
 
   
 
   
-<script type="application/javascript">
-var doNotTrack = false;
-if (!doNotTrack) {
-	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-	ga('create', 'UA-116820283-1', 'auto');
-	
-	ga('send', 'pageview');
-}
-</script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 

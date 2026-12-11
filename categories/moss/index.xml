@@ -1,117 +1,94 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>moss on Daniel Mangum</title>
-    <link>https://danielmangum.com/categories/moss/</link>
-    <description>Recent content in moss on Daniel Mangum</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en</language>
-    <lastBuildDate>Fri, 03 Nov 2023 00:10:34 -0600</lastBuildDate><atom:link href="https://danielmangum.com/categories/moss/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Setting Up Verible for Verilog with Neovim</title>
-      <link>https://danielmangum.com/posts/setup-verible-verilog-neovim/</link>
-      <pubDate>Fri, 03 Nov 2023 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/setup-verible-verilog-neovim/</guid>
-      <description>I have been using Vivado for moss RTL development, which, despite its notoriously large install size, offers a fairly decent developer experience.
-Or maybe I have just been using it for too long. I&amp;rsquo;m not sure I would have said this a few months ago.
-However, I still prefer to write Verilog in Neovim, as it allows me to use vim motions, as well as switch between RTL and software code without changing my workflow.</description>
-    </item>
-    
-    <item>
-      <title>How LUTs Are Used as Storage Elements on an FPGA</title>
-      <link>https://danielmangum.com/posts/how-luts-used-storage-fpga/</link>
-      <pubDate>Sat, 14 Oct 2023 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/how-luts-used-storage-fpga/</guid>
-      <description>If you are interested in what went into writing this blog post, you can view a replay of the livestream here.
-In a recent post we explored when Vivado inferred Block RAM (BRAM) for memories in FPGA designs, and when it used distributed RAM instead. While it is somewhat obvious why BRAM can be used for memory in an FPGA (i.e. it is literally a discrete memory element), distributed RAM is a bit more complicated.</description>
-    </item>
-    
-    <item>
-      <title>The Value of Livestreaming Long-Term Projects</title>
-      <link>https://danielmangum.com/posts/value-livestreaming-long-term/</link>
-      <pubDate>Fri, 06 Oct 2023 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/value-livestreaming-long-term/</guid>
-      <description>This is less of a blog post, and more of a collection of Friday thoughts that occurred to me on my morning run. Last night I was livestreaming some work on a new moss blog post in which I describe the use of Look-Up Tables (LUTs) as storage elements on an FPGA (this will be published in a few days). However, I ended up spending the majority of the time scouring the internet for documentation on the relationship between 5-input LUTs (LUT5) and 6-input LUTs (LUT6) on Xilinx 7 Series FPGAs.</description>
-    </item>
-    
-    <item>
-      <title>When Does Vivado Infer BRAM?</title>
-      <link>https://danielmangum.com/posts/when-vivado-infer-bram/</link>
-      <pubDate>Sun, 01 Oct 2023 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/when-vivado-infer-bram/</guid>
-      <description>If you are interested in what went into writing this blog post, you can view a replay of the livestream here.
-As I&amp;rsquo;ve been working on the logic design for moss, I have been regularly investigating how Vivado translates the Verilog RTL (Register Transfer Level) source into Basic Elements of Logic (BELs), a process known as synthesis. BELs represent the physical components on an FPGA that can be used to implement a design.</description>
-    </item>
-    
-    <item>
-      <title>Microprocessors Are Tiny, But They Can’t Fit in Your Head</title>
-      <link>https://danielmangum.com/posts/microprocessors-tiny-cant-fit-in-head/</link>
-      <pubDate>Sat, 02 Sep 2023 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/microprocessors-tiny-cant-fit-in-head/</guid>
-      <description>I have not been able to make as much progress on moss over the last 14 days or so as I would like, in large part because of limited time due to getting some exciting work across the finish line at $dayjob. However, whenever I find myself limited in the amount of “hands on keyboard” time I have to spend on a project, I try to invest more of my idle brain time (IBT, if you will) thinking about the next stages of development, as well as higher level long-term goals.</description>
-    </item>
-    
-    <item>
-      <title>A Brief Retrospective on SPARC Register Windows</title>
-      <link>https://danielmangum.com/posts/retrospective-sparc-register-windows/</link>
-      <pubDate>Mon, 21 Aug 2023 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/retrospective-sparc-register-windows/</guid>
-      <description>As I work on moss and research modern processor design patterns and techniques, I am also looking for patterns and techniques from the past that, for one reason or another, have not persisted into our modern machines. While on a run this week, I was listening to an old Oxide and Friends episode where Bryan, Adam, and crew were reminiscing on the SPARC instruction set architecture (ISA). SPARC is a reduced instruction set computer (RISC) architecture originally developed by Sun Microsystems, with the first machine, the SPARCstation1 (a.</description>
-    </item>
-    
-    <item>
-      <title>How To Dissect a Critical HackerNews Comment</title>
-      <link>https://danielmangum.com/posts/how-to-dissect-critical-hackernews/</link>
-      <pubDate>Wed, 09 Aug 2023 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/how-to-dissect-critical-hackernews/</guid>
-      <description>Note: while I was writing this post, Julia Evans published a wonderful entry on her blog entitled Some tactics for writing in public. I highly recommend reading as it includes some wonderful guidance about how to preempt some of the discussion I reference in this post, as well as a short but highly relevant section on analyzing negative comments. You can think of this post as putting some of that theory into practice.</description>
-    </item>
-    
-    <item>
-      <title>A Single-Cycle 64-Bit RISC-V Register File</title>
-      <link>https://danielmangum.com/posts/single-cycle-rv64-register-file/</link>
-      <pubDate>Fri, 04 Aug 2023 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/single-cycle-rv64-register-file/</guid>
-      <description>It’s a simple question really: how can you read and write to the same register in a single-cycle processor? If you have spent most of your life working with software, it is tempting to think of all events as happening sequentially. However, that sequential model that we have become so familiar with as software engineers is really an abstraction that hardware offers to us to help our simple brains reason about logic.</description>
-    </item>
-    
-    <item>
-      <title>Single-Cycle and Multicycle Do Not Describe Processor Performance</title>
-      <link>https://danielmangum.com/posts/single-cycle-multicycle-processor-performance/</link>
-      <pubDate>Fri, 28 Jul 2023 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/single-cycle-multicycle-processor-performance/</guid>
-      <description>If you read most literature about processor design, you’ll inevitably be presented with three broad categories of CPU architectures:
-Single-Cycle Multicycle Pipelined We’ll just be focusing on the first two for today.
-In fact, my favorite introductory book on computer architecture, Computer Organization and Design (Patterson &amp;amp; Hennessy) progresses through Chapter 4: The Processor by explaining these three models in sequence. The first big idea can be synthesized into the following logic:</description>
-    </item>
-    
-    <item>
-      <title>Why Create a New Instruction Set Architecture?</title>
-      <link>https://danielmangum.com/posts/why-create-new-isa/</link>
-      <pubDate>Fri, 21 Jul 2023 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/why-create-new-isa/</guid>
-      <description>TL;DR: even if you&amp;rsquo;re not being pragmatic, you probably don&amp;rsquo;t need to.
-One of the things I have been thinking about while starting to work on moss again is whether I should implement one of the many RISC-V flavors, or whether I should design an entirely new instruction set architecture (ISA). Designing a new one might seem like the ultimate bike-shedding effort, and if my immediate goal was getting something useful into production, I almost certainly would not embark on the journey.</description>
-    </item>
-    
-    <item>
-      <title>A Three Year Bet on Chip Design</title>
-      <link>https://danielmangum.com/posts/a-three-year-bet-on-chip-design/</link>
-      <pubDate>Wed, 19 Jul 2023 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/a-three-year-bet-on-chip-design/</guid>
-      <description>I turn 27 years old today, which feels both very old and very young. 30 is often seen as a milestone, perhaps because you have spent nearly a decade operating as an “adult”, but likely are still considered in the earlier part of your career. I am a firm believer that doing most things of significance takes at least 3 years, which makes 27 a good time to decide to commit to “doing something before you are 30”.</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>Moss on Daniel Mangum</title>
+		<link>https://danielmangum.com/categories/moss/</link>
+		<description>Recent content in Moss on Daniel Mangum</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 03 Nov 2023 00:10:34 -0600</lastBuildDate>
+		
+			<atom:link href="https://danielmangum.com/categories/moss/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Setting Up Verible for Verilog with Neovim</title>
+				<link>https://danielmangum.com/posts/setup-verible-verilog-neovim/</link>
+				<pubDate>Fri, 03 Nov 2023 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/setup-verible-verilog-neovim/</guid>
+				<description>&lt;p&gt;I have been using&#xA;&lt;a href=&#34;https://www.xilinx.com/products/design-tools/vivado.html&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Vivado&lt;/a&gt; for&#xA;&lt;a href=&#34;https://github.com/mosscomp&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;&lt;code&gt;moss&lt;/code&gt;&lt;/a&gt; RTL development, which, despite its&#xA;notoriously large install size, offers a fairly decent developer experience.&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;Or maybe I have just been using it for too long. I&amp;rsquo;m not sure I would have&#xA;said this a few months ago.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;However, I still prefer to write Verilog in &lt;a href=&#34;https://neovim.io/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Neovim&lt;/a&gt;, as it&#xA;allows me to use vim motions, as well as switch between RTL and software code&#xA;without changing my workflow. For most languages, I leverage Neovim&amp;rsquo;s &lt;a href=&#34;https://neovim.io/doc/user/lsp.html&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Language&#xA;Server Protocol (LSP)&lt;/a&gt; support for linting,&#xA;formatting, auto-completion, and compiler diagnostics. I had been missing the&#xA;same level of support for &lt;a href=&#34;https://en.wikipedia.org/wiki/Verilog&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Verilog&lt;/a&gt;, but&#xA;noticed that &lt;a href=&#34;https://github.com/neovim/nvim-lspconfig&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;&lt;code&gt;nvim-lspconfig&lt;/code&gt;&lt;/a&gt; listed&#xA;a few different options. One of the most mature options is&#xA;&lt;a href=&#34;https://github.com/chipsalliance/verible&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Verible&lt;/a&gt;, which is developed under&#xA;the &lt;a href=&#34;https://www.chipsalliance.org/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;CHIPS Alliance&lt;/a&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>How LUTs Are Used as Storage Elements on an FPGA</title>
+				<link>https://danielmangum.com/posts/how-luts-used-storage-fpga/</link>
+				<pubDate>Sat, 14 Oct 2023 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/how-luts-used-storage-fpga/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;If you are interested in what went into writing this blog post, you can view a&#xA;replay of the livestream&#xA;&lt;a href=&#34;TODO&#34; &gt;here&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&#xA;&#xA;&#xA;&lt;div class=&#34;center-img&#34;&gt;&#xA;  &lt;img&#xA;    src=&#34;../../static/moss_lut_storage_cover.png&#34;&#xA;    alt=&#34;moss-lut-storage-cover&#34;&#xA;  /&gt;&#xA;&lt;/div&gt;&#xA;&lt;p&gt;In &lt;a href=&#34;https://danielmangum.com/posts/when-vivado-infer-bram/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;a recent post&lt;/a&gt; we&#xA;explored when &lt;a href=&#34;https://www.xilinx.com/products/design-tools/vivado.html&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Vivado&lt;/a&gt;&#xA;inferred Block RAM (BRAM) for memories in FPGA designs, and when it used&#xA;distributed RAM instead. While it is somewhat obvious why BRAM can be used for&#xA;memory in an FPGA (i.e. it is literally a discrete memory element), distributed&#xA;RAM is a bit more complicated.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>The Value of Livestreaming Long-Term Projects</title>
+				<link>https://danielmangum.com/posts/value-livestreaming-long-term/</link>
+				<pubDate>Fri, 06 Oct 2023 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/value-livestreaming-long-term/</guid>
+				<description>&lt;p&gt;This is less of a blog post, and more of a collection of Friday thoughts that&#xA;occurred to me on my morning run. Last night I was &lt;a href=&#34;https://www.youtube.com/live/_uR2fhZDXkE&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;livestreaming some&#xA;work&lt;/a&gt; on a new&#xA;&lt;a href=&#34;https://github.com/mosscomp/moss&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;&lt;code&gt;moss&lt;/code&gt;&lt;/a&gt; blog post in which I describe the use&#xA;of &lt;a href=&#34;https://en.wikipedia.org/wiki/Lookup_table#Hardware_LUTs&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Look-Up Tables&#xA;(LUTs)&lt;/a&gt; as storage&#xA;elements on an FPGA (this will be published in a few days). However, I ended up&#xA;spending the majority of the time scouring the internet for documentation on the&#xA;relationship between 5-input LUTs (&lt;code&gt;LUT5&lt;/code&gt;) and 6-input LUTs (&lt;code&gt;LUT6&lt;/code&gt;) on &lt;a href=&#34;https://www.xilinx.com/products/silicon-devices/fpga/artix-7.html&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Xilinx&#xA;7 Series&#xA;FPGAs&lt;/a&gt;. It&#xA;was a pretty boring watch, unless you enjoy long periods of continuous silence,&#xA;occasionally interrupted by a large exhale or incoherent muttering.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>When Does Vivado Infer BRAM?</title>
+				<link>https://danielmangum.com/posts/when-vivado-infer-bram/</link>
+				<pubDate>Sun, 01 Oct 2023 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/when-vivado-infer-bram/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;If you are interested in what went into writing this blog post, you can view a&#xA;replay of the livestream&#xA;&lt;a href=&#34;https://www.youtube.com/live/yGQahCBRhwk?t=843&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;here&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&#xA;&#xA;&#xA;&lt;div class=&#34;center-img&#34;&gt;&#xA;  &lt;img&#xA;    src=&#34;../../static/moss_bram_cover.png&#34;&#xA;    alt=&#34;moss-bram-cover&#34;&#xA;  /&gt;&#xA;&lt;/div&gt;&#xA;&lt;p&gt;As I&amp;rsquo;ve been working on the logic design for&#xA;&lt;a href=&#34;https://github.com/mosscomp/moss&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;&lt;code&gt;moss&lt;/code&gt;&lt;/a&gt;, I have been regularly investigating&#xA;how &lt;a href=&#34;https://www.xilinx.com/products/design-tools/vivado.html&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Vivado&lt;/a&gt;&#xA;translates the Verilog &lt;em&gt;RTL (Register Transfer Level)&lt;/em&gt; source into &lt;em&gt;Basic&#xA;Elements of Logic (BELs)&lt;/em&gt;, a process known as &lt;em&gt;synthesis&lt;/em&gt;. BELs represent the&#xA;physical components on an FPGA that can be used to implement a design. One of&#xA;the larger elements that you will find on most FPGAs is some type of &lt;em&gt;Block RAM&#xA;(BRAM)&lt;/em&gt;. BRAM can be useful when there is a large memory with attributes that&#xA;match the physical component, as well as instances where other resources are&#xA;being used for implementation of the rest of the design.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Microprocessors Are Tiny, But They Can’t Fit in Your Head</title>
+				<link>https://danielmangum.com/posts/microprocessors-tiny-cant-fit-in-head/</link>
+				<pubDate>Sat, 02 Sep 2023 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/microprocessors-tiny-cant-fit-in-head/</guid>
+				<description>&lt;p&gt;I have not been able to make as much progress on&#xA;&lt;a href=&#34;https://github.com/mosscomp/moss&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;&lt;code&gt;moss&lt;/code&gt;&lt;/a&gt; over the last 14 days or so as I&#xA;would like, in large part because of limited time due to getting some exciting&#xA;work across the finish line at &lt;a href=&#34;https://golioth.io/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;&lt;code&gt;$dayjob&lt;/code&gt;&lt;/a&gt;. However,&#xA;whenever I find myself limited in the amount of “hands on keyboard” time I have&#xA;to spend on a project, I try to invest more of my idle brain time (IBT, if you&#xA;will) thinking about the next stages of development, as well as higher level&#xA;long-term goals. The question that was floating around during my IBT this week&#xA;was &lt;strong&gt;whether it is possible for the design of a competitive modern&#xA;microprocessor to fit in one person’s head&lt;/strong&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>A Brief Retrospective on SPARC Register Windows</title>
+				<link>https://danielmangum.com/posts/retrospective-sparc-register-windows/</link>
+				<pubDate>Mon, 21 Aug 2023 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/retrospective-sparc-register-windows/</guid>
+				<description>&lt;div class=&#34;center-img&#34;&gt;&#xA;  &lt;img&#xA;    src=&#34;../../static/moss_sparc_reg_win_0.png&#34;&#xA;    alt=&#34;moss-sparc-reg-win-0&#34;&#xA;  /&gt;&#xA;&lt;/div&gt;&#xA;&lt;p&gt;As I work on &lt;a href=&#34;https://github.com/mosscomp/moss&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;&lt;code&gt;moss&lt;/code&gt;&lt;/a&gt; and research modern&#xA;processor design patterns and techniques, I am also looking for patterns and&#xA;techniques from the past that, for one reason or another, have not persisted&#xA;into our modern machines. While on a run this week, I was listening to an old&#xA;&lt;a href=&#34;https://oxide.computer/podcasts/oxide-and-friends/838550&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Oxide and Friends&#xA;episode&lt;/a&gt; where Bryan,&#xA;Adam, and crew were reminiscing on the&#xA;&lt;a href=&#34;https://en.wikipedia.org/wiki/SPARC&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;SPARC&lt;/a&gt; instruction set architecture (ISA).&#xA;SPARC is a reduced instruction set computer (RISC) architecture originally&#xA;developed by &lt;a href=&#34;https://en.wikipedia.org/wiki/Sun_Microsystems&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Sun Microsystems&lt;/a&gt;,&#xA;with the first machine, the&#xA;&lt;a href=&#34;https://en.wikipedia.org/wiki/SPARCstation_1&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;SPARCstation1&lt;/a&gt; (a.k.a. Sun 4/60,&#xA;a.k.a Campus), being delivered in 1987. It was heavily influenced by the early&#xA;RISC designs from &lt;a href=&#34;https://en.wikipedia.org/wiki/David_Patterson_%28computer_scientist%29&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;David&#xA;Patterson&lt;/a&gt;&#xA;and team at Berkeley in the 1970s and 1980s, which is the same lineage from&#xA;which &lt;a href=&#34;https://riscv.org/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V&lt;/a&gt; has evolved. Given the&#xA;&lt;a href=&#34;https://danielmangum.com/posts/why-create-new-isa/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;decision&lt;/a&gt; to base &lt;code&gt;moss&lt;/code&gt; on&#xA;the RISC-V &lt;code&gt;RV64I&lt;/code&gt; ISA, I was interested to learn more about the history and&#xA;finer details of SPARC.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>How To Dissect a Critical HackerNews Comment</title>
+				<link>https://danielmangum.com/posts/how-to-dissect-critical-hackernews/</link>
+				<pubDate>Wed, 09 Aug 2023 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/how-to-dissect-critical-hackernews/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;Note: while I was writing this post, &lt;a href=&#34;https://jvns.ca/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Julia Evans&lt;/a&gt; published&#xA;a wonderful entry on her blog entitled &lt;a href=&#34;https://jvns.ca/blog/2023/08/07/tactics-for-writing-in-public/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Some tactics for writing in&#xA;public&lt;/a&gt;. I&#xA;highly recommend reading as it includes some wonderful guidance about how to&#xA;preempt some of the discussion I reference in this post, as well as a short&#xA;but highly relevant section on &lt;a href=&#34;https://jvns.ca/blog/2023/08/07/tactics-for-writing-in-public/#analyze-negative-comments&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;analyzing negative&#xA;comments&lt;/a&gt;.&#xA;You can think of this post as putting some of that theory into practice.&#xA;Thanks to Julia for being an inspiration when it comes to learning in public!&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+			</item>
+			<item>
+				<title>A Single-Cycle 64-Bit RISC-V Register File</title>
+				<link>https://danielmangum.com/posts/single-cycle-rv64-register-file/</link>
+				<pubDate>Fri, 04 Aug 2023 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/single-cycle-rv64-register-file/</guid>
+				<description>&lt;p&gt;It’s a simple question really: how can you read and write to the same register&#xA;in a single-cycle processor? If you have spent most of your life working with&#xA;software, it is tempting to think of all events as happening sequentially.&#xA;However, that sequential model that we have become so familiar with as software&#xA;engineers is really an abstraction that hardware offers to us to help our simple&#xA;brains reason about logic. In reality, the physical world is continuous, and&#xA;processors are the component that allow us to interact with it using sequential&#xA;operations.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Single-Cycle and Multicycle Do Not Describe Processor Performance</title>
+				<link>https://danielmangum.com/posts/single-cycle-multicycle-processor-performance/</link>
+				<pubDate>Fri, 28 Jul 2023 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/single-cycle-multicycle-processor-performance/</guid>
+				<description>&lt;p&gt;If you read most literature about processor design, you’ll inevitably be&#xA;presented with three broad categories of CPU architectures:&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;../../static/moss_single_multi_0.png&#34; alt=&#34;moss-single-multi-0&#34;&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Single-Cycle&lt;/li&gt;&#xA;&lt;li&gt;Multicycle&lt;/li&gt;&#xA;&lt;li&gt;Pipelined&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;We’ll just be focusing on the first two for today.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;In fact, my favorite introductory book on computer architecture, &lt;a href=&#34;https://shop.elsevier.com/books/computer-organization-and-design-risc-v-edition/patterson/978-0-12-820331-6&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;&lt;em&gt;Computer&#xA;Organization and Design (Patterson &amp;amp;&#xA;Hennessy)&lt;/em&gt;&lt;/a&gt;&#xA;progresses through &lt;em&gt;Chapter 4: The Processor&lt;/em&gt; by explaining these three models&#xA;in sequence. The first big idea can be synthesized into the following logic:&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Why Create a New Instruction Set Architecture?</title>
+				<link>https://danielmangum.com/posts/why-create-new-isa/</link>
+				<pubDate>Fri, 21 Jul 2023 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/why-create-new-isa/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;TL;DR: even if you&amp;rsquo;re not being pragmatic, you probably don&amp;rsquo;t need to.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;One of the things I have been thinking about while starting to work on&#xA;&lt;a href=&#34;https://github.com/mosscomp/moss&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;&lt;code&gt;moss&lt;/code&gt;&lt;/a&gt; again is whether I should implement&#xA;one of the many &lt;a href=&#34;https://riscv.org&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V&lt;/a&gt; flavors, or whether I should design&#xA;an entirely new instruction set architecture (ISA). Designing a new one might&#xA;seem like the ultimate bike-shedding effort, and if my immediate goal was&#xA;getting something useful into production, I almost certainly would not embark on&#xA;the journey. However, there are a few reasons why designing a new ISA is&#xA;compelling to me:&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>A Three Year Bet on Chip Design</title>
+				<link>https://danielmangum.com/posts/a-three-year-bet-on-chip-design/</link>
+				<pubDate>Wed, 19 Jul 2023 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/a-three-year-bet-on-chip-design/</guid>
+				<description>&lt;p&gt;I turn 27 years old today, which feels both very old and very young. 30 is often&#xA;seen as a milestone, perhaps because you have spent nearly a decade operating as&#xA;an “adult”, but likely are still considered in the earlier part of your career.&#xA;I am a firm believer that doing most things of significance takes &lt;em&gt;at least&lt;/em&gt; 3&#xA;years, which makes 27 a good time to decide to commit to “doing something before&#xA;you are 30”. &lt;strong&gt;As such, I am committing to gaining a deep understanding of chip&#xA;design through practice.&lt;/strong&gt;&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

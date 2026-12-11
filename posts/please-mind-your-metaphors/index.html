@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>
+
+<head>
+  <title>
   Please Mind Your Metaphors · Daniel Mangum
 </title>
-    <meta charset="utf-8">
+  <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 
@@ -12,21 +13,26 @@
 
 
 <meta name="author" content="Daniel Mangum">
-<meta name="description" content="Note: While writing this post, I looked back at a post I wrote entitled Understanding ETL to ELT by Going to Costco. That post does exactly what I say we should not do in this post. It takes a process and explains it using a metaphor that cannot hope to fully encompass what I try to say. I do think that metaphors can be somewhat useful when attempting to give a high-level overview of a subject, but I think I did it rather poorly in that post.">
+<meta name="description" content="Note: While writing this post, I looked back at a post I wrote entitled Understanding ETL to ELT by Going to Costco. That post does exactly what I say we should not do in this post. It takes a process and explains it using a metaphor that cannot hope to fully encompass what I try to say. I do think that metaphors can be somewhat useful when attempting to give a high-level overview of a subject, but I think I did it rather poorly in that post. As always, I want to make sure I check myself when writing anything that has the word &ldquo;should&rdquo; in it. As I look back at the aforementioned post, I don&rsquo;t think it is very useful, and I hope to improve in my writing so that I follow a mindset more in-line with what I write below.">
 <meta name="keywords" content="blog,developer,personal">
 
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png"/>
 
-<meta name="twitter:title" content="Please Mind Your Metaphors"/>
-<meta name="twitter:description" content="Note: While writing this post, I looked back at a post I wrote entitled Understanding ETL to ELT by Going to Costco. That post does exactly what I say we should not do in this post. It takes a process and explains it using a metaphor that cannot hope to fully encompass what I try to say. I do think that metaphors can be somewhat useful when attempting to give a high-level overview of a subject, but I think I did it rather poorly in that post."/>
 
-<meta property="og:title" content="Please Mind Your Metaphors" />
-<meta property="og:description" content="Note: While writing this post, I looked back at a post I wrote entitled Understanding ETL to ELT by Going to Costco. That post does exactly what I say we should not do in this post. It takes a process and explains it using a metaphor that cannot hope to fully encompass what I try to say. I do think that metaphors can be somewhat useful when attempting to give a high-level overview of a subject, but I think I did it rather poorly in that post." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://danielmangum.com/posts/please-mind-your-metaphors/" /><meta property="og:image" content="https://danielmangum.com/images/twitter-card.png"/><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2019-08-19T00:07:58-05:00" />
-<meta property="article:modified_time" content="2019-08-19T00:07:58-05:00" />
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png">
+	<meta name="twitter:title" content="Please Mind Your Metaphors">
+	<meta name="twitter:description" content="Note: While writing this post, I looked back at a post I wrote entitled Understanding ETL to ELT by Going to Costco. That post does exactly what I say we should not do in this post. It takes a process and explains it using a metaphor that cannot hope to fully encompass what I try to say. I do think that metaphors can be somewhat useful when attempting to give a high-level overview of a subject, but I think I did it rather poorly in that post. As always, I want to make sure I check myself when writing anything that has the word “should” in it. As I look back at the aforementioned post, I don’t think it is very useful, and I hope to improve in my writing so that I follow a mindset more in-line with what I write below.">
+
+<meta property="og:url" content="https://danielmangum.com/posts/please-mind-your-metaphors/">
+	<meta property="og:site_name" content="Daniel Mangum">
+	<meta property="og:title" content="Please Mind Your Metaphors">
+	<meta property="og:description" content="Note: While writing this post, I looked back at a post I wrote entitled Understanding ETL to ELT by Going to Costco. That post does exactly what I say we should not do in this post. It takes a process and explains it using a metaphor that cannot hope to fully encompass what I try to say. I do think that metaphors can be somewhat useful when attempting to give a high-level overview of a subject, but I think I did it rather poorly in that post. As always, I want to make sure I check myself when writing anything that has the word “should” in it. As I look back at the aforementioned post, I don’t think it is very useful, and I hope to improve in my writing so that I follow a mindset more in-line with what I write below.">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2019-08-19T00:07:58-05:00">
+		<meta property="article:modified_time" content="2019-08-19T00:07:58-05:00">
+		<meta property="og:image" content="https://danielmangum.com/images/twitter-card.png">
 
 
 
@@ -34,12 +40,14 @@
 <link rel="canonical" href="https://danielmangum.com/posts/please-mind-your-metaphors/">
 
 
-<link rel="preload" href="https://danielmangum.com/fonts/forkawesome-webfont.woff2?v=1.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.36f76aaf39a14ecf5c3a3c6250dcaf06c238b3d8365d17d646f95cb1874e852b.css" integrity="sha256-NvdqrzmhTs9cOjxiUNyvBsI4s9g2XRfWRvlcsYdOhSs=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.99567d92fecf5fea9cb7334988cf143f47317b7af46c0b00d9d2f887406436ff.css" integrity="sha256-mVZ9kv7PX&#43;qctzNJiM8UP0cxe3r0bAsA2dL4h0BkNv8=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -49,7 +57,7 @@
   
     
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.216e36d3eaf6f4cdfd67dc1200c49a8169e6478102977b3e9ac51a064c57054c.css" integrity="sha256-IW420&#43;r29M39Z9wSAMSagWnmR4ECl3s&#43;msUaBkxXBUw=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.18009bfd4d743e18b114540e52f4779776386464bc365c00d3717af96f8936b2.css" integrity="sha256-GACb/U10PhixFFQOUvR3l3Y4ZGS8NlwA03F6&#43;W&#43;JNrI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -57,13 +65,14 @@
  
   
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.7eb906735c986306997653e3c0f049b4c53e1ab1f240f25728f2c1c67d31cd61.css" integrity="sha256-frkGc1yYYwaZdlPjwPBJtMU&#43;GrHyQPJXKPLBxn0xzWE=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.0a323dfbe34c80271fad4482c4dfdc3cf4cfba74fb483668b41b610b2319f58a.css" integrity="sha256-CjI9&#43;&#43;NMgCcfrUSCxN/cPPTPunT7SDZotBthCyMZ9Yo=" crossorigin="anonymous" media="screen" />
   
 
 
 
 
 
+<link rel="icon" type="image/svg+xml" href="https://danielmangum.com/images/favicon.svg" sizes="any">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-16x16.png" sizes="16x16">
 
@@ -76,13 +85,12 @@
 
 
 
-<meta name="generator" content="Hugo 0.111.3">
 
 
 
 
 
-  </head>
+</head>
 
 
 
@@ -93,7 +101,7 @@
   
 <div class="float-container">
     <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
     </a>
 </div>
 
@@ -101,31 +109,50 @@
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
+    
     <a class="navigation-title" href="https://danielmangum.com/">
       Daniel Mangum
     </a>
     
+    
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa fa-bars fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
       <ul class="navigation-list">
         
+        
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/categories/risc-v-bytes/">[RISC-V Bytes]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/categories/risc-v-bytes/">
+                [RISC-V Bytes]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/risc-v-tips/">[RISC-V Tips]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/risc-v-tips/">
+                [RISC-V Tips]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/posts/">[Blog]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/posts/">
+                [Blog]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/about/">[About]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/about/">
+                [About]
+	            </a>
             </li>
           
         
@@ -151,13 +178,13 @@
         <div class="post-meta">
           <div class="date">
             <span class="posted-on">
-              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2019-08-19T00:07:58-05:00">
                 August 19, 2019
               </time>
             </span>
             <span class="reading-time">
-              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
               6-minute read
             </span>
           </div>
@@ -167,14 +194,17 @@
         </div>
       </header>
 
+      
+
+
       <div class="post-content">
         
-        <p><em>Note: While writing this post, I looked back at a post I wrote entitled <a href="https://danielmangum.com/posts/etl-to-elt/">Understanding ETL to ELT by Going to Costco</a>. That post does exactly what I say we should not do in this post. It takes a process and explains it using a metaphor that cannot hope to fully encompass what I try to say. I do think that metaphors can be somewhat useful when attempting to give a high-level overview of a subject, but I think I did it rather poorly in that post. As always, I want to make sure I check myself when writing anything that has the word &ldquo;should&rdquo; in it. As I look back at the aforementioned post, I don&rsquo;t think it is very useful, and I hope to improve in my writing so that I follow a mindset more in-line with what I write below.</em></p>
-<p>I spend a lot of time explaining <a href="https://github.com/crossplaneio/crossplane">Crossplane</a>, Kubernetes, and distributed systems to people from all walks of life. I often find myself using metaphors to describe how a system works: &ldquo;Kubernetes is like an overbearing boss, delegating tasks to different workers and then checking in to make sure they are carrying out the work as expected&rdquo;. I also see many others, especially in the more niche fields of software, following this same pattern. However, over time I have found this to be the wrong approach. Jumping to the use of metaphors immediately makes assumptions about your audience&rsquo;s ability to comprehend and your ability to explain, and it can &ldquo;omit free knowledge&rdquo;. Allow me to explain&hellip;</p>
+        <p><em>Note: While writing this post, I looked back at a post I wrote entitled <a href="https://danielmangum.com/posts/etl-to-elt/"  class="external-link" target="_blank" rel="noopener">Understanding ETL to ELT by Going to Costco</a>. That post does exactly what I say we should not do in this post. It takes a process and explains it using a metaphor that cannot hope to fully encompass what I try to say. I do think that metaphors can be somewhat useful when attempting to give a high-level overview of a subject, but I think I did it rather poorly in that post. As always, I want to make sure I check myself when writing anything that has the word &ldquo;should&rdquo; in it. As I look back at the aforementioned post, I don&rsquo;t think it is very useful, and I hope to improve in my writing so that I follow a mindset more in-line with what I write below.</em></p>
+<p>I spend a lot of time explaining <a href="https://github.com/crossplaneio/crossplane"  class="external-link" target="_blank" rel="noopener">Crossplane</a>, Kubernetes, and distributed systems to people from all walks of life. I often find myself using metaphors to describe how a system works: &ldquo;Kubernetes is like an overbearing boss, delegating tasks to different workers and then checking in to make sure they are carrying out the work as expected&rdquo;. I also see many others, especially in the more niche fields of software, following this same pattern. However, over time I have found this to be the wrong approach. Jumping to the use of metaphors immediately makes assumptions about your audience&rsquo;s ability to comprehend and your ability to explain, and it can &ldquo;omit free knowledge&rdquo;. Allow me to explain&hellip;</p>
 <h2 id="do-you-really-know-your-audience">
   Do You Really Know Your Audience?
   <a class="heading-link" href="#do-you-really-know-your-audience">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -183,7 +213,7 @@
 <h2 id="are-you-competent-to-speak">
   Are You Competent to Speak?
   <a class="heading-link" href="#are-you-competent-to-speak">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -192,7 +222,7 @@
 <h2 id="did-you-maximize-your-time">
   Did You Maximize your time?
   <a class="heading-link" href="#did-you-maximize-your-time">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -201,12 +231,12 @@
 <h2 id="conclusions">
   Conclusions
   <a class="heading-link" href="#conclusions">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>Let me be clear: metaphors are not <em>always</em> a bad approach. Sometimes they are a useful abstraction when you have limited time or the audience doesn&rsquo;t want to know exactly how something works. I don&rsquo;t believe you should never use metaphors. However, I do believe that they are grossly overused in software. I encourage you to check yourself next time you come up with a brilliant metaphor and see if it is actually doing yourself or your audience a disservice. I would appreciate all of you holding me accountable in this area as well.</p>
-<p>As always, please feel free to reach out with questions or comments on Twitter by tagging me or directly messaging me at <a href="https://twitter.com/hasheddan">@hasheddan</a>!</p>
+<p>As always, please feel free to reach out with questions or comments on Twitter by tagging me or directly messaging me at <a href="https://twitter.com/hasheddan"  class="external-link" target="_blank" rel="noopener">@hasheddan</a>!</p>
 
       </div>
 
@@ -215,6 +245,10 @@
         
 
 
+        
+        
+        
+        
         
         
         
@@ -234,7 +268,7 @@
      Daniel Mangum 
     ·
     
-    Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>
@@ -245,24 +279,34 @@
 
   
   
-  <script src="https://danielmangum.com/js/coder.min.27afce394fb6284f521b3fbc9f6a8326342333c3092267f3944d770489876fed.js" integrity="sha256-J6/OOU&#43;2KE9SGz&#43;8n2qDJjQjM8MJImfzlE13BImHb&#43;0="></script>
+  <script src="https://danielmangum.com/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
   
 
   
 
   
-<script type="application/javascript">
-var doNotTrack = false;
-if (!doNotTrack) {
-	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-	ga('create', 'UA-116820283-1', 'auto');
-	
-	ga('send', 'pageview');
-}
-</script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 

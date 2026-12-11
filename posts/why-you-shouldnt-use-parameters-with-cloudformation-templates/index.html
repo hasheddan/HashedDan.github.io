@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>
+
+<head>
+  <title>
   Why You Shouldn&#39;t Use ^Parameters with CloudFormation Templates · Daniel Mangum
 </title>
-    <meta charset="utf-8">
+  <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 
@@ -16,20 +17,25 @@
 CloudFormation has become a popular Infrastructure as Code (IaC) tool for organizations that use AWS exclusively as their cloud provider (whether it should be or not is another whole discussion). The tool features the ability to add parameters to your configuration scripts (written in either YAML or JSON). However, I will argue in this post that you should not use parameters in your (top-level) scripts by enumerating Adam Jacob&rsquo;s (creator of Chef) 10 principles of IaC as detailed in his chapter in Web Operations and illustrating how the use of parameters either violates or does not add any further value for each of them.">
 <meta name="keywords" content="blog,developer,personal">
 
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png"/>
 
-<meta name="twitter:title" content="Why You Shouldn&#39;t Use ^Parameters with CloudFormation Templates"/>
-<meta name="twitter:description" content="^Run-Time (I admit that the title is intended to be clickbait)
-CloudFormation has become a popular Infrastructure as Code (IaC) tool for organizations that use AWS exclusively as their cloud provider (whether it should be or not is another whole discussion). The tool features the ability to add parameters to your configuration scripts (written in either YAML or JSON). However, I will argue in this post that you should not use parameters in your (top-level) scripts by enumerating Adam Jacob&rsquo;s (creator of Chef) 10 principles of IaC as detailed in his chapter in Web Operations and illustrating how the use of parameters either violates or does not add any further value for each of them."/>
 
-<meta property="og:title" content="Why You Shouldn&#39;t Use ^Parameters with CloudFormation Templates" />
-<meta property="og:description" content="^Run-Time (I admit that the title is intended to be clickbait)
-CloudFormation has become a popular Infrastructure as Code (IaC) tool for organizations that use AWS exclusively as their cloud provider (whether it should be or not is another whole discussion). The tool features the ability to add parameters to your configuration scripts (written in either YAML or JSON). However, I will argue in this post that you should not use parameters in your (top-level) scripts by enumerating Adam Jacob&rsquo;s (creator of Chef) 10 principles of IaC as detailed in his chapter in Web Operations and illustrating how the use of parameters either violates or does not add any further value for each of them." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://danielmangum.com/posts/why-you-shouldnt-use-parameters-with-cloudformation-templates/" /><meta property="og:image" content="https://danielmangum.com/images/twitter-card.png"/><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2019-02-07T15:17:47-06:00" />
-<meta property="article:modified_time" content="2019-02-07T15:17:47-06:00" />
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png">
+	<meta name="twitter:title" content="Why You Shouldn&#39;t Use ^Parameters with CloudFormation Templates">
+	<meta name="twitter:description" content="^Run-Time (I admit that the title is intended to be clickbait)
+CloudFormation has become a popular Infrastructure as Code (IaC) tool for organizations that use AWS exclusively as their cloud provider (whether it should be or not is another whole discussion). The tool features the ability to add parameters to your configuration scripts (written in either YAML or JSON). However, I will argue in this post that you should not use parameters in your (top-level) scripts by enumerating Adam Jacob’s (creator of Chef) 10 principles of IaC as detailed in his chapter in Web Operations and illustrating how the use of parameters either violates or does not add any further value for each of them.">
+
+<meta property="og:url" content="https://danielmangum.com/posts/why-you-shouldnt-use-parameters-with-cloudformation-templates/">
+	<meta property="og:site_name" content="Daniel Mangum">
+	<meta property="og:title" content="Why You Shouldn&#39;t Use ^Parameters with CloudFormation Templates">
+	<meta property="og:description" content="^Run-Time (I admit that the title is intended to be clickbait)
+CloudFormation has become a popular Infrastructure as Code (IaC) tool for organizations that use AWS exclusively as their cloud provider (whether it should be or not is another whole discussion). The tool features the ability to add parameters to your configuration scripts (written in either YAML or JSON). However, I will argue in this post that you should not use parameters in your (top-level) scripts by enumerating Adam Jacob’s (creator of Chef) 10 principles of IaC as detailed in his chapter in Web Operations and illustrating how the use of parameters either violates or does not add any further value for each of them.">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2019-02-07T15:17:47-06:00">
+		<meta property="article:modified_time" content="2019-02-07T15:17:47-06:00">
+		<meta property="og:image" content="https://danielmangum.com/images/twitter-card.png">
 
 
 
@@ -37,12 +43,14 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
 <link rel="canonical" href="https://danielmangum.com/posts/why-you-shouldnt-use-parameters-with-cloudformation-templates/">
 
 
-<link rel="preload" href="https://danielmangum.com/fonts/forkawesome-webfont.woff2?v=1.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.36f76aaf39a14ecf5c3a3c6250dcaf06c238b3d8365d17d646f95cb1874e852b.css" integrity="sha256-NvdqrzmhTs9cOjxiUNyvBsI4s9g2XRfWRvlcsYdOhSs=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.99567d92fecf5fea9cb7334988cf143f47317b7af46c0b00d9d2f887406436ff.css" integrity="sha256-mVZ9kv7PX&#43;qctzNJiM8UP0cxe3r0bAsA2dL4h0BkNv8=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -52,7 +60,7 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
   
     
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.216e36d3eaf6f4cdfd67dc1200c49a8169e6478102977b3e9ac51a064c57054c.css" integrity="sha256-IW420&#43;r29M39Z9wSAMSagWnmR4ECl3s&#43;msUaBkxXBUw=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.18009bfd4d743e18b114540e52f4779776386464bc365c00d3717af96f8936b2.css" integrity="sha256-GACb/U10PhixFFQOUvR3l3Y4ZGS8NlwA03F6&#43;W&#43;JNrI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -60,13 +68,14 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
  
   
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.7eb906735c986306997653e3c0f049b4c53e1ab1f240f25728f2c1c67d31cd61.css" integrity="sha256-frkGc1yYYwaZdlPjwPBJtMU&#43;GrHyQPJXKPLBxn0xzWE=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.0a323dfbe34c80271fad4482c4dfdc3cf4cfba74fb483668b41b610b2319f58a.css" integrity="sha256-CjI9&#43;&#43;NMgCcfrUSCxN/cPPTPunT7SDZotBthCyMZ9Yo=" crossorigin="anonymous" media="screen" />
   
 
 
 
 
 
+<link rel="icon" type="image/svg+xml" href="https://danielmangum.com/images/favicon.svg" sizes="any">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-16x16.png" sizes="16x16">
 
@@ -79,13 +88,12 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
 
 
 
-<meta name="generator" content="Hugo 0.111.3">
 
 
 
 
 
-  </head>
+</head>
 
 
 
@@ -96,7 +104,7 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
   
 <div class="float-container">
     <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
     </a>
 </div>
 
@@ -104,31 +112,50 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
+    
     <a class="navigation-title" href="https://danielmangum.com/">
       Daniel Mangum
     </a>
     
+    
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa fa-bars fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
       <ul class="navigation-list">
         
+        
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/categories/risc-v-bytes/">[RISC-V Bytes]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/categories/risc-v-bytes/">
+                [RISC-V Bytes]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/risc-v-tips/">[RISC-V Tips]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/risc-v-tips/">
+                [RISC-V Tips]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/posts/">[Blog]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/posts/">
+                [Blog]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/about/">[About]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/about/">
+                [About]
+	            </a>
             </li>
           
         
@@ -154,13 +181,13 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
         <div class="post-meta">
           <div class="date">
             <span class="posted-on">
-              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2019-02-07T15:17:47-06:00">
                 February 7, 2019
               </time>
             </span>
             <span class="reading-time">
-              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
               7-minute read
             </span>
           </div>
@@ -170,27 +197,30 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
         </div>
       </header>
 
+      
+
+
       <div class="post-content">
         
         <p>^<em>Run-Time</em> (I admit that the title is intended to be clickbait)</p>
-<p><a href="https://aws.amazon.com/cloudformation/">CloudFormation</a> has become a popular Infrastructure as Code (IaC) tool for organizations that use AWS exclusively as their cloud provider (whether it should be or not is another whole discussion). The tool features the ability to add parameters to your configuration scripts (written in either YAML or JSON). However, I will argue in this post that you should not use parameters in your (top-level) scripts by enumerating Adam Jacob&rsquo;s (creator of <a href="https://www.chef.io/">Chef</a>) 10 principles of IaC as detailed in his chapter in <a href="https://www.oreilly.com/library/view/web-operations/9781449377465/">Web Operations</a> and illustrating how the use of parameters either violates or does not add any further value for each of them.</p>
+<p><a href="https://aws.amazon.com/cloudformation/"  class="external-link" target="_blank" rel="noopener">CloudFormation</a> has become a popular Infrastructure as Code (IaC) tool for organizations that use AWS exclusively as their cloud provider (whether it should be or not is another whole discussion). The tool features the ability to add parameters to your configuration scripts (written in either YAML or JSON). However, I will argue in this post that you should not use parameters in your (top-level) scripts by enumerating Adam Jacob&rsquo;s (creator of <a href="https://www.chef.io/"  class="external-link" target="_blank" rel="noopener">Chef</a>) 10 principles of IaC as detailed in his chapter in <a href="https://www.oreilly.com/library/view/web-operations/9781449377465/"  class="external-link" target="_blank" rel="noopener">Web Operations</a> and illustrating how the use of parameters either violates or does not add any further value for each of them.</p>
 <p><em>Disclaimers</em></p>
 <ul>
 <li>
 <p>Parameters <strong>SHOULD</strong> be used to keep secrets and credentials from being committed or pushed to version control systems.</p>
 </li>
 <li>
-<p>CloudFormation, along with other tools such as HashiCorp&rsquo;s <a href="https://www.terraform.io/">Terraform</a>, allow you to reference existing templates in other templates. Parameters are somewhat useful here, but not in the top-level template. That is to say that it isn&rsquo;t horrible to have a parameterized template for a general EC2 instance that another template (that takes no parameters) utilizes to provision a cluster of EC2 instances, as long as both are committed to version control. It still wouldn&rsquo;t be the worst thing to just copy, insert, and modify the existing template into the new template though.</p>
+<p>CloudFormation, along with other tools such as HashiCorp&rsquo;s <a href="https://www.terraform.io/"  class="external-link" target="_blank" rel="noopener">Terraform</a>, allow you to reference existing templates in other templates. Parameters are somewhat useful here, but not in the top-level template. That is to say that it isn&rsquo;t horrible to have a parameterized template for a general EC2 instance that another template (that takes no parameters) utilizes to provision a cluster of EC2 instances, as long as both are committed to version control. It still wouldn&rsquo;t be the worst thing to just copy, insert, and modify the existing template into the new template though.</p>
 </li>
 <li>
 <p>If parameters are used to generate new templates that are then committed to a version control system, then they are advantageous and a productive abstraction.</p>
 </li>
 </ul>
-<p><em>Summary of principles provided by <a href="https://www.oreilly.com/library/view/test-driven-infrastructure-with/9781449309718/ch01s02.html#ftn.id2860266">Stephen Nelson-Smith</a></em></p>
+<p><em>Summary of principles provided by <a href="https://www.oreilly.com/library/view/test-driven-infrastructure-with/9781449309718/ch01s02.html#ftn.id2860266"  class="external-link" target="_blank" rel="noopener">Stephen Nelson-Smith</a></em></p>
 <h2 id="modularity">
   Modularity
   <a class="heading-link" href="#modularity">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -201,7 +231,7 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
 <h2 id="cooperation">
   Cooperation
   <a class="heading-link" href="#cooperation">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -212,7 +242,7 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
 <h3 id="composability">
   Composability
   <a class="heading-link" href="#composability">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
@@ -223,7 +253,7 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
 <h3 id="extensibility">
   Extensibility
   <a class="heading-link" href="#extensibility">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
@@ -234,7 +264,7 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
 <h3 id="flexibility">
   Flexibility
   <a class="heading-link" href="#flexibility">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
@@ -245,7 +275,7 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
 <h3 id="repeatability">
   Repeatability
   <a class="heading-link" href="#repeatability">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
@@ -256,7 +286,7 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
 <h3 id="declaration">
   Declaration
   <a class="heading-link" href="#declaration">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
@@ -267,7 +297,7 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
 <h3 id="abstraction">
   Abstraction
   <a class="heading-link" href="#abstraction">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
@@ -278,7 +308,7 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
 <h3 id="idempotence">
   Idempotence
   <a class="heading-link" href="#idempotence">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
@@ -289,24 +319,24 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
 <h3 id="convergence">
   Convergence
   <a class="heading-link" href="#convergence">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
 <blockquote>
 <p>Our services should take responsibility for their own state being in line with policy; over time, the overall system will tend to correctness.</p>
 </blockquote>
-<p>This one is simple: if we don&rsquo;t have every aspect of a service policy defined, how can they know if their current state is in line? If you are familiar with Kubernetes or any other orchestration platform, you know that we define a <a href="https://kubernetes.io/docs/concepts/overview/working-with-objects/kubernetes-objects/#object-spec-and-status">Spec and a Status</a>, and a the system compares the two, making sure to take the necessary steps to bring them into a consistent state. Our infrastructure should operate in the same way. Ideally this happens through some sort of automated process, but we can at least ensure that we are capable of comparing manually.</p>
+<p>This one is simple: if we don&rsquo;t have every aspect of a service policy defined, how can they know if their current state is in line? If you are familiar with Kubernetes or any other orchestration platform, you know that we define a <a href="https://kubernetes.io/docs/concepts/overview/working-with-objects/kubernetes-objects/#object-spec-and-status"  class="external-link" target="_blank" rel="noopener">Spec and a Status</a>, and a the system compares the two, making sure to take the necessary steps to bring them into a consistent state. Our infrastructure should operate in the same way. Ideally this happens through some sort of automated process, but we can at least ensure that we are capable of comparing manually.</p>
 <h2 id="conclusions">
   Conclusions
   <a class="heading-link" href="#conclusions">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>The stated benefit of parameters in any IaC configuration is the efficiency of being able to provision multiple sets of infrastructure from the same script. In reality, it mostly only allows someone in your organization to provision infrastructure without understanding exactly what the underlying pieces are. Copying, pasting, and modifying is not that much harder (if at all) than entering parameter values in a GUI or CLI. There are much fewer benefits than drawbacks.</p>
 <p>However, parameters are not the true issue, it is how we choose to use them. As mentioned in the disclaimers, parameters used <em>the right way</em> can be very advantageous. I am simply advocating for creating a IaC library that allows you to provision all of your infrastructure without providing runtime arguments. A good rule of thumb would be that every time you create a new infrastructure configuration in your organization, at least one new configuration file should also be created.</p>
-<p>As always, send me a message <a href="https://twitter.com/HashedDan">@HashedDan</a> on Twitter for any questions or comments!</p>
+<p>As always, send me a message <a href="https://twitter.com/HashedDan"  class="external-link" target="_blank" rel="noopener">@HashedDan</a> on Twitter for any questions or comments!</p>
 
       </div>
 
@@ -315,6 +345,10 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
         
 
 
+        
+        
+        
+        
         
         
         
@@ -334,7 +368,7 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
      Daniel Mangum 
     ·
     
-    Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>
@@ -345,24 +379,34 @@ CloudFormation has become a popular Infrastructure as Code (IaC) tool for organi
 
   
   
-  <script src="https://danielmangum.com/js/coder.min.27afce394fb6284f521b3fbc9f6a8326342333c3092267f3944d770489876fed.js" integrity="sha256-J6/OOU&#43;2KE9SGz&#43;8n2qDJjQjM8MJImfzlE13BImHb&#43;0="></script>
+  <script src="https://danielmangum.com/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
   
 
   
 
   
-<script type="application/javascript">
-var doNotTrack = false;
-if (!doNotTrack) {
-	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-	ga('create', 'UA-116820283-1', 'auto');
-	
-	ga('send', 'pageview');
-}
-</script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 

@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>
+
+<head>
+  <title>
   RISC-V Bytes: Passing on the Stack · Daniel Mangum
 </title>
-    <meta charset="utf-8">
+  <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 
@@ -12,24 +13,43 @@
 
 
 <meta name="author" content="Daniel Mangum">
-<meta name="description" content="This is part of a series on the blog where we explore RISC-V by breaking down real programs and explaining how they work. You can view all posts in this series on the RISC-V Bytes page.
-I once took a class on compilers where my professor told us that a CPU is like a human brain: it can store important data and access it quickly, but there is a limit to the amount of data that can be stored.">
+<meta name="description" content="
+This is part of a series on the blog where we explore
+RISC-V by breaking down real programs and explaining how
+they work. You can view all posts in this series on the RISC-V Bytes
+page.
+
+I once took a class on compilers where my professor told us that a CPU is like a
+human brain: it can store important data and access it quickly, but there is a
+limit to the amount of data that can be stored. When that limit is reached, it
+must store data elsewhere. For instance, when doing math, most humans find it
+useful to write different steps of the operations down on a piece of paper
+because the larger the computation, the harder it is to keep track of all of its
+components. Likewise, a CPU can store the most critical data in easy to access
+locations, but must eventually move information farther down the memory
+hierarchy when the computation
+becomes sufficiently complex.">
 <meta name="keywords" content="blog,developer,personal">
 
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png"/>
 
-<meta name="twitter:title" content="RISC-V Bytes: Passing on the Stack"/>
-<meta name="twitter:description" content="This is part of a series on the blog where we explore RISC-V by breaking down real programs and explaining how they work. You can view all posts in this series on the RISC-V Bytes page.
-I once took a class on compilers where my professor told us that a CPU is like a human brain: it can store important data and access it quickly, but there is a limit to the amount of data that can be stored."/>
 
-<meta property="og:title" content="RISC-V Bytes: Passing on the Stack" />
-<meta property="og:description" content="This is part of a series on the blog where we explore RISC-V by breaking down real programs and explaining how they work. You can view all posts in this series on the RISC-V Bytes page.
-I once took a class on compilers where my professor told us that a CPU is like a human brain: it can store important data and access it quickly, but there is a limit to the amount of data that can be stored." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://danielmangum.com/posts/risc-v-bytes-passing-on-the-stack/" /><meta property="og:image" content="https://danielmangum.com/images/twitter-card.png"/><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2021-06-30T01:41:34-06:00" />
-<meta property="article:modified_time" content="2021-06-30T01:41:34-06:00" />
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png">
+	<meta name="twitter:title" content="RISC-V Bytes: Passing on the Stack">
+	<meta name="twitter:description" content="This is part of a series on the blog where we explore RISC-V by breaking down real programs and explaining how they work. You can view all posts in this series on the RISC-V Bytes page.
+I once took a class on compilers where my professor told us that a CPU is like a human brain: it can store important data and access it quickly, but there is a limit to the amount of data that can be stored. When that limit is reached, it must store data elsewhere. For instance, when doing math, most humans find it useful to write different steps of the operations down on a piece of paper because the larger the computation, the harder it is to keep track of all of its components. Likewise, a CPU can store the most critical data in easy to access locations, but must eventually move information farther down the memory hierarchy when the computation becomes sufficiently complex.">
+
+<meta property="og:url" content="https://danielmangum.com/posts/risc-v-bytes-passing-on-the-stack/">
+	<meta property="og:site_name" content="Daniel Mangum">
+	<meta property="og:title" content="RISC-V Bytes: Passing on the Stack">
+	<meta property="og:description" content="This is part of a series on the blog where we explore RISC-V by breaking down real programs and explaining how they work. You can view all posts in this series on the RISC-V Bytes page.
+I once took a class on compilers where my professor told us that a CPU is like a human brain: it can store important data and access it quickly, but there is a limit to the amount of data that can be stored. When that limit is reached, it must store data elsewhere. For instance, when doing math, most humans find it useful to write different steps of the operations down on a piece of paper because the larger the computation, the harder it is to keep track of all of its components. Likewise, a CPU can store the most critical data in easy to access locations, but must eventually move information farther down the memory hierarchy when the computation becomes sufficiently complex.">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2021-06-30T01:41:34-06:00">
+		<meta property="article:modified_time" content="2021-06-30T01:41:34-06:00">
+		<meta property="og:image" content="https://danielmangum.com/images/twitter-card.png">
 
 
 
@@ -37,12 +57,14 @@ I once took a class on compilers where my professor told us that a CPU is like a
 <link rel="canonical" href="https://danielmangum.com/posts/risc-v-bytes-passing-on-the-stack/">
 
 
-<link rel="preload" href="https://danielmangum.com/fonts/forkawesome-webfont.woff2?v=1.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.36f76aaf39a14ecf5c3a3c6250dcaf06c238b3d8365d17d646f95cb1874e852b.css" integrity="sha256-NvdqrzmhTs9cOjxiUNyvBsI4s9g2XRfWRvlcsYdOhSs=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.99567d92fecf5fea9cb7334988cf143f47317b7af46c0b00d9d2f887406436ff.css" integrity="sha256-mVZ9kv7PX&#43;qctzNJiM8UP0cxe3r0bAsA2dL4h0BkNv8=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -52,7 +74,7 @@ I once took a class on compilers where my professor told us that a CPU is like a
   
     
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.216e36d3eaf6f4cdfd67dc1200c49a8169e6478102977b3e9ac51a064c57054c.css" integrity="sha256-IW420&#43;r29M39Z9wSAMSagWnmR4ECl3s&#43;msUaBkxXBUw=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.18009bfd4d743e18b114540e52f4779776386464bc365c00d3717af96f8936b2.css" integrity="sha256-GACb/U10PhixFFQOUvR3l3Y4ZGS8NlwA03F6&#43;W&#43;JNrI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -60,13 +82,14 @@ I once took a class on compilers where my professor told us that a CPU is like a
  
   
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.7eb906735c986306997653e3c0f049b4c53e1ab1f240f25728f2c1c67d31cd61.css" integrity="sha256-frkGc1yYYwaZdlPjwPBJtMU&#43;GrHyQPJXKPLBxn0xzWE=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.0a323dfbe34c80271fad4482c4dfdc3cf4cfba74fb483668b41b610b2319f58a.css" integrity="sha256-CjI9&#43;&#43;NMgCcfrUSCxN/cPPTPunT7SDZotBthCyMZ9Yo=" crossorigin="anonymous" media="screen" />
   
 
 
 
 
 
+<link rel="icon" type="image/svg+xml" href="https://danielmangum.com/images/favicon.svg" sizes="any">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-16x16.png" sizes="16x16">
 
@@ -79,13 +102,12 @@ I once took a class on compilers where my professor told us that a CPU is like a
 
 
 
-<meta name="generator" content="Hugo 0.111.3">
 
 
 
 
 
-  </head>
+</head>
 
 
 
@@ -96,7 +118,7 @@ I once took a class on compilers where my professor told us that a CPU is like a
   
 <div class="float-container">
     <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
     </a>
 </div>
 
@@ -104,31 +126,50 @@ I once took a class on compilers where my professor told us that a CPU is like a
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
+    
     <a class="navigation-title" href="https://danielmangum.com/">
       Daniel Mangum
     </a>
     
+    
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa fa-bars fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
       <ul class="navigation-list">
         
+        
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/categories/risc-v-bytes/">[RISC-V Bytes]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/categories/risc-v-bytes/">
+                [RISC-V Bytes]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/risc-v-tips/">[RISC-V Tips]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/risc-v-tips/">
+                [RISC-V Tips]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/posts/">[Blog]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/posts/">
+                [Blog]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/about/">[About]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/about/">
+                [About]
+	            </a>
             </li>
           
         
@@ -154,31 +195,34 @@ I once took a class on compilers where my professor told us that a CPU is like a
         <div class="post-meta">
           <div class="date">
             <span class="posted-on">
-              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2021-06-30T01:41:34-06:00">
                 June 30, 2021
               </time>
             </span>
             <span class="reading-time">
-              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
               8-minute read
             </span>
           </div>
           
           <div class="categories">
-  <i class="fa fa-folder" aria-hidden="true"></i>
-    <a href="https://danielmangum.com/categories/risc-v-bytes/">RISC-V Bytes</a></div>
+  <i class="fa-solid fa-folder" aria-hidden="true"></i>
+    <a href="https://danielmangum.com/categories/risc-v-bytes/">RISC-v Bytes</a></div>
 
           
         </div>
       </header>
 
+      
+
+
       <div class="post-content">
         
         <blockquote>
 <p>This is part of a series on the blog where we explore
-<a href="https://riscv.org/">RISC-V</a> by breaking down real programs and explaining how
-they work. You can view all posts in this series on the <a href="https://danielmangum.com/categories/risc-v-bytes">RISC-V Bytes
+<a href="https://riscv.org/"  class="external-link" target="_blank" rel="noopener">RISC-V</a> by breaking down real programs and explaining how
+they work. You can view all posts in this series on the <a href="https://danielmangum.com/categories/risc-v-bytes"  class="external-link" target="_blank" rel="noopener">RISC-V Bytes
 page</a>.</p>
 </blockquote>
 <p>I once took a class on compilers where my professor told us that a CPU is like a
@@ -188,17 +232,17 @@ must store data elsewhere. For instance, when doing math, most humans find it
 useful to write different steps of the operations down on a piece of paper
 because the larger the computation, the harder it is to keep track of all of its
 components. Likewise, a CPU can store the most critical data in easy to access
-locations, but must eventually move information farther down the <a href="https://en.wikipedia.org/wiki/Memory_hierarchy">memory
+locations, but must eventually move information farther down the <a href="https://en.wikipedia.org/wiki/Memory_hierarchy"  class="external-link" target="_blank" rel="noopener">memory
 hierarchy</a> when the computation
 becomes sufficiently complex.</p>
 <h2 id="revisiting-our-last-post">
   Revisiting Our Last Post
   <a class="heading-link" href="#revisiting-our-last-post">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
-<p>In our <a href="https://danielmangum.com/posts/risc-v-bytes-caller-callee-registers/">most recent
+<p>In our <a href="https://danielmangum.com/posts/risc-v-bytes-caller-callee-registers/"  class="external-link" target="_blank" rel="noopener">most recent
 post</a>, we
 primarily looked at the easiest to access memory locations: registers. We
 specifically looked at how registers are used to communicate between procedures
@@ -209,9 +253,9 @@ appropriate register before returning. Storing these registers on the stack is
 an example of moving the data down the memory hierarchy.</p>
 <p>Let&rsquo;s look back at the source for that program:</p>
 <p><code>sum.c</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#0f0;font-weight:bold">#include</span> <span style="color:#0f0;font-weight:bold">&lt;stdio.h&gt;</span><span style="color:#0f0;font-weight:bold">
-</span></span></span><span style="display:flex;"><span><span style="color:#0f0;font-weight:bold"></span>
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">int</span> main()
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">int</span> num1 = <span style="color:#ff0;font-weight:bold">1</span>;
@@ -223,9 +267,9 @@ an example of moving the data down the memory hierarchy.</p>
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>This program is needlessly complex: the result of our addition will always be
 constant. However, because we compiled without any
-<a href="https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html">optimization</a>, these
+<a href="https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html"  class="external-link" target="_blank" rel="noopener">optimization</a>, these
 wasteful operations were preserved in the generated assembly:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) disass main
 </span></span><span style="display:flex;"><span>Dump of assembler code for function main:
 </span></span><span style="display:flex;"><span>   0x0000000000010158 &lt;+0&gt;:     addi       sp,sp,-32
@@ -252,9 +296,9 @@ wasteful operations were preserved in the generated assembly:</p>
 </span></span><span style="display:flex;"><span>   0x0000000000010192 &lt;+58&gt;:    addi       sp,sp,32
 </span></span><span style="display:flex;"><span>   0x0000000000010194 &lt;+60&gt;:    ret
 </span></span><span style="display:flex;"><span>End of assembler dump.
-</span></span></code></pre></div><p><a href="https://godbolt.org/z/Y9f9f311c">View on Compiler Explorer</a></p>
+</span></span></code></pre></div><p><a href="https://godbolt.org/z/Y9f9f311c"  class="external-link" target="_blank" rel="noopener">View on Compiler Explorer</a></p>
 <blockquote>
-<p>See the <a href="https://danielmangum.com/posts/risc-v-bytes-qemu-gdb/">first post in this
+<p>See the <a href="https://danielmangum.com/posts/risc-v-bytes-qemu-gdb/"  class="external-link" target="_blank" rel="noopener">first post in this
 series</a> for how to set
 up cross-platform compilation and debugging for RISC-V.</p>
 </blockquote>
@@ -269,7 +313,7 @@ a much more sensible output where we skip addition altogether, instead loading
 <code>3</code> as an immediate value, which will always be the result of the operation
 (<code>&lt;+4&gt;</code>).</p>
 <p><code>riscv64-unriscv64-unknown-elf-gcc -O3 sum.c</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) disass main
 </span></span><span style="display:flex;"><span>Dump of assembler code for function main:
 </span></span><span style="display:flex;"><span>   0x00000000000100b0 &lt;+0&gt;:     lui     a0,0x1c
@@ -283,14 +327,14 @@ a much more sensible output where we skip addition altogether, instead loading
 </span></span><span style="display:flex;"><span>   0x00000000000100c4 &lt;+20&gt;:    addi    sp,sp,16
 </span></span><span style="display:flex;"><span>   0x00000000000100c6 &lt;+22&gt;:    ret
 </span></span><span style="display:flex;"><span>End of assembler dump.
-</span></span></code></pre></div><p><a href="https://godbolt.org/z/jqe6n9PYj">View on Compiler Explorer</a></p>
+</span></span></code></pre></div><p><a href="https://godbolt.org/z/jqe6n9PYj"  class="external-link" target="_blank" rel="noopener">View on Compiler Explorer</a></p>
 <p>What we are illustrating here is efficient use of registers, avoiding moving
 down the memory hierarchy unless we absolutely have to, such as when storing the
 return address of our caller (<code>&lt;+10&gt;</code>).</p>
 <h2 id="sharing-large-data">
   Sharing &ldquo;Large&rdquo; Data
   <a class="heading-link" href="#sharing-large-data">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -298,84 +342,84 @@ return address of our caller (<code>&lt;+10&gt;</code>).</p>
 procedures and we have too much data to store in our argument registers. Let&rsquo;s
 take another look at our general purpose registers in RISC-V:</p>
 <table>
-<thead>
-<tr>
-<th>Name</th>
-<th>ABI Mnemonic</th>
-<th>Calling Convention</th>
-<th>Preserved across calls?</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>x0</td>
-<td>zero</td>
-<td>Zero</td>
-<td>n/a</td>
-</tr>
-<tr>
-<td>x1</td>
-<td>ra</td>
-<td>Return address</td>
-<td>No</td>
-</tr>
-<tr>
-<td>x2</td>
-<td>sp</td>
-<td>Stack pointer</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>x3</td>
-<td>gp</td>
-<td>Global pointer</td>
-<td>n/a</td>
-</tr>
-<tr>
-<td>x4</td>
-<td>tp</td>
-<td>Thread pointer</td>
-<td>n/a</td>
-</tr>
-<tr>
-<td>x5-x7</td>
-<td>t0-t2</td>
-<td>Temporary registers</td>
-<td>No</td>
-</tr>
-<tr>
-<td>x8-x9</td>
-<td>s0-s1</td>
-<td>Saved registers</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>x10-x17</td>
-<td>a0-a7</td>
-<td>Argument registers</td>
-<td>No</td>
-</tr>
-<tr>
-<td>x18-x27</td>
-<td>s2-s11</td>
-<td>Saved registers</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>x28-x31</td>
-<td>t3-t6</td>
-<td>Temporary registers</td>
-<td>No</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>ABI Mnemonic</th>
+					<th>Calling Convention</th>
+					<th>Preserved across calls?</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>x0</td>
+					<td>zero</td>
+					<td>Zero</td>
+					<td>n/a</td>
+			</tr>
+			<tr>
+					<td>x1</td>
+					<td>ra</td>
+					<td>Return address</td>
+					<td>No</td>
+			</tr>
+			<tr>
+					<td>x2</td>
+					<td>sp</td>
+					<td>Stack pointer</td>
+					<td>Yes</td>
+			</tr>
+			<tr>
+					<td>x3</td>
+					<td>gp</td>
+					<td>Global pointer</td>
+					<td>n/a</td>
+			</tr>
+			<tr>
+					<td>x4</td>
+					<td>tp</td>
+					<td>Thread pointer</td>
+					<td>n/a</td>
+			</tr>
+			<tr>
+					<td>x5-x7</td>
+					<td>t0-t2</td>
+					<td>Temporary registers</td>
+					<td>No</td>
+			</tr>
+			<tr>
+					<td>x8-x9</td>
+					<td>s0-s1</td>
+					<td>Saved registers</td>
+					<td>Yes</td>
+			</tr>
+			<tr>
+					<td>x10-x17</td>
+					<td>a0-a7</td>
+					<td>Argument registers</td>
+					<td>No</td>
+			</tr>
+			<tr>
+					<td>x18-x27</td>
+					<td>s2-s11</td>
+					<td>Saved registers</td>
+					<td>Yes</td>
+			</tr>
+			<tr>
+					<td>x28-x31</td>
+					<td>t3-t6</td>
+					<td>Temporary registers</td>
+					<td>No</td>
+			</tr>
+	</tbody>
 </table>
 <p>The &ldquo;argument registers&rdquo; are where we store data that we want to share with a
 procedure we are calling. When passing minimal data between procedures, this
 isn&rsquo;t a problem:</p>
 <p><code>minimal.c</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#0f0;font-weight:bold">#include</span> <span style="color:#0f0;font-weight:bold">&lt;stdio.h&gt;</span><span style="color:#0f0;font-weight:bold">
-</span></span></span><span style="display:flex;"><span><span style="color:#0f0;font-weight:bold"></span>
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">int</span> sum(<span style="color:#fff;font-weight:bold">int</span> one, <span style="color:#fff;font-weight:bold">int</span> two) {
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">return</span> one + two;
 </span></span><span style="display:flex;"><span>}
@@ -385,7 +429,7 @@ isn&rsquo;t a problem:</p>
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">return</span> <span style="color:#ff0;font-weight:bold">0</span>;
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p><code>riscv64-unknown-elf-gcc -O3 -fno-inline minimal.c</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) disass main
 </span></span><span style="display:flex;"><span>Dump of assembler code for function main:
 </span></span><span style="display:flex;"><span>   0x00000000000100b0 &lt;+0&gt;:     addi    sp,sp,-16
@@ -407,17 +451,17 @@ isn&rsquo;t a problem:</p>
 </span></span><span style="display:flex;"><span>   0x0000000000010178 &lt;+0&gt;:     addw    a0,a0,a1
 </span></span><span style="display:flex;"><span>   0x000000000001017a &lt;+2&gt;:     ret
 </span></span><span style="display:flex;"><span>End of assembler dump.
-</span></span></code></pre></div><p><a href="https://godbolt.org/z/najsrcG74">View on Compiler Explorer</a></p>
+</span></span></code></pre></div><p><a href="https://godbolt.org/z/najsrcG74"  class="external-link" target="_blank" rel="noopener">View on Compiler Explorer</a></p>
 <blockquote>
 <p>We pass <code>-fno-inline</code> during compilation because we want to preserve the call
 to <code>sum</code> and the passing of data between the procedures. Without it, at any
 optimization level &gt;= 1, GCC will
-<a href="https://en.wikipedia.org/wiki/Inline_expansion">inline</a> the <code>sum</code> function.</p>
+<a href="https://en.wikipedia.org/wiki/Inline_expansion"  class="external-link" target="_blank" rel="noopener">inline</a> the <code>sum</code> function.</p>
 </blockquote>
 <p>We load our arguments into our argument registers (<code>main:&lt;+2&gt;</code>,<code>main:&lt;+4&gt;</code>),
 then perform our addition in <code>sum</code> using those registers. We even re-use <code>a0</code> to
 pass our return value back to <code>main</code> (<code>sum:&lt;+0&gt;</code>), which we are permitted to do
-because argument registers are not <em>callee-saved</em> (<a href="https://github.com/riscv/riscv-elf-psabi-doc/blob/5f33fd95d1892516d2d598ec9149fda85579be89/riscv-elf.md#-integer-calling-convention">RISC-V calling
+because argument registers are not <em>callee-saved</em> (<a href="https://github.com/riscv/riscv-elf-psabi-doc/blob/5f33fd95d1892516d2d598ec9149fda85579be89/riscv-elf.md#-integer-calling-convention"  class="external-link" target="_blank" rel="noopener">RISC-V calling
 conventions</a>
 also specify that that <code>a0</code> and <code>a1</code> are to be used for return values).</p>
 <p>So what happens when we can&rsquo;t fit all of our arguments into the argument
@@ -425,9 +469,9 @@ registers? Similar to how we preserved register contents within a procedure by
 storing them on the stack, we can also pass data between procedures on the
 stack. Let&rsquo;s expand our minimal example with more data:</p>
 <p><code>passonstack.c</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#0f0;font-weight:bold">#include</span> <span style="color:#0f0;font-weight:bold">&lt;stdio.h&gt;</span><span style="color:#0f0;font-weight:bold">
-</span></span></span><span style="display:flex;"><span><span style="color:#0f0;font-weight:bold"></span>
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">int</span> sum(<span style="color:#fff;font-weight:bold">int</span> one, <span style="color:#fff;font-weight:bold">int</span> two, <span style="color:#fff;font-weight:bold">int</span> three, <span style="color:#fff;font-weight:bold">int</span> four, <span style="color:#fff;font-weight:bold">int</span> five, <span style="color:#fff;font-weight:bold">int</span> six, <span style="color:#fff;font-weight:bold">int</span> seven, <span style="color:#fff;font-weight:bold">int</span> eight, <span style="color:#fff;font-weight:bold">int</span> nine) {
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">return</span> one + two + three + four + five + six + seven + eight + nine;
 </span></span><span style="display:flex;"><span>}
@@ -437,7 +481,7 @@ stack. Let&rsquo;s expand our minimal example with more data:</p>
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">return</span> <span style="color:#ff0;font-weight:bold">0</span>;
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p><code>riscv64-unknown-elf-gcc -O3 -fno-inline passonstack.c</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) disass main
 </span></span><span style="display:flex;"><span>Dump of assembler code for function main:
 </span></span><span style="display:flex;"><span>   0x00000000000100b0 &lt;+0&gt;:     addi    sp,sp,-32
@@ -475,7 +519,7 @@ stack. Let&rsquo;s expand our minimal example with more data:</p>
 </span></span><span style="display:flex;"><span>   0x000000000001019c &lt;+20&gt;:    addw    a0,a0,a1
 </span></span><span style="display:flex;"><span>   0x000000000001019e &lt;+22&gt;:    ret
 </span></span><span style="display:flex;"><span>End of assembler dump.
-</span></span></code></pre></div><p><a href="https://godbolt.org/z/Pqod81fod">View on Compiler Explorer</a></p>
+</span></span></code></pre></div><p><a href="https://godbolt.org/z/Pqod81fod"  class="external-link" target="_blank" rel="noopener">View on Compiler Explorer</a></p>
 <blockquote>
 <p>The concept of storing data on the stack when we run out of registers is
 commonly referred to as &ldquo;register spilling&rdquo;. Compilers typically want to
@@ -484,7 +528,7 @@ reduce spilling registers as much as possible.</p>
 <p>We once again are utilizing our argument registers to pass our arguments to
 <code>sum</code>, but because we are passing nine integers and only have eight argument
 registers, we must store one of our arguments on the stack. How do we know where
-to place our &ldquo;spilled&rdquo; argument on the stack? The <a href="https://github.com/riscv/riscv-elf-psabi-doc/blob/master/riscv-elf.md#-integer-calling-convention">RISC-V calling
+to place our &ldquo;spilled&rdquo; argument on the stack? The <a href="https://github.com/riscv/riscv-elf-psabi-doc/blob/master/riscv-elf.md#-integer-calling-convention"  class="external-link" target="_blank" rel="noopener">RISC-V calling
 conventions</a>
 specify:</p>
 <blockquote>
@@ -496,7 +540,7 @@ addresses.</p>
 </blockquote>
 <p>We could test this out by passing a tenth argument and seeing that it is stored
 at an offset of 8 bytes from the stack pointer:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) disass sum
 </span></span><span style="display:flex;"><span>Dump of assembler code for function sum:
 </span></span><span style="display:flex;"><span>   0x000000000001018c &lt;+0&gt;:     addw    a1,a1,a0
@@ -512,7 +556,7 @@ at an offset of 8 bytes from the stack pointer:</p>
 </span></span><span style="display:flex;"><span>   0x00000000000101a6 &lt;+26&gt;:    addw    a0,a0,a1
 </span></span><span style="display:flex;"><span>   0x00000000000101a8 &lt;+28&gt;:    ret
 </span></span><span style="display:flex;"><span>End of assembler dump.
-</span></span></code></pre></div><p><a href="https://godbolt.org/z/c8ba4WPWE">View on Compiler Explorer</a></p>
+</span></span></code></pre></div><p><a href="https://godbolt.org/z/c8ba4WPWE"  class="external-link" target="_blank" rel="noopener">View on Compiler Explorer</a></p>
 <p>These are clearly contrived examples (exemplified by the fact that we have to
 force the compiler not to eliminate our call to the <code>sum</code> function entirely),
 but serve to get us thinking about how the data we share between procedures
@@ -520,7 +564,7 @@ affects our memory access patterns.</p>
 <h2 id="concluding-thoughts">
   Concluding Thoughts
   <a class="heading-link" href="#concluding-thoughts">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -534,7 +578,7 @@ designed systems.</p>
 interested in learning more about RISC-V and low-level software in general. If I
 can do a better job of reaching that goal, or you have any questions or
 comments, please feel free to send me a message
-<a href="https://twitter.com/hasheddan">@hasheddan</a> on Twitter!</p>
+<a href="https://twitter.com/hasheddan"  class="external-link" target="_blank" rel="noopener">@hasheddan</a> on Twitter!</p>
 
       </div>
 
@@ -543,6 +587,10 @@ comments, please feel free to send me a message
         
 
 
+        
+        
+        
+        
         
         
         
@@ -562,7 +610,7 @@ comments, please feel free to send me a message
      Daniel Mangum 
     ·
     
-    Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>
@@ -573,24 +621,34 @@ comments, please feel free to send me a message
 
   
   
-  <script src="https://danielmangum.com/js/coder.min.27afce394fb6284f521b3fbc9f6a8326342333c3092267f3944d770489876fed.js" integrity="sha256-J6/OOU&#43;2KE9SGz&#43;8n2qDJjQjM8MJImfzlE13BImHb&#43;0="></script>
+  <script src="https://danielmangum.com/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
   
 
   
 
   
-<script type="application/javascript">
-var doNotTrack = false;
-if (!doNotTrack) {
-	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-	ga('create', 'UA-116820283-1', 'auto');
-	
-	ga('send', 'pageview');
-}
-</script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 

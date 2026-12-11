@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>
+
+<head>
+  <title>
   This Website is Hosted on Bluesky · Daniel Mangum
 </title>
-    <meta charset="utf-8">
+  <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 
@@ -12,24 +13,38 @@
 
 
 <meta name="author" content="Daniel Mangum">
-<meta name="description" content="Well, not this one. But this one is! How? Let&rsquo;s take a closer look at Bluesky and the AT Protocol that underpins it.
-Note: I communicated with the Bluesky team prior to the publishing of this post. While the functionality described is not the intended use of the application, it is known behavior and does not constitue a vulnerability disclosure process. My main motivation for reaching out to them was because I like the folks and don&rsquo;t want to make their lives harder.">
+<meta name="description" content="Well, not this one. But this
+one
+is! How? Let&rsquo;s take a closer look at Bluesky and the AT
+Protocol that underpins it.
+
+Note: I communicated with the Bluesky team prior to the publishing of this
+post. While the functionality described is not the intended use of the
+application, it is known behavior and does not constitue a vulnerability
+disclosure process. My main motivation for reaching out to them was because I
+like the folks and don&rsquo;t want to make their lives harder.
+">
 <meta name="keywords" content="blog,developer,personal">
 
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png"/>
 
-<meta name="twitter:title" content="This Website is Hosted on Bluesky"/>
-<meta name="twitter:description" content="Well, not this one. But this one is! How? Let&rsquo;s take a closer look at Bluesky and the AT Protocol that underpins it.
-Note: I communicated with the Bluesky team prior to the publishing of this post. While the functionality described is not the intended use of the application, it is known behavior and does not constitue a vulnerability disclosure process. My main motivation for reaching out to them was because I like the folks and don&rsquo;t want to make their lives harder."/>
 
-<meta property="og:title" content="This Website is Hosted on Bluesky" />
-<meta property="og:description" content="Well, not this one. But this one is! How? Let&rsquo;s take a closer look at Bluesky and the AT Protocol that underpins it.
-Note: I communicated with the Bluesky team prior to the publishing of this post. While the functionality described is not the intended use of the application, it is known behavior and does not constitue a vulnerability disclosure process. My main motivation for reaching out to them was because I like the folks and don&rsquo;t want to make their lives harder." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://danielmangum.com/posts/this-website-is-hosted-on-bluesky/" /><meta property="og:image" content="https://danielmangum.com/images/twitter-card.png"/><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2024-11-24T01:41:34-06:00" />
-<meta property="article:modified_time" content="2024-11-24T01:41:34-06:00" />
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png">
+	<meta name="twitter:title" content="This Website is Hosted on Bluesky">
+	<meta name="twitter:description" content="Well, not this one. But this one is! How? Let’s take a closer look at Bluesky and the AT Protocol that underpins it.
+Note: I communicated with the Bluesky team prior to the publishing of this post. While the functionality described is not the intended use of the application, it is known behavior and does not constitue a vulnerability disclosure process. My main motivation for reaching out to them was because I like the folks and don’t want to make their lives harder.">
+
+<meta property="og:url" content="https://danielmangum.com/posts/this-website-is-hosted-on-bluesky/">
+	<meta property="og:site_name" content="Daniel Mangum">
+	<meta property="og:title" content="This Website is Hosted on Bluesky">
+	<meta property="og:description" content="Well, not this one. But this one is! How? Let’s take a closer look at Bluesky and the AT Protocol that underpins it.
+Note: I communicated with the Bluesky team prior to the publishing of this post. While the functionality described is not the intended use of the application, it is known behavior and does not constitue a vulnerability disclosure process. My main motivation for reaching out to them was because I like the folks and don’t want to make their lives harder.">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2024-11-24T01:41:34-06:00">
+		<meta property="article:modified_time" content="2024-11-24T01:41:34-06:00">
+		<meta property="og:image" content="https://danielmangum.com/images/twitter-card.png">
 
 
 
@@ -37,12 +52,14 @@ Note: I communicated with the Bluesky team prior to the publishing of this post.
 <link rel="canonical" href="https://danielmangum.com/posts/this-website-is-hosted-on-bluesky/">
 
 
-<link rel="preload" href="https://danielmangum.com/fonts/forkawesome-webfont.woff2?v=1.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.36f76aaf39a14ecf5c3a3c6250dcaf06c238b3d8365d17d646f95cb1874e852b.css" integrity="sha256-NvdqrzmhTs9cOjxiUNyvBsI4s9g2XRfWRvlcsYdOhSs=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.99567d92fecf5fea9cb7334988cf143f47317b7af46c0b00d9d2f887406436ff.css" integrity="sha256-mVZ9kv7PX&#43;qctzNJiM8UP0cxe3r0bAsA2dL4h0BkNv8=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -52,7 +69,7 @@ Note: I communicated with the Bluesky team prior to the publishing of this post.
   
     
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.216e36d3eaf6f4cdfd67dc1200c49a8169e6478102977b3e9ac51a064c57054c.css" integrity="sha256-IW420&#43;r29M39Z9wSAMSagWnmR4ECl3s&#43;msUaBkxXBUw=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.18009bfd4d743e18b114540e52f4779776386464bc365c00d3717af96f8936b2.css" integrity="sha256-GACb/U10PhixFFQOUvR3l3Y4ZGS8NlwA03F6&#43;W&#43;JNrI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -60,13 +77,14 @@ Note: I communicated with the Bluesky team prior to the publishing of this post.
  
   
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.7eb906735c986306997653e3c0f049b4c53e1ab1f240f25728f2c1c67d31cd61.css" integrity="sha256-frkGc1yYYwaZdlPjwPBJtMU&#43;GrHyQPJXKPLBxn0xzWE=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.0a323dfbe34c80271fad4482c4dfdc3cf4cfba74fb483668b41b610b2319f58a.css" integrity="sha256-CjI9&#43;&#43;NMgCcfrUSCxN/cPPTPunT7SDZotBthCyMZ9Yo=" crossorigin="anonymous" media="screen" />
   
 
 
 
 
 
+<link rel="icon" type="image/svg+xml" href="https://danielmangum.com/images/favicon.svg" sizes="any">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-16x16.png" sizes="16x16">
 
@@ -79,13 +97,12 @@ Note: I communicated with the Bluesky team prior to the publishing of this post.
 
 
 
-<meta name="generator" content="Hugo 0.111.3">
 
 
 
 
 
-  </head>
+</head>
 
 
 
@@ -96,7 +113,7 @@ Note: I communicated with the Bluesky team prior to the publishing of this post.
   
 <div class="float-container">
     <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
     </a>
 </div>
 
@@ -104,31 +121,50 @@ Note: I communicated with the Bluesky team prior to the publishing of this post.
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
+    
     <a class="navigation-title" href="https://danielmangum.com/">
       Daniel Mangum
     </a>
     
+    
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa fa-bars fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
       <ul class="navigation-list">
         
+        
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/categories/risc-v-bytes/">[RISC-V Bytes]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/categories/risc-v-bytes/">
+                [RISC-V Bytes]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/risc-v-tips/">[RISC-V Tips]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/risc-v-tips/">
+                [RISC-V Tips]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/posts/">[Blog]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/posts/">
+                [Blog]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/about/">[About]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/about/">
+                [About]
+	            </a>
             </li>
           
         
@@ -154,13 +190,13 @@ Note: I communicated with the Bluesky team prior to the publishing of this post.
         <div class="post-meta">
           <div class="date">
             <span class="posted-on">
-              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2024-11-24T01:41:34-06:00">
                 November 24, 2024
               </time>
             </span>
             <span class="reading-time">
-              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
               14-minute read
             </span>
           </div>
@@ -170,11 +206,14 @@ Note: I communicated with the Bluesky team prior to the publishing of this post.
         </div>
       </header>
 
+      
+
+
       <div class="post-content">
         
-        <p>Well, not this one. But <a href="https://porcini.us-east.host.bsky.network/xrpc/com.atproto.sync.getBlob?did=did:plc:j22nebhg6aek3kt2mex5ng7e&amp;cid=bafkreic5fmelmhqoqxfjz2siw5ey43ixwlzg5gvv2pkkz7o25ikepv4zeq">this
+        <p>Well, not this one. But <a href="https://porcini.us-east.host.bsky.network/xrpc/com.atproto.sync.getBlob?did=did:plc:j22nebhg6aek3kt2mex5ng7e&amp;cid=bafkreic5fmelmhqoqxfjz2siw5ey43ixwlzg5gvv2pkkz7o25ikepv4zeq"  class="external-link" target="_blank" rel="noopener">this
 one</a>
-is! How? Let&rsquo;s take a closer look at <a href="https://bsky.app">Bluesky</a> and the <a href="https://atproto.com/">AT
+is! How? Let&rsquo;s take a closer look at <a href="https://bsky.app"  class="external-link" target="_blank" rel="noopener">Bluesky</a> and the <a href="https://atproto.com/"  class="external-link" target="_blank" rel="noopener">AT
 Protocol</a> that underpins it.</p>
 <blockquote>
 <p>Note: I communicated with the Bluesky team prior to the publishing of this
@@ -193,12 +232,12 @@ like the folks and don&rsquo;t want to make their lives harder.</p>
   />
 </div>
 <p>Being able to host a website on Bluesky really has very little to do with
-Bluesky itself. I happen to use Bluesky for hosting my <a href="https://atproto.com/guides/glossary#pds-personal-data-server">Personal Data Server
+Bluesky itself. I happen to use Bluesky for hosting my <a href="https://atproto.com/guides/glossary#pds-personal-data-server"  class="external-link" target="_blank" rel="noopener">Personal Data Server
 (PDS)</a>, but all of
 the APIs leveraged in uploading the site contents are defined at the AT Protocol
-level and implemented by a PDS. Bluesky offers access to my PDS via their <a href="https://docs.bsky.app/docs/advanced-guides/entryway">PDS
+level and implemented by a PDS. Bluesky offers access to my PDS via their <a href="https://docs.bsky.app/docs/advanced-guides/entryway"  class="external-link" target="_blank" rel="noopener">PDS
 entryway</a>, which allows for
-the many (have you heard that they are <a href="https://thehill.com/policy/technology/4999675-bluesky-ceo-1m-people-a-day-joining-in-past-week/">growing by a million users per
+the many (have you heard that they are <a href="https://thehill.com/policy/technology/4999675-bluesky-ceo-1m-people-a-day-joining-in-past-week/"  class="external-link" target="_blank" rel="noopener">growing by a million users per
 day</a>?)
 PDS instances they run to be exposed via the <code>bsky.social</code> domain. That being
 said, individual PDS instances can be accessed directly, and if you clicked the
@@ -206,8 +245,8 @@ link at the top of this post to access the Bluesky hosted website, then you have
 already visited mine at <code>porcini.us-east.host.bsky.network</code>.</p>
 <p>Most social applications, and many applications in general for that matter,
 broadly have two primary types of content:
-<a href="https://atproto.com/guides/glossary#record">records</a> and
-<a href="https://atproto.com/guides/glossary#blob">blobs</a>. Records are the core entity
+<a href="https://atproto.com/guides/glossary#record"  class="external-link" target="_blank" rel="noopener">records</a> and
+<a href="https://atproto.com/guides/glossary#blob"  class="external-link" target="_blank" rel="noopener">blobs</a>. Records are the core entity
 types that users create. They generally have some defined structure and
 metadata, and they may reference other records or content. Blobs are typically
 larger unstructured data, such as media assets, that may be uploaded by a user,
@@ -215,7 +254,7 @@ but are exposed via a record referencing them. For example, on Bluesky a user
 may upload an image, then create a post that references it. From an end-user
 perspective, these two operations appear to be one action, but they are
 typically decoupled at the API level.</p>
-<p>This decoupling is described in detail in the AT Protocol <a href="https://atproto.com/specs/blob">blob
+<p>This decoupling is described in detail in the AT Protocol <a href="https://atproto.com/specs/blob"  class="external-link" target="_blank" rel="noopener">blob
 specification</a>.</p>
 <blockquote>
 <p>Blob files are uploaded and distributed separately from records. Blobs are
@@ -235,7 +274,7 @@ record is created.</p>
 <p>Reading this section is what initially got my wheels turning. While Bluesky has
 a limited set of media asset types that can be referenced by posts, posts are
 just one record type that is defined by the Bluesky
-<a href="https://atproto.com/specs/lexicon">lexicon</a> (<code>app.bsky.*</code>). Records, on the
+<a href="https://atproto.com/specs/lexicon"  class="external-link" target="_blank" rel="noopener">lexicon</a> (<code>app.bsky.*</code>). Records, on the
 other hand, are defined in the AT Protocol lexicon (<code>com.atproto.*</code>) and are
 designed to accommodate creating any <em>type</em> of record defined by any lexicon.
 Because different types of blobs may be relevant for other lexicons, the
@@ -259,39 +298,39 @@ succeeds, the server makes the blob publicly accessible.</p>
 <p>However, applying validation does not mean that Bluesky&rsquo;s restrictions will
 necessarily be applied. A record that references a blob could very well be of a
 type defined by a different lexicon, or, as we&rsquo;ll see later on, part of a
-<a href="https://docs.bsky.app/docs/advanced-guides/custom-schemas#sub-schemas">sub-schema</a>
+<a href="https://docs.bsky.app/docs/advanced-guides/custom-schemas#sub-schemas"  class="external-link" target="_blank" rel="noopener">sub-schema</a>
 enabled by an open union in the Bluesky lexicon. Let&rsquo;s see how this works in
 practice.</p>
 <p>In order to perform data creation operations against a PDS, an access token must
 be acquired for authentication. The
-<a href="https://docs.bsky.app/docs/api/com-atproto-server-create-session"><code>com.atproto.server.createSession</code></a>
-<a href="https://atproto.com/guides/glossary#xrpc">XRPC</a> method can be used to exchange
+<a href="https://docs.bsky.app/docs/api/com-atproto-server-create-session"  class="external-link" target="_blank" rel="noopener"><code>com.atproto.server.createSession</code></a>
+<a href="https://atproto.com/guides/glossary#xrpc"  class="external-link" target="_blank" rel="noopener">XRPC</a> method can be used to exchange
 user credentials for a token. In the following <code>curl</code> command, I used
 <code>danielmangum.com</code> as <code>$BSKY_HANDLE</code> and my password as <code>$BSKY_PWD</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl -X POST &#39;https://bsky.social/xrpc/com.atproto.server.createSession&#39; \
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl -X POST &#39;https://bsky.social/xrpc/com.atproto.server.createSession&#39; \
 </span></span><span style="display:flex;"><span>-H &#39;Content-Type: application/json&#39; \
 </span></span><span style="display:flex;"><span>-d &#39;{&#34;identifier&#34;: &#34;&#39;&#34;$BSKY_HANDLE&#34;&#39;&#34;, &#34;password&#34;: &#34;&#39;&#34;$BSKY_PWD&#34;&#39;&#34;}&#39;
 </span></span></code></pre></div><p>The response includes an <code>accessJWT</code> field, which will be used as <code>$ACCESS_JWT</code>
 in subsequent operations. As described in the blob specification, a blob must be
 uploaded prior to it being referenced. I wanted to verify that the blob was not
 present in the
-<a href="https://docs.bsky.app/docs/api/com-atproto-sync-list-blobs"><code>com.atproto.sync.listBlobs</code></a>
+<a href="https://docs.bsky.app/docs/api/com-atproto-sync-list-blobs"  class="external-link" target="_blank" rel="noopener"><code>com.atproto.sync.listBlobs</code></a>
 output, or accessible via the
-<a href="https://docs.bsky.app/docs/api/com-atproto-sync-get-blob"><code>com.atproto.sync.getBlob</code></a>
+<a href="https://docs.bsky.app/docs/api/com-atproto-sync-get-blob"  class="external-link" target="_blank" rel="noopener"><code>com.atproto.sync.getBlob</code></a>
 methods immediately after upload, so I checked how many blobs were currently
 being returned.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl -s &#39;https://bsky.social/xrpc/com.atproto.sync.listBlobs?did=&#39;&#34;$DID&#34;&#39;&#39; \
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl -s &#39;https://bsky.social/xrpc/com.atproto.sync.listBlobs?did=&#39;&#34;$DID&#34;&#39;&#39; \
 </span></span><span style="display:flex;"><span>-H &#39;Authorization: Bearer &#39;&#34;$ACCESS_JWT&#34;&#39;&#39; | jq -r &#39;.cids | length&#39;
-</span></span></code></pre></div><p>The <a href="https://atproto.com/specs/did">decentralized identifier (<code>$DID</code>)</a> used
+</span></span></code></pre></div><p>The <a href="https://atproto.com/specs/did"  class="external-link" target="_blank" rel="noopener">decentralized identifier (<code>$DID</code>)</a> used
 above can be obtained from the <code>createSession</code> output as well. It is the
-underlying identifier for an account. Every Bluesky handle <a href="https://bsky.social/about/blog/4-28-2023-domain-handle-tutorial">resolves to a
+underlying identifier for an account. Every Bluesky handle <a href="https://bsky.social/about/blog/4-28-2023-domain-handle-tutorial"  class="external-link" target="_blank" rel="noopener">resolves to a
 DID</a>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>391
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>391
 </span></span></code></pre></div><p>The
-<a href="https://docs.bsky.app/docs/api/com-atproto-repo-upload-blob"><code>com.atproto.repo.uploadBlob</code></a>
+<a href="https://docs.bsky.app/docs/api/com-atproto-repo-upload-blob"  class="external-link" target="_blank" rel="noopener"><code>com.atproto.repo.uploadBlob</code></a>
 method is used to upload a blob to a repository. The content of the website is a
 simple <code>index.html</code> file.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-html" data-lang="html"><span style="display:flex;"><span>&lt;<span style="font-weight:bold">h1</span>&gt;This Website is Hosted on Bluesky&lt;/<span style="font-weight:bold">h1</span>&gt;
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-html" data-lang="html"><span style="display:flex;"><span>&lt;<span style="font-weight:bold">h1</span>&gt;This Website is Hosted on Bluesky&lt;/<span style="font-weight:bold">h1</span>&gt;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>&lt;<span style="font-weight:bold">p</span>&gt;
 </span></span><span style="display:flex;"><span>This website is just a blob uploaded to Bluesky via the API. Curious about how
@@ -299,11 +338,11 @@ simple <code>index.html</code> file.</p>
 </span></span><span style="display:flex;"><span><span style="color:#007f7f">href</span>=<span style="color:#0ff;font-weight:bold">&#34;https://danielmangum.com/posts/this-website-is-hosted-on-bluesky/&#34;</span>&gt;danielmangum.com&lt;/<span style="font-weight:bold">a</span>&gt;.
 </span></span><span style="display:flex;"><span>&lt;/<span style="font-weight:bold">p</span>&gt;
 </span></span></code></pre></div><p>To upload it, I used the following command.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl -X POST &#39;https://bsky.social/xrpc/com.atproto.repo.uploadBlob&#39; \
-</span></span><span style="display:flex;"><span>-H &#39;Authorization: Bearer &#39;&#34;$ACCESS_JWT&#34;&#39;&#39; \
-</span></span><span style="display:flex;"><span>-H &#39;Content-Type: text/html&#39; \
-</span></span><span style="display:flex;"><span>--data-binary &#39;@index.html&#39;
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript3" data-lang="gdscript3"><span style="display:flex;"><span>curl -X POST <span style="color:#0ff;font-weight:bold">&#39;https://bsky.social/xrpc/com.atproto.repo.uploadBlob&#39;</span> \
+</span></span><span style="display:flex;"><span>-H <span style="color:#0ff;font-weight:bold">&#39;Authorization: Bearer &#39;</span><span style="color:#0ff;font-weight:bold">&#34;$ACCESS_JWT&#34;</span><span style="color:#0ff;font-weight:bold">&#39;&#39;</span> \
+</span></span><span style="display:flex;"><span>-H <span style="color:#0ff;font-weight:bold">&#39;Content-Type: text/html&#39;</span> \
+</span></span><span style="display:flex;"><span>--data-binary <span style="color:#0ff;font-weight:bold">&#39;@index.html&#39;</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="font-weight:bold">&#34;blob&#34;</span>: {
 </span></span><span style="display:flex;"><span>    <span style="font-weight:bold">&#34;$type&#34;</span>: <span style="color:#0ff;font-weight:bold">&#34;blob&#34;</span>,
 </span></span><span style="display:flex;"><span>    <span style="font-weight:bold">&#34;ref&#34;</span>: {
@@ -313,32 +352,32 @@ simple <code>index.html</code> file.</p>
 </span></span><span style="display:flex;"><span>    <span style="font-weight:bold">&#34;size&#34;</span>: <span style="color:#ff0;font-weight:bold">268</span>
 </span></span><span style="display:flex;"><span>  }
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><p>The returned <code>$link</code> can be used as the <a href="https://atproto.com/guides/glossary#cid-content-id">Content Identifier
+</span></span></code></pre></div><p>The returned <code>$link</code> can be used as the <a href="https://atproto.com/guides/glossary#cid-content-id"  class="external-link" target="_blank" rel="noopener">Content Identifier
 (<code>cid</code>)</a> when fetching the
 blob via the <code>getBlob</code> method. However, according to the specification, because
 this blob has to be referenced, it shouldn&rsquo;t be visible. I checked to see if I
 could access it with the following command.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl -L &#39;https://bsky.social/xrpc/com.atproto.sync.getBlob?did=&#39;&#34;$DID&#34;&#39;&amp;cid=&#39;&#34;$LINK&#34;&#39;&#39; 
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl -L &#39;https://bsky.social/xrpc/com.atproto.sync.getBlob?did=&#39;&#34;$DID&#34;&#39;&amp;cid=&#39;&#34;$LINK&#34;&#39;&#39; 
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="font-weight:bold">&#34;error&#34;</span>: <span style="color:#0ff;font-weight:bold">&#34;InternalServerError&#34;</span>,
 </span></span><span style="display:flex;"><span>  <span style="font-weight:bold">&#34;message&#34;</span>: <span style="color:#0ff;font-weight:bold">&#34;Internal Server Error&#34;</span>
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>Not the error I was expecting, but it looks like I indeed cannot access it. I
 was also able to determine that it had not beed added to the <code>listBlobs</code> output.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl -s &#39;https://bsky.social/xrpc/com.atproto.sync.listBlobs?did=&#39;&#34;$DID&#34;&#39;&#39; \
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl -s &#39;https://bsky.social/xrpc/com.atproto.sync.listBlobs?did=&#39;&#34;$DID&#34;&#39;&#39; \
 </span></span><span style="display:flex;"><span>-H &#39;Authorization: Bearer &#39;&#34;$ACCESS_JWT&#34;&#39;&#39; | jq -r &#39;.cids | length&#39;
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>391
-</span></span></code></pre></div><p>Blobs can be referenced in <a href="https://github.com/bluesky-social/atproto/blob/b5c6bce9703faa7a8eb7f629d34f173116cb37b8/lexicons/app/bsky/feed/post.json"><code>app.bsky.feed.post</code>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>391
+</span></span></code></pre></div><p>Blobs can be referenced in <a href="https://github.com/bluesky-social/atproto/blob/b5c6bce9703faa7a8eb7f629d34f173116cb37b8/lexicons/app/bsky/feed/post.json"  class="external-link" target="_blank" rel="noopener"><code>app.bsky.feed.post</code>
 records</a>
-on Bluesky by including an <a href="https://docs.bsky.app/docs/advanced-guides/posts#images-embeds">embedded
+on Bluesky by including an <a href="https://docs.bsky.app/docs/advanced-guides/posts#images-embeds"  class="external-link" target="_blank" rel="noopener">embedded
 image</a>. However,
-the <a href="https://github.com/bluesky-social/atproto/blob/b5c6bce9703faa7a8eb7f629d34f173116cb37b8/lexicons/app/bsky/embed/images.json#L23"><code>app.bsky.embed.image</code>
+the <a href="https://github.com/bluesky-social/atproto/blob/b5c6bce9703faa7a8eb7f629d34f173116cb37b8/lexicons/app/bsky/embed/images.json#L23"  class="external-link" target="_blank" rel="noopener"><code>app.bsky.embed.image</code>
 schema</a>
-retricts the <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/MIME_types">MIME
+retricts the <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/MIME_types"  class="external-link" target="_blank" rel="noopener">MIME
 type</a> to those
 prefixed with <code>image/*</code>. We can see this validation in action if we try to
 create a post with an embedded image.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl -X POST &#39;https://bsky.social/xrpc/com.atproto.repo.createRecord&#39; \
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl -X POST &#39;https://bsky.social/xrpc/com.atproto.repo.createRecord&#39; \
 </span></span><span style="display:flex;"><span>-H &#39;Authorization: Bearer &#39;&#34;$ACCESS_JWT&#34;&#39;&#39; \
 </span></span><span style="display:flex;"><span>-H &#39;Content-Type: application/json&#39; \
 </span></span><span style="display:flex;"><span>-d &#39;{
@@ -366,23 +405,23 @@ create a post with an embedded image.</p>
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>  }
 </span></span><span style="display:flex;"><span>}&#39;
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="font-weight:bold">&#34;error&#34;</span>: <span style="color:#0ff;font-weight:bold">&#34;InvalidMimeType&#34;</span>,
 </span></span><span style="display:flex;"><span>  <span style="font-weight:bold">&#34;message&#34;</span>: <span style="color:#0ff;font-weight:bold">&#34;Wrong type of file. It is text/html but it must match image/*.&#34;</span>
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>For completeness, I also tried specifying the <code>mimeType</code> as <code>image/jpeg</code> and
 verified that the PDS also validates that the blob reference MIME type matches
 the blob.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="font-weight:bold">&#34;error&#34;</span>: <span style="color:#0ff;font-weight:bold">&#34;InvalidMimeType&#34;</span>,
 </span></span><span style="display:flex;"><span>  <span style="font-weight:bold">&#34;message&#34;</span>: <span style="color:#0ff;font-weight:bold">&#34;Referenced Mimetype does not match stored blob. Expected: text/html, Got: image/jpeg&#34;</span>
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><p>However, the <a href="https://atproto.com/specs/data-model#blob-type"><code>blob</code> <code>$type</code> is part of the AT Protocol data
+</span></span></code></pre></div><p>However, the <a href="https://atproto.com/specs/data-model#blob-type"  class="external-link" target="_blank" rel="noopener"><code>blob</code> <code>$type</code> is part of the AT Protocol data
 model</a> and not specific to
 Bluesky. Because Bluesky&rsquo;s PDS implementation is open source, we can see exactly
-how a <a href="https://github.com/bluesky-social/atproto/blob/b5c6bce9703faa7a8eb7f629d34f173116cb37b8/packages/lexicon/src/blob-refs.ts#L26"><code>BlobRef</code> is
+how a <a href="https://github.com/bluesky-social/atproto/blob/b5c6bce9703faa7a8eb7f629d34f173116cb37b8/packages/lexicon/src/blob-refs.ts#L26"  class="external-link" target="_blank" rel="noopener"><code>BlobRef</code> is
 defined</a>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-ts" data-lang="ts"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">export</span> <span style="color:#fff;font-weight:bold">class</span> BlobRef {
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ts" data-lang="ts"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">export</span> <span style="color:#fff;font-weight:bold">class</span> BlobRef {
 </span></span><span style="display:flex;"><span>  <span style="color:#fff;font-weight:bold">public</span> original: <span style="color:#fff;font-weight:bold">JsonBlobRef</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>  <span style="color:#fff;font-weight:bold">constructor</span>(
@@ -398,9 +437,9 @@ defined</a>.</p>
 </span></span><span style="display:flex;"><span>      size,
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>  }
-</span></span></code></pre></div><p>We can also see exactly how the PDS <a href="https://github.com/bluesky-social/atproto/blob/b5c6bce9703faa7a8eb7f629d34f173116cb37b8/packages/pds/src/repo/prepare.ts#L282">identifies blobs in a
+</span></span></code></pre></div><p>We can also see exactly how the PDS <a href="https://github.com/bluesky-social/atproto/blob/b5c6bce9703faa7a8eb7f629d34f173116cb37b8/packages/pds/src/repo/prepare.ts#L282"  class="external-link" target="_blank" rel="noopener">identifies blobs in a
 record</a>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-ts" data-lang="ts"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">export</span> <span style="color:#fff;font-weight:bold">const</span> findBlobRefs = (
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ts" data-lang="ts"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">export</span> <span style="color:#fff;font-weight:bold">const</span> findBlobRefs = (
 </span></span><span style="display:flex;"><span>  val: <span style="color:#fff;font-weight:bold">LexValue</span>,
 </span></span><span style="display:flex;"><span>  path: <span style="color:#fff;font-weight:bold">string</span>[] = [],
 </span></span><span style="display:flex;"><span>  layer = <span style="color:#ff0;font-weight:bold">0</span>,
@@ -409,13 +448,13 @@ record</a>.</p>
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">return</span> []
 </span></span><span style="display:flex;"><span>  }
 </span></span><span style="display:flex;"><span>  <span style="color:#007f7f">// walk arrays
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>  <span style="color:#fff;font-weight:bold">if</span> (<span style="color:#fff;font-weight:bold">Array</span>.isArray(val)) {
+</span></span></span><span style="display:flex;"><span>  <span style="color:#fff;font-weight:bold">if</span> (<span style="color:#fff;font-weight:bold">Array</span>.isArray(val)) {
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">return</span> val.flatMap((item) =&gt; findBlobRefs(item, path, layer + <span style="color:#ff0;font-weight:bold">1</span>))
 </span></span><span style="display:flex;"><span>  }
 </span></span><span style="display:flex;"><span>  <span style="color:#007f7f">// objects
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>  <span style="color:#fff;font-weight:bold">if</span> (val &amp;&amp; <span style="color:#fff;font-weight:bold">typeof</span> val === <span style="color:#0ff;font-weight:bold">&#39;object&#39;</span>) {
+</span></span></span><span style="display:flex;"><span>  <span style="color:#fff;font-weight:bold">if</span> (val &amp;&amp; <span style="color:#fff;font-weight:bold">typeof</span> val === <span style="color:#0ff;font-weight:bold">&#39;object&#39;</span>) {
 </span></span><span style="display:flex;"><span>    <span style="color:#007f7f">// convert blobs, leaving the original encoding so that we don&#39;t change CIDs on re-encode
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>    <span style="color:#fff;font-weight:bold">if</span> (val <span style="color:#fff;font-weight:bold">instanceof</span> BlobRef) {
+</span></span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">if</span> (val <span style="color:#fff;font-weight:bold">instanceof</span> BlobRef) {
 </span></span><span style="display:flex;"><span>      <span style="color:#fff;font-weight:bold">return</span> [
 </span></span><span style="display:flex;"><span>        {
 </span></span><span style="display:flex;"><span>          ref: <span style="color:#fff;font-weight:bold">val</span>,
@@ -424,7 +463,7 @@ record</a>.</p>
 </span></span><span style="display:flex;"><span>      ]
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>    <span style="color:#007f7f">// retain cids &amp; bytes
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>    <span style="color:#fff;font-weight:bold">if</span> (CID.asCID(val) || val <span style="color:#fff;font-weight:bold">instanceof</span> Uint8Array) {
+</span></span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">if</span> (CID.asCID(val) || val <span style="color:#fff;font-weight:bold">instanceof</span> Uint8Array) {
 </span></span><span style="display:flex;"><span>      <span style="color:#fff;font-weight:bold">return</span> []
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">return</span> <span style="color:#fff;font-weight:bold">Object</span>.entries(val).flatMap(([key, item]) =&gt;
@@ -432,7 +471,7 @@ record</a>.</p>
 </span></span><span style="display:flex;"><span>    )
 </span></span><span style="display:flex;"><span>  }
 </span></span><span style="display:flex;"><span>  <span style="color:#007f7f">// pass through
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>  <span style="color:#fff;font-weight:bold">return</span> []
+</span></span></span><span style="display:flex;"><span>  <span style="color:#fff;font-weight:bold">return</span> []
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>The important thing to notice is that identifying blob references does require
 the presence of a lexicon schema. <code>findBlobRefs</code> recursively navigates a
@@ -442,7 +481,7 @@ Because blobs are a fundamental component of so many applications, these new
 lexicons also need to be able to leverage them. To put this into action, I
 attempted to create a record of type <code>com.danielmangum.hack.website</code>, which
 included a reference to the uploaded HTML blob.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl -X POST &#39;https://bsky.social/xrpc/com.atproto.repo.createRecord&#39; \
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl -X POST &#39;https://bsky.social/xrpc/com.atproto.repo.createRecord&#39; \
 </span></span><span style="display:flex;"><span>-H &#39;Authorization: Bearer &#39;&#34;$ACCESS_JWT&#34;&#39;&#39; \
 </span></span><span style="display:flex;"><span>-H &#39;Content-Type: application/json&#39; \
 </span></span><span style="display:flex;"><span>-d &#39;{
@@ -460,7 +499,7 @@ included a reference to the uploaded HTML blob.</p>
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>  }
 </span></span><span style="display:flex;"><span>}&#39;
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="font-weight:bold">&#34;uri&#34;</span>: <span style="color:#0ff;font-weight:bold">&#34;at://did:plc:j22nebhg6aek3kt2mex5ng7e/com.danielmangum.hack.website/3lbnguuzckm2u&#34;</span>,
 </span></span><span style="display:flex;"><span>  <span style="font-weight:bold">&#34;cid&#34;</span>: <span style="color:#0ff;font-weight:bold">&#34;bafyreicjcptshc7lmgb7abxlvcb5fmqqjdj6neie23szyum7rcaowmm5qm&#34;</span>,
 </span></span><span style="display:flex;"><span>  <span style="font-weight:bold">&#34;commit&#34;</span>: {
@@ -474,21 +513,21 @@ record (<code>validationStatus: unknown</code>) because it does not know about t
 <code>com.danielmangum.hack.*</code> lexicon. Nevertheless, it will agree to persist the
 record. The next step was to check whether the referenced blob had been
 persisted.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl -s &#39;https://bsky.social/xrpc/com.atproto.sync.listBlobs?did=&#39;&#34;$DID&#34;&#39;&#39; \
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl -s &#39;https://bsky.social/xrpc/com.atproto.sync.listBlobs?did=&#39;&#34;$DID&#34;&#39;&#39; \
 </span></span><span style="display:flex;"><span>-H &#39;Authorization: Bearer &#39;&#34;$ACCESS_JWT&#34;&#39;&#39; | jq -r &#39;.cids | length&#39;
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>392
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>392
 </span></span></code></pre></div><p>It looked like it had as the count had increased by 1. Fetching the blob
 directly would tell us for sure. Importantly, <code>getBlob</code> <em>does not require
 passing the <code>$ACCESS_JWT</code></em> because unauthenticated parties need to be able to
 fetch blobs to process alongside records that reference them.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl &#39;https://bsky.social/xrpc/com.atproto.sync.getBlob?did=&#39;&#34;$DID&#34;&#39;&amp;cid=bafkreic5fmelmhqoqxfjz2siw5ey43ixwlzg5gvv2pkkz7o25ikepv4zeq&#39;
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>{
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl &#39;https://bsky.social/xrpc/com.atproto.sync.getBlob?did=&#39;&#34;$DID&#34;&#39;&amp;cid=bafkreic5fmelmhqoqxfjz2siw5ey43ixwlzg5gvv2pkkz7o25ikepv4zeq&#39;
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  &#34;error&#34;: &#34;Redirecting&#34;,
 </span></span><span style="display:flex;"><span>  &#34;message&#34;: &#34;Redirecting to new blob location&#34;
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>Adding <code>-L</code> to the command enables following redirects.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl -L &#39;https://bsky.social/xrpc/com.atproto.sync.getBlob?did=&#39;&#34;$DID&#34;&#39;&amp;cid=bafkreic5fmelmhqoqxfjz2siw5ey43ixwlzg5gvv2pkkz7o25ikepv4zeq&#39;
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-html" data-lang="html"><span style="display:flex;"><span>&lt;<span style="font-weight:bold">h1</span>&gt;This Website is Hosted on Bluesky&lt;/<span style="font-weight:bold">h1</span>&gt;
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl -L &#39;https://bsky.social/xrpc/com.atproto.sync.getBlob?did=&#39;&#34;$DID&#34;&#39;&amp;cid=bafkreic5fmelmhqoqxfjz2siw5ey43ixwlzg5gvv2pkkz7o25ikepv4zeq&#39;
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-html" data-lang="html"><span style="display:flex;"><span>&lt;<span style="font-weight:bold">h1</span>&gt;This Website is Hosted on Bluesky&lt;/<span style="font-weight:bold">h1</span>&gt;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>&lt;<span style="font-weight:bold">p</span>&gt;
 </span></span><span style="display:flex;"><span>This website is just a blob uploaded to Bluesky via the API. Curious about how
@@ -497,20 +536,20 @@ fetch blobs to process alongside records that reference them.</p>
 </span></span><span style="display:flex;"><span>&lt;/<span style="font-weight:bold">p</span>&gt;
 </span></span></code></pre></div><p>Examining the redirect response, we can see that we are being directed directly
 to my PDS.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>&lt; HTTP/2 302 
-</span></span><span style="display:flex;"><span>&lt; date: Sun, 24 Nov 2024 13:58:21 GMT
-</span></span><span style="display:flex;"><span>&lt; content-type: application/json; charset=utf-8
-</span></span><span style="display:flex;"><span>&lt; content-length: 68
-</span></span><span style="display:flex;"><span>&lt; location: https://porcini.us-east.host.bsky.network/xrpc/com.atproto.sync.getBlob?did=did:plc:j22nebhg6aek3kt2mex5ng7e&amp;cid=bafkreic5fmelmhqoqxfjz2siw5ey43ixwlzg5gvv2pkkz7o25ikepv4zeq
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript3" data-lang="gdscript3"><span style="display:flex;"><span>&lt; HTTP/<span style="color:#ff0;font-weight:bold">2</span> <span style="color:#ff0;font-weight:bold">302</span> 
+</span></span><span style="display:flex;"><span>&lt; date: Sun, <span style="color:#ff0;font-weight:bold">24</span> Nov <span style="color:#ff0;font-weight:bold">2024</span> <span style="color:#ff0;font-weight:bold">13</span>:<span style="color:#ff0;font-weight:bold">58</span>:<span style="color:#ff0;font-weight:bold">21</span> GMT
+</span></span><span style="display:flex;"><span>&lt; content-type: application/json; charset=utf-<span style="color:#ff0;font-weight:bold">8</span>
+</span></span><span style="display:flex;"><span>&lt; content-length: <span style="color:#ff0;font-weight:bold">68</span>
+</span></span><span style="display:flex;"><span>&lt; location: https://porcini.us-east.host.bsky.network/xrpc/com.atproto.sync.getBlob<span style="color:#f00">?</span>did=did:plc:j22nebhg6aek3kt2mex5ng7e&amp;cid=bafkreic5fmelmhqoqxfjz2siw5ey43ixwlzg5gvv2pkkz7o25ikepv4zeq
 </span></span><span style="display:flex;"><span>&lt; x-powered-by: Express
 </span></span><span style="display:flex;"><span>&lt; access-control-allow-origin: *
-</span></span><span style="display:flex;"><span>&lt; ratelimit-limit: 3000
-</span></span><span style="display:flex;"><span>&lt; ratelimit-remaining: 2997
-</span></span><span style="display:flex;"><span>&lt; ratelimit-reset: 1732456898
-</span></span><span style="display:flex;"><span>&lt; ratelimit-policy: 3000;w=300
-</span></span><span style="display:flex;"><span>&lt; etag: W/&#34;44-1je7JKzDJZFd5iRtOI+IS+zlOOE&#34;
+</span></span><span style="display:flex;"><span>&lt; ratelimit-limit: <span style="color:#ff0;font-weight:bold">3000</span>
+</span></span><span style="display:flex;"><span>&lt; ratelimit-remaining: <span style="color:#ff0;font-weight:bold">2997</span>
+</span></span><span style="display:flex;"><span>&lt; ratelimit-reset: <span style="color:#ff0;font-weight:bold">1732456898</span>
+</span></span><span style="display:flex;"><span>&lt; ratelimit-policy: <span style="color:#ff0;font-weight:bold">3000</span>;w=<span style="color:#ff0;font-weight:bold">300</span>
+</span></span><span style="display:flex;"><span>&lt; etag: W/<span style="color:#0ff;font-weight:bold">&#34;44-1je7JKzDJZFd5iRtOI+IS+zlOOE&#34;</span>
 </span></span><span style="display:flex;"><span>&lt; vary: Accept-Encoding
-</span></span></code></pre></div><p>Opening the <a href="https://porcini.us-east.host.bsky.network/xrpc/com.atproto.sync.getBlob?did=did:plc:j22nebhg6aek3kt2mex5ng7e&amp;cid=bafkreic5fmelmhqoqxfjz2siw5ey43ixwlzg5gvv2pkkz7o25ikepv4zeq"><code>location</code>
+</span></span></code></pre></div><p>Opening the <a href="https://porcini.us-east.host.bsky.network/xrpc/com.atproto.sync.getBlob?did=did:plc:j22nebhg6aek3kt2mex5ng7e&amp;cid=bafkreic5fmelmhqoqxfjz2siw5ey43ixwlzg5gvv2pkkz7o25ikepv4zeq"  class="external-link" target="_blank" rel="noopener"><code>location</code>
 URL</a>
 in the browser presents the website as expected, And just like that, we have a
 website hosted on Bluesky! While this is not <em>really</em> the intended use of blobs
@@ -520,38 +559,38 @@ possibility on the AT Protocol. That being said, if a service like Bluesky is
 running PDS instances on behalf of users, this <strong>effectively equates to free
 (albiet unreliable) arbiratry file hosting</strong>, which has implications beyond just
 racking up large storage and egress data fees. Returning back to the blobs
-specification, there is an additional section on <a href="https://atproto.com/specs/blob#security-considerations">Security
+specification, there is an additional section on <a href="https://atproto.com/specs/blob#security-considerations"  class="external-link" target="_blank" rel="noopener">Security
 Considerations</a>.</p>
 <blockquote>
 <p>Serving arbitrary user-uploaded files from a web server raises many content
 security issues. For example, cross-site scripting (XSS) of scripts or SVG
 content form the same &ldquo;origin&rdquo; as other web pages. It is effectively mandatory
 to enable a Content Security Policy (LINK:
-<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP">https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP</a>) for the <code>getBlob</code>
+<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP"  class="external-link" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP</a>) for the <code>getBlob</code>
 endpoint. It is effectively not supported to dynamically serve assets directly
 out of blob storage (the <code>getBlob</code> endpoint) directly to browsers and web
 applications. Applications must proxy blobs, files, and assets through an
 independent CDN, proxy, or other web service before serving to browsers and
 web agents, and such services are expected to implement security precautions.</p>
 </blockquote>
-<p>Bluesky does <a href="https://github.com/bluesky-social/atproto/blob/b5c6bce9703faa7a8eb7f629d34f173116cb37b8/packages/pds/src/api/com/atproto/sync/getBlob.ts#L8">apply recommended CSP headers to the endpoint in the
+<p>Bluesky does <a href="https://github.com/bluesky-social/atproto/blob/b5c6bce9703faa7a8eb7f629d34f173116cb37b8/packages/pds/src/api/com/atproto/sync/getBlob.ts#L8"  class="external-link" target="_blank" rel="noopener">apply recommended CSP headers to the endpoint in the
 handler</a>,
 which guards against some of the issues described.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-ts" data-lang="ts"><span style="display:flex;"><span>      res.setHeader(<span style="color:#0ff;font-weight:bold">&#39;x-content-type-options&#39;</span>, <span style="color:#0ff;font-weight:bold">&#39;nosniff&#39;</span>)
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ts" data-lang="ts"><span style="display:flex;"><span>      res.setHeader(<span style="color:#0ff;font-weight:bold">&#39;x-content-type-options&#39;</span>, <span style="color:#0ff;font-weight:bold">&#39;nosniff&#39;</span>)
 </span></span><span style="display:flex;"><span>      res.setHeader(<span style="color:#0ff;font-weight:bold">&#39;content-security-policy&#39;</span>, <span style="color:#0ff;font-weight:bold">`default-src &#39;none&#39;; sandbox`</span>)
-</span></span></code></pre></div><p>There is also a <a href="https://github.com/bluesky-social/atproto/blob/b5c6bce9703faa7a8eb7f629d34f173116cb37b8/packages/pds/src/config/config.ts#L28">default size limit on blob of 5
+</span></span></code></pre></div><p>There is also a <a href="https://github.com/bluesky-social/atproto/blob/b5c6bce9703faa7a8eb7f629d34f173116cb37b8/packages/pds/src/config/config.ts#L28"  class="external-link" target="_blank" rel="noopener">default size limit on blob of 5
 MB</a>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-ts" data-lang="ts"><span style="display:flex;"><span>    blobUploadLimit: <span style="color:#fff;font-weight:bold">env.blobUploadLimit</span> ?? <span style="color:#ff0;font-weight:bold">5</span> * <span style="color:#ff0;font-weight:bold">1024</span> * <span style="color:#ff0;font-weight:bold">1024</span>, <span style="color:#007f7f">// 5mb
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ts" data-lang="ts"><span style="display:flex;"><span>    blobUploadLimit: <span style="color:#fff;font-weight:bold">env.blobUploadLimit</span> ?? <span style="color:#ff0;font-weight:bold">5</span> * <span style="color:#ff0;font-weight:bold">1024</span> * <span style="color:#ff0;font-weight:bold">1024</span>, <span style="color:#007f7f">// 5mb
 </span></span></span></code></pre></div><p>Images, the most common blob type on the Bluesky application, are expectedly not
 served directly from PDS instances, but from the Bluesky CDN. For example, the
 following URL points to the feed thumbnail version of an image I recently
 uploaded as part of a post.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:j22nebhg6aek3kt2mex5ng7e/bafkreie5ci75iujpv34slnh3o4b7xcuxklpcguzed6qqmi4eaagn6cg4ve@jpeg
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:j22nebhg6aek3kt2mex5ng7e/bafkreie5ci75iujpv34slnh3o4b7xcuxklpcguzed6qqmi4eaagn6cg4ve@jpeg
 </span></span></code></pre></div><p>A different URL provides the full size version.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:j22nebhg6aek3kt2mex5ng7e/bafkreie5ci75iujpv34slnh3o4b7xcuxklpcguzed6qqmi4eaagn6cg4ve@jpeg
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:j22nebhg6aek3kt2mex5ng7e/bafkreie5ci75iujpv34slnh3o4b7xcuxklpcguzed6qqmi4eaagn6cg4ve@jpeg
 </span></span></code></pre></div><p>However, the post that references the image just includes the <code>cid</code>. The
 application itself needs to be aware of how images are served from the CDN.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="font-weight:bold">&#34;$type&#34;</span>: <span style="color:#0ff;font-weight:bold">&#34;app.bsky.feed.post&#34;</span>,
 </span></span><span style="display:flex;"><span>  <span style="font-weight:bold">&#34;createdAt&#34;</span>: <span style="color:#0ff;font-weight:bold">&#34;2024-11-12T14:18:44.263Z&#34;</span>,
 </span></span><span style="display:flex;"><span>  <span style="font-weight:bold">&#34;embed&#34;</span>: {
@@ -593,24 +632,24 @@ application itself needs to be aware of how images are served from the CDN.</p>
 </span></span><span style="display:flex;"><span>  ],
 </span></span><span style="display:flex;"><span>  <span style="font-weight:bold">&#34;text&#34;</span>: <span style="color:#0ff;font-weight:bold">&#34;ICYMI: This weekend I wrote about USB On-The-Go on the ESP32-S3. OTG allows devices to also act as USB hosts. I dive into how the USB PHY is configured, and demonstrate connecting two ESP32-S3&#39;s, as well as a Raspberry Pi Pico.\n\ndanielmangum.com/posts/usb-ot...&#34;</span>
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><p>The logic is present in <a href="https://github.com/bluesky-social/atproto/blob/b5c6bce9703faa7a8eb7f629d34f173116cb37b8/packages/bsky/src/image/uri.ts#L12">the
+</span></span></code></pre></div><p>The logic is present in <a href="https://github.com/bluesky-social/atproto/blob/b5c6bce9703faa7a8eb7f629d34f173116cb37b8/packages/bsky/src/image/uri.ts#L12"  class="external-link" target="_blank" rel="noopener">the
 <code>ImageUriBuilder</code></a>,
-which <a href="https://github.com/bluesky-social/atproto/blob/b5c6bce9703faa7a8eb7f629d34f173116cb37b8/packages/bsky/src/index.ts#L64">will use a CDN if one is
+which <a href="https://github.com/bluesky-social/atproto/blob/b5c6bce9703faa7a8eb7f629d34f173116cb37b8/packages/bsky/src/index.ts#L64"  class="external-link" target="_blank" rel="noopener">will use a CDN if one is
 configured</a>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-ts" data-lang="ts"><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">const</span> imgUriBuilder = <span style="color:#fff;font-weight:bold">new</span> ImageUriBuilder(
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ts" data-lang="ts"><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">const</span> imgUriBuilder = <span style="color:#fff;font-weight:bold">new</span> ImageUriBuilder(
 </span></span><span style="display:flex;"><span>      config.cdnUrl || <span style="color:#0ff;font-weight:bold">`</span><span style="color:#0ff;font-weight:bold">${</span>config.publicUrl<span style="color:#0ff;font-weight:bold">}</span><span style="color:#0ff;font-weight:bold">/img`</span>,
 </span></span><span style="display:flex;"><span>    )
 </span></span></code></pre></div><p>So why does Bluesky provide direct unauthenticated access to the PDS <code>getBlobs</code>
-endpoint? Once again illustrating the beauty of open source, there is an <a href="https://github.com/bluesky-social/atproto/issues/523">issue
+endpoint? Once again illustrating the beauty of open source, there is an <a href="https://github.com/bluesky-social/atproto/issues/523"  class="external-link" target="_blank" rel="noopener">issue
 describing the original
 motivation</a>. In it, image
 labeling and user content export, as well as additional future use cases, are
 enumerated. There is also a
-<a href="https://github.com/bluesky-social/atproto/issues/523#issuecomment-1450545120">mention</a>
+<a href="https://github.com/bluesky-social/atproto/issues/523#issuecomment-1450545120"  class="external-link" target="_blank" rel="noopener">mention</a>
 of the possibility of users hotlinking content and Bluesky for free hosting, so
-these issues are clearly top-of-mind. The <a href="https://github.com/bluesky-social/atproto/pull/606">original
+these issues are clearly top-of-mind. The <a href="https://github.com/bluesky-social/atproto/pull/606"  class="external-link" target="_blank" rel="noopener">original
 implementation</a> did not
-include the proper security headers, but they were <a href="https://github.com/bluesky-social/atproto/commit/3d1b3b367575f2b4d2856a4795b1ca94a9f16554">subsequently
+include the proper security headers, but they were <a href="https://github.com/bluesky-social/atproto/commit/3d1b3b367575f2b4d2856a4795b1ca94a9f16554"  class="external-link" target="_blank" rel="noopener">subsequently
 added</a>.</p>
 <p>Traditional social platforms can place more restrictions on blobs at time of
 upload because there is a limited set of valid content. The extensibility of
@@ -620,7 +659,7 @@ folks building Bluesky, think it&rsquo;s clearly worth it.</p>
 <h2 id="bonus-content">
   Bonus Content
   <a class="heading-link" href="#bonus-content">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -636,7 +675,7 @@ do not have the most recent version of the Lexicon. The <code>closed</code> flag
 in the future.</p>
 </blockquote>
 <p>The embed union is not marked as closed.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>          <span style="color:#0ff;font-weight:bold">&#34;embed&#34;</span><span style="color:#f00">:</span> {
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>          <span style="color:#0ff;font-weight:bold">&#34;embed&#34;</span><span style="color:#f00">:</span> {
 </span></span><span style="display:flex;"><span>            <span style="font-weight:bold">&#34;type&#34;</span>: <span style="color:#0ff;font-weight:bold">&#34;union&#34;</span>,
 </span></span><span style="display:flex;"><span>            <span style="font-weight:bold">&#34;refs&#34;</span>: [
 </span></span><span style="display:flex;"><span>              <span style="color:#0ff;font-weight:bold">&#34;app.bsky.embed.images&#34;</span>,
@@ -647,10 +686,10 @@ in the future.</p>
 </span></span><span style="display:flex;"><span>            ]
 </span></span><span style="display:flex;"><span>          }<span style="color:#f00">,</span>
 </span></span></code></pre></div><p>Therefore, posts can be created with an embed <code>$type</code> that is not enumerated.
-For example, I could also persist the website HTML via <a href="https://bsky.app/profile/danielmangum.com/post/3lbpfxwnjoq23">making a post on
+For example, I could also persist the website HTML via <a href="https://bsky.app/profile/danielmangum.com/post/3lbpfxwnjoq23"  class="external-link" target="_blank" rel="noopener">making a post on
 Bluesky</a> with a
 custom embed.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl -X POST &#39;https://bsky.social/xrpc/com.atproto.repo.createRecord&#39; \
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>curl -X POST &#39;https://bsky.social/xrpc/com.atproto.repo.createRecord&#39; \
 </span></span><span style="display:flex;"><span>-H &#39;Authorization: Bearer &#39;&#34;$ACCESS_JWT&#34;&#39;&#39; \
 </span></span><span style="display:flex;"><span>-H &#39;Content-Type: application/json&#39; \
 </span></span><span style="display:flex;"><span>-d &#39;{
@@ -677,7 +716,7 @@ custom embed.</p>
 </span></span><span style="display:flex;"><span>    }
 </span></span><span style="display:flex;"><span>  }
 </span></span><span style="display:flex;"><span>}&#39;
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>{
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  &#34;uri&#34;: &#34;at://did:plc:j22nebhg6aek3kt2mex5ng7e/app.bsky.feed.post/3lbpfxwnjoq23&#34;,
 </span></span><span style="display:flex;"><span>  &#34;cid&#34;: &#34;bafyreidnlyhcvlzl5hc3btih6ly5anjld6ss4bgocyichnm72cpnjuzsvu&#34;,
 </span></span><span style="display:flex;"><span>  &#34;commit&#34;: {
@@ -698,7 +737,7 @@ custom embed.</p>
 </div>
 <p>However, the content is persisted and the reference is included in the post
 record, so a different application could choose to start rendering the embed.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  <span style="font-weight:bold">&#34;$type&#34;</span>: <span style="color:#0ff;font-weight:bold">&#34;app.bsky.feed.post&#34;</span>,
 </span></span><span style="display:flex;"><span>  <span style="font-weight:bold">&#34;createdAt&#34;</span>: <span style="color:#0ff;font-weight:bold">&#34;2024-11-23T05:49:35.422015Z&#34;</span>,
 </span></span><span style="display:flex;"><span>  <span style="font-weight:bold">&#34;embed&#34;</span>: {
@@ -722,7 +761,7 @@ record, so a different application could choose to start rendering the embed.</p
 it allows for &ldquo;micro-extensions&rdquo; that build on existing use cases (e.g.
 &ldquo;microblogging&rdquo;). For example, I for one would love a world in which small code
 snippets could be embedded in my posts and run in a
-<a href="https://webassembly.org/">WebAssembly</a> sandbox by other users. But that&rsquo;s a
+<a href="https://webassembly.org/"  class="external-link" target="_blank" rel="noopener">WebAssembly</a> sandbox by other users. But that&rsquo;s a
 post for another day.</p>
 
       </div>
@@ -732,6 +771,10 @@ post for another day.</p>
         
 
 
+        
+        
+        
+        
         
         
         
@@ -751,7 +794,7 @@ post for another day.</p>
      Daniel Mangum 
     ·
     
-    Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>
@@ -762,24 +805,34 @@ post for another day.</p>
 
   
   
-  <script src="https://danielmangum.com/js/coder.min.27afce394fb6284f521b3fbc9f6a8326342333c3092267f3944d770489876fed.js" integrity="sha256-J6/OOU&#43;2KE9SGz&#43;8n2qDJjQjM8MJImfzlE13BImHb&#43;0="></script>
+  <script src="https://danielmangum.com/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
   
 
   
 
   
-<script type="application/javascript">
-var doNotTrack = false;
-if (!doNotTrack) {
-	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-	ga('create', 'UA-116820283-1', 'auto');
-	
-	ga('send', 'pageview');
-}
-</script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 

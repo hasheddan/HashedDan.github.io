@@ -1,158 +1,122 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>RISC-V Bytes on Daniel Mangum</title>
-    <link>https://danielmangum.com/categories/risc-v-bytes/</link>
-    <description>Recent content in RISC-V Bytes on Daniel Mangum</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en</language>
-    <lastBuildDate>Mon, 29 Jan 2024 00:10:34 -0600</lastBuildDate><atom:link href="https://danielmangum.com/categories/risc-v-bytes/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>RISC-V Bytes: Accessing the Pinecil UART with picoprobe</title>
-      <link>https://danielmangum.com/posts/risc-v-bytes-accessing-pinecil-uart-picoprobe/</link>
-      <pubDate>Mon, 29 Jan 2024 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/risc-v-bytes-accessing-pinecil-uart-picoprobe/</guid>
-      <description>This post is the second in a RISC-V Bytes subseries on the PINE64 Pinecil soldering iron and development board. Previous and subsequent posts can be found under the RISC-V Bytes category.
-In the most recent Pinecil post, we walked through how to solder the header pins on the Pinecil breakout board. With the headers attached, we can now communicate with the Pinecil&amp;rsquo;s microcontroller via a number of protocols. Today we are going to focus on accessing the Universal Asynchronous Receiver / Transmitter (UART) hardware in order to receive serial data from the microcontroller, such as log messages, on a development machine (e.</description>
-    </item>
-    
-    <item>
-      <title>RISC-V Bytes: Soldering the Pinecil Breakout Board</title>
-      <link>https://danielmangum.com/posts/risc-v-bytes-soldering-pinecil-breakout-board/</link>
-      <pubDate>Mon, 22 Jan 2024 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/risc-v-bytes-soldering-pinecil-breakout-board/</guid>
-      <description>This post is the first in a RISC-V Bytes subseries on the PINE64 Pinecil soldering iron and development board. Subsequent posts can be found under the RISC-V Bytes category.
-I&amp;rsquo;ve been using the Pinecil as my primary soldering iron for a few months now. The neat thing about the Pinecil is that it is not only a highly portable USB-C powered iron, but it is also an interesting RISC-V development board.</description>
-    </item>
-    
-    <item>
-      <title>RISC-V Bytes: Semihosting with Zephyr on an ESP32</title>
-      <link>https://danielmangum.com/posts/risc-v-bytes-semihosting-zephyr-esp32/</link>
-      <pubDate>Tue, 30 May 2023 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/risc-v-bytes-semihosting-zephyr-esp32/</guid>
-      <description>Note: all analysis and code samples used in this post correspond to the v3.3.0 release of Zephyr.
-Having a good debugging workflow is critical to developing software quickly with high confidence. Fortunately, writing software for computers is often done, well, on a computer, meaning that while writing programs we can run other programs that help us understand the behavior of what we are writing. Typically the machine we are writing software for, though it may run in a data center and have a different form factor, doesn&amp;rsquo;t look so different from the machine we are writing it on.</description>
-    </item>
-    
-    <item>
-      <title>RISC-V Bytes: Zephyr Before Main</title>
-      <link>https://danielmangum.com/posts/risc-v-bytes-zephyr-before-main/</link>
-      <pubDate>Fri, 28 Apr 2023 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/risc-v-bytes-zephyr-before-main/</guid>
-      <description>In the last two posts in the RISC-V Bytes series we have looked at a bootloader for the ESP32-C3, then built a Zephyr application that was loaded by it. In this post we&amp;rsquo;ll take a closer look at that &amp;ldquo;Hello, World&amp;rdquo; application, diving into what happens prior to printing our message to the UART console.
-Note: all analysis and code samples used in this post correspond to the v3.3.0 release of Zephyr.</description>
-    </item>
-    
-    <item>
-      <title>RISC-V Bytes: Zephyr on the ESP32</title>
-      <link>https://danielmangum.com/posts/risc-v-bytes-zephyr-on-esp32/</link>
-      <pubDate>Mon, 17 Apr 2023 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/risc-v-bytes-zephyr-on-esp32/</guid>
-      <description>In the most recent post in the RISC-V Bytes series, we had our first experience with real hardware, exploring the bootloader on an ESP32-C3-DevKitC-02 module. We were using esp-idf, which, behind the scenes uses an implementation of FreeRTOS. In this post, we&amp;rsquo;ll swap out the Espressif FreeRTOS implementation for Zephyr, exploring some similarities and differences between the build process and produced artifacts. We&amp;rsquo;ll also see how we can slim down a Zephyr installation, only fetching the code and tools that we need to target the ESP32-C3 chipset.</description>
-    </item>
-    
-    <item>
-      <title>RISC-V Bytes: Exploring a Custom ESP32 Bootloader</title>
-      <link>https://danielmangum.com/posts/risc-v-bytes-exploring-custom-esp32-bootloader/</link>
-      <pubDate>Sun, 09 Apr 2023 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/risc-v-bytes-exploring-custom-esp32-bootloader/</guid>
-      <description>I recently acquired an ESP32-C3-DevKitC-02 module, and, as I tend to do, jumped right into reading about how the system boots and how the (pretty good!) tooling Espressif offers works. We have typically used QEMU in the RISC-V Bytes series, but getting our hands on physical hardware starts to make things feel a bit more real. In this first post on the ESP32, we&amp;rsquo;ll do some basic setup and look at a simple custom bootloader.</description>
-    </item>
-    
-    <item>
-      <title>RISC-V Bytes: Timer Interrupts</title>
-      <link>https://danielmangum.com/posts/risc-v-bytes-timer-interrupts/</link>
-      <pubDate>Tue, 27 Dec 2022 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/risc-v-bytes-timer-interrupts/</guid>
-      <description>Operating systems do great work, but sometimes they need a little bit of help to know when to switch from one task to another. Thankfully, hardware is there to help! Today we are going to take a look at how operating systems schedule reminders for themselves using timer interrupts.
-Sections Link to heading Don&amp;rsquo;t care about the why and just want to see the code? Jump ahead to The Full Picture.</description>
-    </item>
-    
-    <item>
-      <title>RISC-V Bytes: Go 1.19&#39;s Register-Based Calling Convention</title>
-      <link>https://danielmangum.com/posts/risc-v-bytes-go-1-19-register-calling/</link>
-      <pubDate>Mon, 08 Aug 2022 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/risc-v-bytes-go-1-19-register-calling/</guid>
-      <description>In our last post in the RISC-V Bytes series, I briefly alluded to the proposal to switch the Go Application Binary Interface (ABI) from a stack-based calling convention to a register-based calling convention. I also mentioned that it appeared at that time that the RISC-V port would support the new calling convention as early as Go 1.19.
-Last week, Go 1.19 was officially released, and sure enough, tucked in the release notes was a section mentioning that the riscv64 port now supports passing arguments and results using registers.</description>
-    </item>
-    
-    <item>
-      <title>RISC-V Bytes: Stack Use After Return in C, Go, and Rust</title>
-      <link>https://danielmangum.com/posts/risc-v-bytes-stack-use-after-return/</link>
-      <pubDate>Mon, 01 Aug 2022 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/risc-v-bytes-stack-use-after-return/</guid>
-      <description>If you write any code that deals with manual memory management, you are likely familiar with the concept of a &amp;ldquo;use after free&amp;rdquo; bug. These bugs can be the source of, at best, program crashes, and at worst serious vulnerabilities. A lesser discussed counterpart to use after free, is &amp;ldquo;use after return&amp;rdquo;. In some cases, the latter can be even more troublesome, due to the operations that are performed when one procedure calls another.</description>
-    </item>
-    
-    <item>
-      <title>RISC-V Bytes: Rust Cross-Compilation</title>
-      <link>https://danielmangum.com/posts/risc-v-bytes-rust-cross-compilation/</link>
-      <pubDate>Sun, 30 Jan 2022 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/risc-v-bytes-rust-cross-compilation/</guid>
-      <description>This is part of a series on the blog where we explore RISC-V by breaking down real programs and explaining how they work. You can view all posts in this series on the RISC-V Bytes page.
-Today we are going to take a brief detour from our previous posts in this series and look at Rust Cross-Compilation for RISC-V. This will be a shorter post focused on providing useful information about how rustc works, as well as offering exact steps and configuration to target RISC-V when compiling your Rust programs.</description>
-    </item>
-    
-    <item>
-      <title>RISC-V Bytes: Privilege Levels</title>
-      <link>https://danielmangum.com/posts/risc-v-bytes-privilege-levels/</link>
-      <pubDate>Mon, 27 Dec 2021 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/risc-v-bytes-privilege-levels/</guid>
-      <description>This is part of a series on the blog where we explore RISC-V by breaking down real programs and explaining how they work. You can view all posts in this series on the RISC-V Bytes page.
-It has been a bit since our last post, but today we are going to begin our journey into some of the more interesting areas of RISC-V systems. In the first post in the series, we installed our RISC-V toolchain, which included QEMU.</description>
-    </item>
-    
-    <item>
-      <title>RISC-V Bytes: Introduction to Instruction Formats</title>
-      <link>https://danielmangum.com/posts/risc-v-bytes-intro-instruction-formats/</link>
-      <pubDate>Mon, 12 Jul 2021 00:10:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/risc-v-bytes-intro-instruction-formats/</guid>
-      <description>This is part of a series on the blog where we explore RISC-V by breaking down real programs and explaining how they work. You can view all posts in this series on the RISC-V Bytes page.
-So far in this series, we have been looking at the assembly generated when compiling relatively simple programs. At this point, we have seen instructions that perform a wide variety of operations. Let&amp;rsquo;s take another look at our minimal example from the Passing on the Stack post:</description>
-    </item>
-    
-    <item>
-      <title>RISC-V Bytes: Passing on the Stack</title>
-      <link>https://danielmangum.com/posts/risc-v-bytes-passing-on-the-stack/</link>
-      <pubDate>Wed, 30 Jun 2021 01:41:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/risc-v-bytes-passing-on-the-stack/</guid>
-      <description>This is part of a series on the blog where we explore RISC-V by breaking down real programs and explaining how they work. You can view all posts in this series on the RISC-V Bytes page.
-I once took a class on compilers where my professor told us that a CPU is like a human brain: it can store important data and access it quickly, but there is a limit to the amount of data that can be stored.</description>
-    </item>
-    
-    <item>
-      <title>RISC-V Bytes: Caller and Callee Saved Registers</title>
-      <link>https://danielmangum.com/posts/risc-v-bytes-caller-callee-registers/</link>
-      <pubDate>Fri, 18 Jun 2021 01:41:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/risc-v-bytes-caller-callee-registers/</guid>
-      <description>This is part of a new series I am starting on the blog where we’ll explore RISC-V by breaking down real programs and explaining how they work. You can view all posts in this series on the RISC-V Bytes page.
-When looking at the generated assembly for a function, you may have noticed that the first few instructions involve moving values from registers to the stack, then loading those values back into the same registers before returning.</description>
-    </item>
-    
-    <item>
-      <title>RISC-V Bytes: Cross-Platform Debugging with QEMU and GDB</title>
-      <link>https://danielmangum.com/posts/risc-v-bytes-qemu-gdb/</link>
-      <pubDate>Tue, 01 Jun 2021 01:41:34 -0600</pubDate>
-      
-      <guid>https://danielmangum.com/posts/risc-v-bytes-qemu-gdb/</guid>
-      <description>This is part of a new series I am starting on the blog where we&amp;rsquo;ll explore RISC-V by breaking down real programs and explaining how they work. You can view all posts in this series on the RISC-V Bytes page.
-To start of the series, we are just going to get setup to do some exploration. I am going to assume you will not primarily be using a RISC-V machine1, so we need to configure our local development environment for cross-platform compiling, emulation, and debugging.</description>
-    </item>
-    
-  </channel>
+	<channel>
+		<title>RISC-v Bytes on Daniel Mangum</title>
+		<link>https://danielmangum.com/categories/risc-v-bytes/</link>
+		<description>Recent content in RISC-v Bytes on Daniel Mangum</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 29 Jan 2024 00:10:34 -0600</lastBuildDate>
+		
+			<atom:link href="https://danielmangum.com/categories/risc-v-bytes/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>RISC-V Bytes: Accessing the Pinecil UART with picoprobe</title>
+				<link>https://danielmangum.com/posts/risc-v-bytes-accessing-pinecil-uart-picoprobe/</link>
+				<pubDate>Mon, 29 Jan 2024 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/risc-v-bytes-accessing-pinecil-uart-picoprobe/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;This post is the second in a RISC-V Bytes subseries on the&#xA;&lt;a href=&#34;https://pine64.org/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;PINE64&lt;/a&gt; Pinecil soldering iron and development board.&#xA;Previous and subsequent posts can be found under the &lt;a href=&#34;https://danielmangum.com/categories/risc-v-bytes/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V&#xA;Bytes&lt;/a&gt; category.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&#xA;&#xA;&#xA;&lt;div class=&#34;center-img&#34;&gt;&#xA;  &lt;img&#xA;    src=&#34;../../static/risc_v_pinecil_uart_picoprobe_header.png&#34;&#xA;    alt=&#34;risc-v-pinecil-uart-picoprobe-header&#34;&#xA;  /&gt;&#xA;&lt;/div&gt;&#xA;&lt;p&gt;In the &lt;a href=&#34;https://danielmangum.com/posts/risc-v-bytes-soldering-pinecil-breakout-board/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;most recent Pinecil&#xA;post&lt;/a&gt;,&#xA;we walked through how to solder the header pins on the Pinecil &lt;a href=&#34;https://pine64.com/product/pinecil-break-out-board/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;breakout&#xA;board&lt;/a&gt;. With the headers&#xA;attached, we can now communicate with the Pinecil&amp;rsquo;s microcontroller via a number&#xA;of protocols. Today we are going to focus on accessing the Universal&#xA;Asynchronous Receiver / Transmitter (UART) hardware in order to receive serial&#xA;data from the microcontroller, such as log messages, on a development machine&#xA;(e.g. laptop).&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>RISC-V Bytes: Soldering the Pinecil Breakout Board</title>
+				<link>https://danielmangum.com/posts/risc-v-bytes-soldering-pinecil-breakout-board/</link>
+				<pubDate>Mon, 22 Jan 2024 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/risc-v-bytes-soldering-pinecil-breakout-board/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;This post is the first in a RISC-V Bytes subseries on the&#xA;&lt;a href=&#34;https://pine64.org/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;PINE64&lt;/a&gt; Pinecil soldering iron and development board.&#xA;Subsequent posts can be found under the &lt;a href=&#34;https://danielmangum.com/categories/risc-v-bytes/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V&#xA;Bytes&lt;/a&gt; category.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&#xA;&#xA;&#xA;&lt;div class=&#34;center-img&#34;&gt;&#xA;  &lt;img&#xA;    src=&#34;../../static/risc_v_pinecil_breakout_header.png&#34;&#xA;    alt=&#34;risc-v-pinecil-breakout-header&#34;&#xA;  /&gt;&#xA;&lt;/div&gt;&#xA;&lt;p&gt;I&amp;rsquo;ve been using the&#xA;&lt;a href=&#34;https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Pinecil&lt;/a&gt;&#xA;as my primary soldering iron for a few months now. The neat thing about the&#xA;Pinecil is that it is not only a highly portable USB-C powered iron, but it is&#xA;also an interesting RISC-V development board. In fact, the &lt;a href=&#34;https://wiki.pine64.org/wiki/Pinecil&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Pinecil&#xA;wiki&lt;/a&gt; lists this as an explicit goal.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>RISC-V Bytes: Semihosting with Zephyr on an ESP32</title>
+				<link>https://danielmangum.com/posts/risc-v-bytes-semihosting-zephyr-esp32/</link>
+				<pubDate>Tue, 30 May 2023 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/risc-v-bytes-semihosting-zephyr-esp32/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;Note: all analysis and code samples used in this post correspond to the&#xA;&lt;a href=&#34;https://github.com/zephyrproject-rtos/zephyr/releases/tag/v3.3.0&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;v3.3.0&lt;/a&gt;&#xA;release of Zephyr.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;&lt;img src=&#34;../../static/risc_v_semihost_header.png&#34; alt=&#34;risc-v-semihosting-header&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;Having a good debugging workflow is critical to developing software quickly with&#xA;high confidence. Fortunately, writing software for computers is often done,&#xA;well, on a computer, meaning that while writing programs we can run other&#xA;programs that help us understand the behavior of what we are writing. Typically&#xA;the machine we are writing software for, though it may run in a data center and&#xA;have a different form factor, doesn&amp;rsquo;t look so different from the machine we are&#xA;writing it on. My &lt;a href=&#34;https://system76.com/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;System76&lt;/a&gt; laptop is not the same as&#xA;the servers racked in &lt;a href=&#34;https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;US East&#xA;1&lt;/a&gt;,&#xA;but it is a close enough approximation.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>RISC-V Bytes: Zephyr Before Main</title>
+				<link>https://danielmangum.com/posts/risc-v-bytes-zephyr-before-main/</link>
+				<pubDate>Fri, 28 Apr 2023 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/risc-v-bytes-zephyr-before-main/</guid>
+				<description>&lt;p&gt;In the last two posts in the &lt;a href=&#34;https://danielmangum.com/categories/risc-v-bytes/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V&#xA;Bytes&lt;/a&gt; series we have &lt;a href=&#34;https://danielmangum.com/posts/risc-v-bytes-exploring-custom-esp32-bootloader/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;looked&#xA;at a&#xA;bootloader&lt;/a&gt;&#xA;for the &lt;a href=&#34;https://www.espressif.com/en/products/socs/esp32-c3&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;ESP32-C3&lt;/a&gt;, then&#xA;&lt;a href=&#34;https://danielmangum.com/posts/risc-v-bytes-zephyr-on-esp32/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;built a Zephyr&#xA;application&lt;/a&gt; that&#xA;was loaded by it. In this post we&amp;rsquo;ll take a closer look at that &amp;ldquo;Hello, World&amp;rdquo;&#xA;application, diving into what happens prior to printing our message to the UART&#xA;console.&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;Note: all analysis and code samples used in this post correspond to the&#xA;&lt;a href=&#34;https://github.com/zephyrproject-rtos/zephyr/releases/tag/v3.3.0&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;v3.3.0&lt;/a&gt;&#xA;release of Zephyr.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;&lt;img src=&#34;../../static/risc_v_zephyr_before_main_header.png&#34; alt=&#34;risc-v-zephyr-before-main-header&#34;&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;sections&#34;&gt;&#xA;  Sections&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#sections&#34;&gt;&#xA;    &lt;i class=&#34;fa-solid fa-link&#34; aria-hidden=&#34;true&#34; title=&#34;Link to heading&#34;&gt;&lt;/i&gt;&#xA;    &lt;span class=&#34;sr-only&#34;&gt;Link to heading&lt;/span&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#finding-the-entrypoint&#34; &gt;Finding the Entrypoint&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#soc-setup&#34; &gt;SoC Setup&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#zephyr-threads&#34; &gt;Zephyr Threads&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#getting-to-main&#34; &gt;Getting to Main&lt;/a&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#hardware-initialization&#34; &gt;Hardware Initialization&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#the-first-thread&#34; &gt;The First Thread&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#the-kernel-structure&#34; &gt;The Kernel Structure&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#setting-up-the-main-thread&#34; &gt;Setting Up the Main Thread&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#switching-to-main&#34; &gt;Switching to Main&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#concluding-thoughts&#34; &gt;Concluding Thoughts&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;finding-the-entrypoint&#34;&gt;&#xA;  Finding the Entrypoint&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#finding-the-entrypoint&#34;&gt;&#xA;    &lt;i class=&#34;fa-solid fa-link&#34; aria-hidden=&#34;true&#34; title=&#34;Link to heading&#34;&gt;&lt;/i&gt;&#xA;    &lt;span class=&#34;sr-only&#34;&gt;Link to heading&lt;/span&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;When we installed the &lt;a href=&#34;https://github.com/zephyrproject-rtos/sdk-ng&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Zephyr&#xA;SDK&lt;/a&gt;, we not only acquired a&#xA;compiler for our target platform, but also all supporting tooling needed for the&#xA;build process and subsequent operations. To makes these tools accessible, you&#xA;can add the relevant &lt;code&gt;/bin&lt;/code&gt; directory to your &lt;code&gt;PATH&lt;/code&gt;.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>RISC-V Bytes: Zephyr on the ESP32</title>
+				<link>https://danielmangum.com/posts/risc-v-bytes-zephyr-on-esp32/</link>
+				<pubDate>Mon, 17 Apr 2023 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/risc-v-bytes-zephyr-on-esp32/</guid>
+				<description>&lt;p&gt;In the &lt;a href=&#34;https://danielmangum.com/posts/risc-v-bytes-exploring-custom-esp32-bootloader/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;most recent&#xA;post&lt;/a&gt;&#xA;in the &lt;a href=&#34;https://danielmangum.com/categories/risc-v-bytes/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V Bytes&lt;/a&gt; series,&#xA;we had our first experience with real hardware, exploring the bootloader on an&#xA;&lt;a href=&#34;https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/hw-reference/esp32c3/user-guide-devkitc-02.html&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;ESP32-C3-DevKitC-02&lt;/a&gt;&#xA;module. We were using &lt;a href=&#34;https://github.com/espressif/esp-idf&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;esp-idf&lt;/a&gt;, which,&#xA;behind the scenes uses an &lt;a href=&#34;https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/freertos.html&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;implementation of&#xA;FreeRTOS&lt;/a&gt;.&#xA;In this post, we&amp;rsquo;ll swap out the Espressif FreeRTOS implementation for&#xA;&lt;a href=&#34;https://github.com/zephyrproject-rtos/zephyr/tree/main&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Zephyr&lt;/a&gt;, exploring some&#xA;similarities and differences between the build process and produced artifacts.&#xA;We&amp;rsquo;ll also see how we can slim down a Zephyr installation, only fetching the&#xA;code and tools that we need to target the ESP32-C3 chipset.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>RISC-V Bytes: Exploring a Custom ESP32 Bootloader</title>
+				<link>https://danielmangum.com/posts/risc-v-bytes-exploring-custom-esp32-bootloader/</link>
+				<pubDate>Sun, 09 Apr 2023 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/risc-v-bytes-exploring-custom-esp32-bootloader/</guid>
+				<description>&lt;p&gt;I recently acquired an&#xA;&lt;a href=&#34;https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/hw-reference/esp32c3/user-guide-devkitc-02.html&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;ESP32-C3-DevKitC-02&lt;/a&gt;&#xA;module, and, as I tend to do, jumped right into reading about how the system&#xA;boots and how the (pretty good!) tooling &lt;a href=&#34;https://www.espressif.com&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Espressif&lt;/a&gt;&#xA;offers works. We have typically used &lt;a href=&#34;https://www.qemu.org/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;QEMU&lt;/a&gt; in the&#xA;&lt;a href=&#34;https://danielmangum.com/categories/risc-v-bytes/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V Bytes&lt;/a&gt; series, but&#xA;getting our hands on physical hardware starts to make things feel a bit more&#xA;real. In this first post on the ESP32, we&amp;rsquo;ll do some basic setup and look at a&#xA;simple custom bootloader.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>RISC-V Bytes: Timer Interrupts</title>
+				<link>https://danielmangum.com/posts/risc-v-bytes-timer-interrupts/</link>
+				<pubDate>Tue, 27 Dec 2022 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/risc-v-bytes-timer-interrupts/</guid>
+				<description>&lt;p&gt;Operating systems do great work, but sometimes they need a little bit of help to&#xA;know when to switch from one task to another. Thankfully, hardware is there to&#xA;help! Today we are going to take a look at how operating systems schedule&#xA;reminders for themselves using timer interrupts.&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;../../static/risc_v_timer_interrupts_0.png&#34; alt=&#34;risc-v-timer-interrupts-0&#34;&gt;&lt;/p&gt;&#xA;&lt;h3 id=&#34;sections&#34;&gt;&#xA;  Sections&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#sections&#34;&gt;&#xA;    &lt;i class=&#34;fa-solid fa-link&#34; aria-hidden=&#34;true&#34; title=&#34;Link to heading&#34;&gt;&lt;/i&gt;&#xA;    &lt;span class=&#34;sr-only&#34;&gt;Link to heading&lt;/span&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h3&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;Don&amp;rsquo;t care about the why and just want to see the code? Jump ahead to &lt;a href=&#34;https://danielmangum.com/posts/risc-v-bytes-timer-interrupts#the-full-picture&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;The&#xA;Full&#xA;Picture&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+			</item>
+			<item>
+				<title>RISC-V Bytes: Go 1.19&#39;s Register-Based Calling Convention</title>
+				<link>https://danielmangum.com/posts/risc-v-bytes-go-1-19-register-calling/</link>
+				<pubDate>Mon, 08 Aug 2022 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/risc-v-bytes-go-1-19-register-calling/</guid>
+				<description>&lt;p&gt;In our &lt;a href=&#34;https://danielmangum.com/posts/risc-v-bytes-stack-use-after-return/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;last&#xA;post&lt;/a&gt; in&#xA;the &lt;a href=&#34;https://danielmangum.com/categories/risc-v-bytes/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V Bytes&lt;/a&gt; series, I&#xA;briefly alluded to the&#xA;&lt;a href=&#34;https://go.googlesource.com/proposal/&amp;#43;/master/design/40724-register-calling.md&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;proposal&lt;/a&gt;&#xA;to switch the Go &lt;a href=&#34;https://en.wikipedia.org/wiki/Application_binary_interface&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Application Binary Interface&#xA;(ABI)&lt;/a&gt; from a&#xA;&lt;a href=&#34;https://danielmangum.com/posts/risc-v-bytes-passing-on-the-stack/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;stack-based calling&#xA;convention&lt;/a&gt;&#xA;to a register-based calling convention. I also mentioned that it &lt;a href=&#34;https://github.com/golang/go/issues/40724#issuecomment-1131062687&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;appeared at&#xA;that time&lt;/a&gt;&#xA;that the RISC-V port would support the new calling convention as early as Go&#xA;1.19.&lt;/p&gt;&#xA;&lt;p&gt;Last week, &lt;a href=&#34;https://go.dev/blog/go1.19&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Go 1.19 was officially released&lt;/a&gt;, and&#xA;sure enough, tucked in the &lt;a href=&#34;https://tip.golang.org/doc/go1.19#riscv64&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;release&#xA;notes&lt;/a&gt; was a section mentioning that&#xA;the &lt;code&gt;riscv64&lt;/code&gt; port now supports passing arguments and results using registers.&#xA;Go 1.19 is notably lighter than the &lt;a href=&#34;https://tip.golang.org/doc/go1.18&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;1.18&#xA;release&lt;/a&gt;, which included the &lt;a href=&#34;https://go.googlesource.com/proposal/&amp;#43;/refs/heads/master/design/43651-type-parameters.md&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;long-awaited&#xA;support for&#xA;generics&lt;/a&gt;,&#xA;but even with the lack of major new features, the RISC-V calling convention&#xA;change seemed to, anecdotally, garner less attention than other updates. Perhaps&#xA;this is due to the lack of available hardware for running meaningful RISC-V&#xA;programs that would traditionally be written in Go (i.e. programs that run in&#xA;userspace), or perhaps it is less newsworthy due to the fact that Go 1.17&#xA;initially &lt;a href=&#34;https://tip.golang.org/doc/go1.17#compiler&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;added support for the register-based calling&#xA;convention&lt;/a&gt; on &lt;code&gt;linux/amd64&lt;/code&gt;,&#xA;&lt;code&gt;darwin/amd64&lt;/code&gt;, and &lt;code&gt;windows/amd64&lt;/code&gt;, and 1.18 expanded to all operating systems&#xA;for &lt;code&gt;amd64&lt;/code&gt;, &lt;code&gt;arm64&lt;/code&gt;, &lt;code&gt;ppc64&lt;/code&gt;, and &lt;code&gt;ppc64le&lt;/code&gt;. Needless to say, it is hardly a&#xA;new feature.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>RISC-V Bytes: Stack Use After Return in C, Go, and Rust</title>
+				<link>https://danielmangum.com/posts/risc-v-bytes-stack-use-after-return/</link>
+				<pubDate>Mon, 01 Aug 2022 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/risc-v-bytes-stack-use-after-return/</guid>
+				<description>&lt;p&gt;If you write any code that deals with manual memory management, you are likely&#xA;familiar with the concept of a &amp;ldquo;use after free&amp;rdquo; bug. These bugs can be the&#xA;source of, at best, program crashes, and at worst serious vulnerabilities. A&#xA;lesser discussed counterpart to use after free, is &amp;ldquo;use after return&amp;rdquo;. In some&#xA;cases, the latter can be even more troublesome, due to the &lt;a href=&#34;https://danielmangum.com/posts/risc-v-bytes-caller-callee-registers/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;operations that are&#xA;performed when one procedure calls&#xA;another&lt;/a&gt;.&#xA;In this post, we&amp;rsquo;ll take a look at what happens under the hood when a RISC-V&#xA;program includes a use after return bug, as well as how &amp;ldquo;higher-level&amp;rdquo;&#xA;programming languages can guard against this behavior, at varying levels of cost&#xA;to the programmer.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>RISC-V Bytes: Rust Cross-Compilation</title>
+				<link>https://danielmangum.com/posts/risc-v-bytes-rust-cross-compilation/</link>
+				<pubDate>Sun, 30 Jan 2022 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/risc-v-bytes-rust-cross-compilation/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;This is part of a series on the blog where we explore&#xA;&lt;a href=&#34;https://riscv.org/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V&lt;/a&gt; by breaking down real programs and explaining how&#xA;they work. You can view all posts in this series on the &lt;a href=&#34;https://danielmangum.com/categories/risc-v-bytes&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V Bytes&#xA;page&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Today we are going to take a brief detour from our previous posts in this series&#xA;and look at &lt;a href=&#34;https://rust-lang.github.io/rustup/cross-compilation.html&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Rust&#xA;Cross-Compilation&lt;/a&gt;&#xA;for RISC-V. This will be a shorter post focused on providing useful information&#xA;about &lt;a href=&#34;https://doc.rust-lang.org/rustc/what-is-rustc.html&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;how &lt;code&gt;rustc&lt;/code&gt; works&lt;/a&gt;,&#xA;as well as offering exact steps and configuration to target RISC-V when&#xA;compiling your Rust programs. There are a number of existing references for&#xA;building Rust programs for RISC-V, but I have found that many of them are&#xA;targeting a bare metal (i.e. &lt;code&gt;no_std&lt;/code&gt;) use case, such as running embedded code&#xA;on a microcontroller, or they don&amp;rsquo;t provide much background context on why&#xA;various configuration is being used and how required tooling is being managed.&#xA;I&amp;rsquo;ll attempt to be more comprehensive here, and will also do my best to post any&#xA;updates as the ecosystem continues to evolve. Let&amp;rsquo;s get started!&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>RISC-V Bytes: Privilege Levels</title>
+				<link>https://danielmangum.com/posts/risc-v-bytes-privilege-levels/</link>
+				<pubDate>Mon, 27 Dec 2021 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/risc-v-bytes-privilege-levels/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;This is part of a series on the blog where we explore&#xA;&lt;a href=&#34;https://riscv.org/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V&lt;/a&gt; by breaking down real programs and explaining how&#xA;they work. You can view all posts in this series on the &lt;a href=&#34;https://danielmangum.com/categories/risc-v-bytes&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V Bytes&#xA;page&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;&lt;img src=&#34;../../static/risc_v_priv_levels_1.png&#34; alt=&#34;risc-v-priv-levels-1&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;It has been a bit since our last post, but today we are going to begin our&#xA;journey into some of the more interesting areas of RISC-V systems. In the &lt;a href=&#34;https://danielmangum.com/posts/risc-v-bytes-qemu-gdb/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;first&#xA;post in the series&lt;/a&gt;, we&#xA;installed our RISC-V toolchain, which included &lt;a href=&#34;https://www.qemu.org/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;QEMU&lt;/a&gt;. We&#xA;denoted at that point that three RISC-V QEMU binaries were actually installed:&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>RISC-V Bytes: Introduction to Instruction Formats</title>
+				<link>https://danielmangum.com/posts/risc-v-bytes-intro-instruction-formats/</link>
+				<pubDate>Mon, 12 Jul 2021 00:10:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/risc-v-bytes-intro-instruction-formats/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;This is part of a series on the blog where we explore&#xA;&lt;a href=&#34;https://riscv.org/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V&lt;/a&gt; by breaking down real programs and explaining how&#xA;they work. You can view all posts in this series on the &lt;a href=&#34;https://danielmangum.com/categories/risc-v-bytes&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V Bytes&#xA;page&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;So far in this series, we have been looking at the assembly generated when&#xA;compiling relatively simple programs. At this point, we have seen instructions&#xA;that perform a wide variety of operations. Let&amp;rsquo;s take another look at our&#xA;minimal example from the &lt;a href=&#34;https://danielmangum.com/posts/risc-v-bytes-passing-on-the-stack/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Passing on the Stack&#xA;post&lt;/a&gt;:&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>RISC-V Bytes: Passing on the Stack</title>
+				<link>https://danielmangum.com/posts/risc-v-bytes-passing-on-the-stack/</link>
+				<pubDate>Wed, 30 Jun 2021 01:41:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/risc-v-bytes-passing-on-the-stack/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;This is part of a series on the blog where we explore&#xA;&lt;a href=&#34;https://riscv.org/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V&lt;/a&gt; by breaking down real programs and explaining how&#xA;they work. You can view all posts in this series on the &lt;a href=&#34;https://danielmangum.com/categories/risc-v-bytes&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V Bytes&#xA;page&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;I once took a class on compilers where my professor told us that a CPU is like a&#xA;human brain: it can store important data and access it quickly, but there is a&#xA;limit to the amount of data that can be stored. When that limit is reached, it&#xA;must store data elsewhere. For instance, when doing math, most humans find it&#xA;useful to write different steps of the operations down on a piece of paper&#xA;because the larger the computation, the harder it is to keep track of all of its&#xA;components. Likewise, a CPU can store the most critical data in easy to access&#xA;locations, but must eventually move information farther down the &lt;a href=&#34;https://en.wikipedia.org/wiki/Memory_hierarchy&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;memory&#xA;hierarchy&lt;/a&gt; when the computation&#xA;becomes sufficiently complex.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>RISC-V Bytes: Caller and Callee Saved Registers</title>
+				<link>https://danielmangum.com/posts/risc-v-bytes-caller-callee-registers/</link>
+				<pubDate>Fri, 18 Jun 2021 01:41:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/risc-v-bytes-caller-callee-registers/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;This is part of a new series I am starting on the blog where we’ll explore&#xA;&lt;a href=&#34;https://riscv.org/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V&lt;/a&gt; by breaking down real programs and explaining how&#xA;they work. You can view all posts in this series on the &lt;a href=&#34;https://danielmangum.com/categories/risc-v-bytes&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V Bytes&#xA;page&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;When looking at the generated assembly for a function, you may have noticed that&#xA;the first few instructions involve moving values from registers to the stack,&#xA;then loading those values back into the same registers before returning. In this&#xA;post we&amp;rsquo;ll explore why this is happening, why certain registers are used, and&#xA;how behavior guarantees make life easier for compiler authors and enable&#xA;software portability.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>RISC-V Bytes: Cross-Platform Debugging with QEMU and GDB</title>
+				<link>https://danielmangum.com/posts/risc-v-bytes-qemu-gdb/</link>
+				<pubDate>Tue, 01 Jun 2021 01:41:34 -0600</pubDate>
+				<guid>https://danielmangum.com/posts/risc-v-bytes-qemu-gdb/</guid>
+				<description>&lt;blockquote&gt;&#xA;&lt;p&gt;This is part of a new series I am starting on the blog where we&amp;rsquo;ll explore&#xA;&lt;a href=&#34;https://riscv.org/&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V&lt;/a&gt; by breaking down real programs and explaining how&#xA;they work. You can view all posts in this series on the &lt;a href=&#34;https://danielmangum.com/categories/risc-v-bytes&#34;  class=&#34;external-link&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;RISC-V Bytes&#xA;page&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;To start of the series, we are just going to get setup to do some exploration. I&#xA;am going to assume you will not primarily be using a RISC-V machine&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;, so we&#xA;need to configure our local development environment for cross-platform&#xA;compiling, emulation, and debugging.&lt;/p&gt;</description>
+			</item>
+	</channel>
 </rss>

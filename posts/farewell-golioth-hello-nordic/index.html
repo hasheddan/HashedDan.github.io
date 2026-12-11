@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>
+
+<head>
+  <title>
   Farewell Golioth... and Hello Nordic! · Daniel Mangum
 </title>
-    <meta charset="utf-8">
+  <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 
@@ -12,24 +13,44 @@
 
 
 <meta name="author" content="Daniel Mangum">
-<meta name="description" content="Friday was my last day at Golioth (and Canonical), and today is my first day at Nordic Semiconductor! It has been an interesting journey to say the least, but before diving into what drew me to Nordic, I would be remiss not to briefly reflect on my time at Golioth.
-I joined Golioth after a few years at Upbound, where I spent the majority of my time working on the open source Crossplane project, before eventually moving over to lead teams that built Upbound Cloud and the Upbound Marketplace.">
+<meta name="description" content="Friday was my last day at Golioth (and
+Canonical), and today is my first day at Nordic
+Semiconductor! It has been an interesting journey to
+say the least, but before diving into what drew me to Nordic, I would be remiss
+not to briefly reflect on my time at Golioth.
+I joined Golioth after a few years at Upbound, where I
+spent the majority of my time working on the open source Crossplane
+project, before eventually moving over to lead
+teams that built Upbound Cloud and the Upbound
+Marketplace. It was a tremendous experience,
+but I found myself spending more and more time working with FPGAs, learning
+about chip design, and generally gravitating towards hardware. I knew that no
+matter how great Upbound was, I wanted to be &ldquo;closer to the metal&rdquo;. I had known
+Jonathan for a few years, and I
+finally decided to take a leap of
+faith and join him and the team
+at Golioth to begin that journey.">
 <meta name="keywords" content="blog,developer,personal">
 
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png"/>
 
-<meta name="twitter:title" content="Farewell Golioth... and Hello Nordic!"/>
-<meta name="twitter:description" content="Friday was my last day at Golioth (and Canonical), and today is my first day at Nordic Semiconductor! It has been an interesting journey to say the least, but before diving into what drew me to Nordic, I would be remiss not to briefly reflect on my time at Golioth.
-I joined Golioth after a few years at Upbound, where I spent the majority of my time working on the open source Crossplane project, before eventually moving over to lead teams that built Upbound Cloud and the Upbound Marketplace."/>
 
-<meta property="og:title" content="Farewell Golioth... and Hello Nordic!" />
-<meta property="og:description" content="Friday was my last day at Golioth (and Canonical), and today is my first day at Nordic Semiconductor! It has been an interesting journey to say the least, but before diving into what drew me to Nordic, I would be remiss not to briefly reflect on my time at Golioth.
-I joined Golioth after a few years at Upbound, where I spent the majority of my time working on the open source Crossplane project, before eventually moving over to lead teams that built Upbound Cloud and the Upbound Marketplace." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://danielmangum.com/posts/farewell-golioth-hello-nordic/" /><meta property="og:image" content="https://danielmangum.com/images/twitter-card.png"/><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2026-08-24T01:41:34-06:00" />
-<meta property="article:modified_time" content="2026-08-24T01:41:34-06:00" />
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png">
+	<meta name="twitter:title" content="Farewell Golioth... and Hello Nordic!">
+	<meta name="twitter:description" content="Friday was my last day at Golioth (and Canonical), and today is my first day at Nordic Semiconductor! It has been an interesting journey to say the least, but before diving into what drew me to Nordic, I would be remiss not to briefly reflect on my time at Golioth.
+I joined Golioth after a few years at Upbound, where I spent the majority of my time working on the open source Crossplane project, before eventually moving over to lead teams that built Upbound Cloud and the Upbound Marketplace. It was a tremendous experience, but I found myself spending more and more time working with FPGAs, learning about chip design, and generally gravitating towards hardware. I knew that no matter how great Upbound was, I wanted to be “closer to the metal”. I had known Jonathan for a few years, and I finally decided to take a leap of faith and join him and the team at Golioth to begin that journey.">
+
+<meta property="og:url" content="https://danielmangum.com/posts/farewell-golioth-hello-nordic/">
+	<meta property="og:site_name" content="Daniel Mangum">
+	<meta property="og:title" content="Farewell Golioth... and Hello Nordic!">
+	<meta property="og:description" content="Friday was my last day at Golioth (and Canonical), and today is my first day at Nordic Semiconductor! It has been an interesting journey to say the least, but before diving into what drew me to Nordic, I would be remiss not to briefly reflect on my time at Golioth.
+I joined Golioth after a few years at Upbound, where I spent the majority of my time working on the open source Crossplane project, before eventually moving over to lead teams that built Upbound Cloud and the Upbound Marketplace. It was a tremendous experience, but I found myself spending more and more time working with FPGAs, learning about chip design, and generally gravitating towards hardware. I knew that no matter how great Upbound was, I wanted to be “closer to the metal”. I had known Jonathan for a few years, and I finally decided to take a leap of faith and join him and the team at Golioth to begin that journey.">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-08-24T01:41:34-06:00">
+		<meta property="article:modified_time" content="2026-08-24T01:41:34-06:00">
+		<meta property="og:image" content="https://danielmangum.com/images/twitter-card.png">
 
 
 
@@ -37,12 +58,14 @@ I joined Golioth after a few years at Upbound, where I spent the majority of my 
 <link rel="canonical" href="https://danielmangum.com/posts/farewell-golioth-hello-nordic/">
 
 
-<link rel="preload" href="https://danielmangum.com/fonts/forkawesome-webfont.woff2?v=1.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.36f76aaf39a14ecf5c3a3c6250dcaf06c238b3d8365d17d646f95cb1874e852b.css" integrity="sha256-NvdqrzmhTs9cOjxiUNyvBsI4s9g2XRfWRvlcsYdOhSs=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.99567d92fecf5fea9cb7334988cf143f47317b7af46c0b00d9d2f887406436ff.css" integrity="sha256-mVZ9kv7PX&#43;qctzNJiM8UP0cxe3r0bAsA2dL4h0BkNv8=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -52,7 +75,7 @@ I joined Golioth after a few years at Upbound, where I spent the majority of my 
   
     
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.216e36d3eaf6f4cdfd67dc1200c49a8169e6478102977b3e9ac51a064c57054c.css" integrity="sha256-IW420&#43;r29M39Z9wSAMSagWnmR4ECl3s&#43;msUaBkxXBUw=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.18009bfd4d743e18b114540e52f4779776386464bc365c00d3717af96f8936b2.css" integrity="sha256-GACb/U10PhixFFQOUvR3l3Y4ZGS8NlwA03F6&#43;W&#43;JNrI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -60,13 +83,14 @@ I joined Golioth after a few years at Upbound, where I spent the majority of my 
  
   
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.7eb906735c986306997653e3c0f049b4c53e1ab1f240f25728f2c1c67d31cd61.css" integrity="sha256-frkGc1yYYwaZdlPjwPBJtMU&#43;GrHyQPJXKPLBxn0xzWE=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.0a323dfbe34c80271fad4482c4dfdc3cf4cfba74fb483668b41b610b2319f58a.css" integrity="sha256-CjI9&#43;&#43;NMgCcfrUSCxN/cPPTPunT7SDZotBthCyMZ9Yo=" crossorigin="anonymous" media="screen" />
   
 
 
 
 
 
+<link rel="icon" type="image/svg+xml" href="https://danielmangum.com/images/favicon.svg" sizes="any">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-16x16.png" sizes="16x16">
 
@@ -79,13 +103,12 @@ I joined Golioth after a few years at Upbound, where I spent the majority of my 
 
 
 
-<meta name="generator" content="Hugo 0.111.3">
 
 
 
 
 
-  </head>
+</head>
 
 
 
@@ -96,7 +119,7 @@ I joined Golioth after a few years at Upbound, where I spent the majority of my 
   
 <div class="float-container">
     <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
     </a>
 </div>
 
@@ -104,31 +127,50 @@ I joined Golioth after a few years at Upbound, where I spent the majority of my 
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
+    
     <a class="navigation-title" href="https://danielmangum.com/">
       Daniel Mangum
     </a>
     
+    
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa fa-bars fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
       <ul class="navigation-list">
         
+        
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/categories/risc-v-bytes/">[RISC-V Bytes]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/categories/risc-v-bytes/">
+                [RISC-V Bytes]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/risc-v-tips/">[RISC-V Tips]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/risc-v-tips/">
+                [RISC-V Tips]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/posts/">[Blog]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/posts/">
+                [Blog]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/about/">[About]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/about/">
+                [About]
+	            </a>
             </li>
           
         
@@ -154,14 +196,14 @@ I joined Golioth after a few years at Upbound, where I spent the majority of my 
         <div class="post-meta">
           <div class="date">
             <span class="posted-on">
-              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2026-08-24T01:41:34-06:00">
                 August 24, 2026
               </time>
             </span>
             <span class="reading-time">
-              <i class="fa fa-clock-o" aria-hidden="true"></i>
-              6-minute read
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
+              7-minute read
             </span>
           </div>
           
@@ -170,23 +212,26 @@ I joined Golioth after a few years at Upbound, where I spent the majority of my 
         </div>
       </header>
 
+      
+
+
       <div class="post-content">
         
-        <p>Friday was my last day at <a href="https://golioth.io">Golioth</a> (and
-<a href="https://canonical.com/">Canonical</a>), and today is my first day at <a href="https://nordicsemi.com">Nordic
+        <p>Friday was my last day at <a href="https://golioth.io"  class="external-link" target="_blank" rel="noopener">Golioth</a> (and
+<a href="https://canonical.com/"  class="external-link" target="_blank" rel="noopener">Canonical</a>), and today is my first day at <a href="https://nordicsemi.com"  class="external-link" target="_blank" rel="noopener">Nordic
 Semiconductor</a>! It has been an interesting journey to
 say the least, but before diving into what drew me to Nordic, I would be remiss
 not to briefly reflect on my time at Golioth.</p>
-<p>I joined Golioth after a few years at <a href="https://upbound.io/">Upbound</a>, where I
-spent the majority of my time working on the open source <a href="https://www.crossplane.io/">Crossplane
+<p>I joined Golioth after a few years at <a href="https://upbound.io/"  class="external-link" target="_blank" rel="noopener">Upbound</a>, where I
+spent the majority of my time working on the open source <a href="https://www.crossplane.io/"  class="external-link" target="_blank" rel="noopener">Crossplane
 project</a>, before eventually moving over to lead
-teams that built <a href="https://cloud.upbound.io/">Upbound Cloud</a> and the <a href="https://marketplace.upbound.io/">Upbound
+teams that built <a href="https://cloud.upbound.io/"  class="external-link" target="_blank" rel="noopener">Upbound Cloud</a> and the <a href="https://marketplace.upbound.io/"  class="external-link" target="_blank" rel="noopener">Upbound
 Marketplace</a>. It was a tremendous experience,
 but I found myself spending more and more time working with FPGAs, learning
 about chip design, and generally gravitating towards hardware. I knew that no
 matter how great Upbound was, I wanted to be &ldquo;closer to the metal&rdquo;. I had known
-<a href="https://www.linkedin.com/in/jonathanberi/">Jonathan</a> for a few years, and I
-finally decided to <a href="https://danielmangum.com/posts/leap-of-faith/">take a leap of
+<a href="https://www.linkedin.com/in/jonathanberi/"  class="external-link" target="_blank" rel="noopener">Jonathan</a> for a few years, and I
+finally decided to <a href="https://danielmangum.com/posts/leap-of-faith/"  class="external-link" target="_blank" rel="noopener">take a leap of
 faith</a> and join him and the team
 at Golioth to begin that journey.</p>
 <p>Though I was coming from a startup background and was very comfortable with
@@ -213,7 +258,7 @@ constrained our resources. While my tenure was by no means flawless, I do feel
 confident that we treated every member of the team with respect and always
 operated with their best interests at heart. I hope they also feel as though
 that was the case.</p>
-<p>At the beginning of 2026 we <a href="https://blog.golioth.io/golioth-is-now-a-part-of-canonical/">entered into an agreement to be
+<p>At the beginning of 2026 we <a href="https://blog.golioth.io/golioth-is-now-a-part-of-canonical/"  class="external-link" target="_blank" rel="noopener">entered into an agreement to be
 acquired</a> by
 Canonical. The months leading up to that decision were the hardest of my
 professional life. I spent less time building and much more time in meetings,
@@ -236,7 +281,7 @@ each individual to me. I&rsquo;m grateful to Canonical for taking a chance on ou
 small team, and I&rsquo;m grateful to our team for taking a chance on a different path
 than we expected. I remain incredibly optimistic about the technical direction
 of the Golioth team, as well as its sibling teams, within Canonical.</p>
-<p>Shortly after joining Golioth, I wrote a blog post entitled <a href="https://danielmangum.com/posts/a-three-year-bet-on-chip-design/">A Three Year Bet on
+<p>Shortly after joining Golioth, I wrote a blog post entitled <a href="https://danielmangum.com/posts/a-three-year-bet-on-chip-design/"  class="external-link" target="_blank" rel="noopener">A Three Year Bet on
 Chip Design</a>.
 While I failed to follow through on some of the goals enumerated in that post, I
 have learned more about chip design, and hardware manufacturing generally, than
@@ -252,14 +297,14 @@ customers who were building devices on Nordic silicon. If you have spent any
 time in the embedded space, you know that Nordic is a leader not only in
 low-power communication chips (first Bluetooth and now cellular and Wi-Fi), but
 is perhaps the most sophisticated hardware company when it comes to software.
-From their early investment in the <a href="https://zephyrproject.org/">Zephyr project</a>,
+From their early investment in the <a href="https://zephyrproject.org/"  class="external-link" target="_blank" rel="noopener">Zephyr project</a>,
 to providing countless development tools and robust documentation, Nordic
 consistently raises the bar for what it looks like for a semiconductor company
 to provide software support to their customers (and even so, I believe that bar
 can and should be much much higher).</p>
-<p>Nordic also made a <a href="https://www.nordicsemi.com/Nordic-news/2025/06/Nordic-Semiconductor-acquires-Memfault">shrewd decision in June
+<p>Nordic also made a <a href="https://www.nordicsemi.com/Nordic-news/2025/06/Nordic-Semiconductor-acquires-Memfault"  class="external-link" target="_blank" rel="noopener">shrewd decision in June
 2025</a>
-to acquire <a href="https://memfault.com/">Memfault</a>. Golioth and Memfault have been
+to acquire <a href="https://memfault.com/"  class="external-link" target="_blank" rel="noopener">Memfault</a>. Golioth and Memfault have been
 both partners and friendly competitors for the past few years, during which we
 developed a great appreciation for one another. Through our interactions, I had
 the opportunity to form relationships with a number of folks on the Memfault
@@ -278,21 +323,21 @@ I believe that Nordic is uniquely positioned to improve the posture of all three
 through its involvement in every layer of stack, even if a customer doesn&rsquo;t
 choose to utilize its capabilities at every layer.</p>
 <p>I&rsquo;ll have many more Nordic blog posts coming in the future; I&rsquo;ve already
-<a href="https://danielmangum.com/posts/nrf9151-wifi-station/">written</a>
-<a href="https://danielmangum.com/posts/vpr-arm-risc-v-inter-processor/">a</a>
-<a href="https://danielmangum.com/posts/vpr-nordic-risc-v-processor/">fair</a>
-<a href="https://danielmangum.com/posts/usb-uart-thingy91-x/">amount</a> about <del>their</del>
+<a href="https://danielmangum.com/posts/nrf9151-wifi-station/"  class="external-link" target="_blank" rel="noopener">written</a>
+<a href="https://danielmangum.com/posts/vpr-arm-risc-v-inter-processor/"  class="external-link" target="_blank" rel="noopener">a</a>
+<a href="https://danielmangum.com/posts/vpr-nordic-risc-v-processor/"  class="external-link" target="_blank" rel="noopener">fair</a>
+<a href="https://danielmangum.com/posts/usb-uart-thingy91-x/"  class="external-link" target="_blank" rel="noopener">amount</a> about <del>their</del>
 our chips over the last few years. For now, I want to extend by deepest thanks
-to <a href="https://www.linkedin.com/in/arianafaustini/">Ariana</a>,
-<a href="https://www.linkedin.com/in/ruckerb/">Brian</a>,
-<a href="https://www.linkedin.com/in/chrisgammell/">Chris</a>,
-<a href="https://www.linkedin.com/in/dylanswartz/">Dylan</a>,
-<a href="https://www.linkedin.com/in/gary-soeller-568b5949/">Gary</a>,
-<a href="https://www.linkedin.com/in/marcin-niestroj/">Marcin</a>,
-<a href="https://www.linkedin.com/in/puricmarko/">Marko</a>,
-<a href="https://www.linkedin.com/in/mikeszczys/">Mike</a>,
-<a href="https://www.linkedin.com/in/friedman-sam/">Sam</a>,
-<a href="https://www.linkedin.com/in/trond-snekvik/">Trond</a>, and of course Jonathan. You
+to <a href="https://www.linkedin.com/in/arianafaustini/"  class="external-link" target="_blank" rel="noopener">Ariana</a>,
+<a href="https://www.linkedin.com/in/ruckerb/"  class="external-link" target="_blank" rel="noopener">Brian</a>,
+<a href="https://www.linkedin.com/in/chrisgammell/"  class="external-link" target="_blank" rel="noopener">Chris</a>,
+<a href="https://www.linkedin.com/in/dylanswartz/"  class="external-link" target="_blank" rel="noopener">Dylan</a>,
+<a href="https://www.linkedin.com/in/gary-soeller-568b5949/"  class="external-link" target="_blank" rel="noopener">Gary</a>,
+<a href="https://www.linkedin.com/in/marcin-niestroj/"  class="external-link" target="_blank" rel="noopener">Marcin</a>,
+<a href="https://www.linkedin.com/in/puricmarko/"  class="external-link" target="_blank" rel="noopener">Marko</a>,
+<a href="https://www.linkedin.com/in/mikeszczys/"  class="external-link" target="_blank" rel="noopener">Mike</a>,
+<a href="https://www.linkedin.com/in/friedman-sam/"  class="external-link" target="_blank" rel="noopener">Sam</a>,
+<a href="https://www.linkedin.com/in/trond-snekvik/"  class="external-link" target="_blank" rel="noopener">Trond</a>, and of course Jonathan. You
 are the best of the best, and working with you has been a privilege.</p>
 <p>And with that&hellip; let&rsquo;s build something great this week!</p>
 
@@ -303,6 +348,10 @@ are the best of the best, and working with you has been a privilege.</p>
         
 
 
+        
+        
+        
+        
         
         
         
@@ -322,7 +371,7 @@ are the best of the best, and working with you has been a privilege.</p>
      Daniel Mangum 
     ·
     
-    Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>
@@ -333,24 +382,34 @@ are the best of the best, and working with you has been a privilege.</p>
 
   
   
-  <script src="https://danielmangum.com/js/coder.min.27afce394fb6284f521b3fbc9f6a8326342333c3092267f3944d770489876fed.js" integrity="sha256-J6/OOU&#43;2KE9SGz&#43;8n2qDJjQjM8MJImfzlE13BImHb&#43;0="></script>
+  <script src="https://danielmangum.com/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
   
 
   
 
   
-<script type="application/javascript">
-var doNotTrack = false;
-if (!doNotTrack) {
-	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-	ga('create', 'UA-116820283-1', 'auto');
-	
-	ga('send', 'pageview');
-}
-</script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 

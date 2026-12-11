@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>
+
+<head>
+  <title>
   RISC-V Bytes: Zephyr on the ESP32 · Daniel Mangum
 </title>
-    <meta charset="utf-8">
+  <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 
@@ -12,21 +13,38 @@
 
 
 <meta name="author" content="Daniel Mangum">
-<meta name="description" content="In the most recent post in the RISC-V Bytes series, we had our first experience with real hardware, exploring the bootloader on an ESP32-C3-DevKitC-02 module. We were using esp-idf, which, behind the scenes uses an implementation of FreeRTOS. In this post, we&rsquo;ll swap out the Espressif FreeRTOS implementation for Zephyr, exploring some similarities and differences between the build process and produced artifacts. We&rsquo;ll also see how we can slim down a Zephyr installation, only fetching the code and tools that we need to target the ESP32-C3 chipset.">
+<meta name="description" content="In the most recent
+post
+in the RISC-V Bytes series,
+we had our first experience with real hardware, exploring the bootloader on an
+ESP32-C3-DevKitC-02
+module. We were using esp-idf, which,
+behind the scenes uses an implementation of
+FreeRTOS.
+In this post, we&rsquo;ll swap out the Espressif FreeRTOS implementation for
+Zephyr, exploring some
+similarities and differences between the build process and produced artifacts.
+We&rsquo;ll also see how we can slim down a Zephyr installation, only fetching the
+code and tools that we need to target the ESP32-C3 chipset.">
 <meta name="keywords" content="blog,developer,personal">
 
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png"/>
 
-<meta name="twitter:title" content="RISC-V Bytes: Zephyr on the ESP32"/>
-<meta name="twitter:description" content="In the most recent post in the RISC-V Bytes series, we had our first experience with real hardware, exploring the bootloader on an ESP32-C3-DevKitC-02 module. We were using esp-idf, which, behind the scenes uses an implementation of FreeRTOS. In this post, we&rsquo;ll swap out the Espressif FreeRTOS implementation for Zephyr, exploring some similarities and differences between the build process and produced artifacts. We&rsquo;ll also see how we can slim down a Zephyr installation, only fetching the code and tools that we need to target the ESP32-C3 chipset."/>
 
-<meta property="og:title" content="RISC-V Bytes: Zephyr on the ESP32" />
-<meta property="og:description" content="In the most recent post in the RISC-V Bytes series, we had our first experience with real hardware, exploring the bootloader on an ESP32-C3-DevKitC-02 module. We were using esp-idf, which, behind the scenes uses an implementation of FreeRTOS. In this post, we&rsquo;ll swap out the Espressif FreeRTOS implementation for Zephyr, exploring some similarities and differences between the build process and produced artifacts. We&rsquo;ll also see how we can slim down a Zephyr installation, only fetching the code and tools that we need to target the ESP32-C3 chipset." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://danielmangum.com/posts/risc-v-bytes-zephyr-on-esp32/" /><meta property="og:image" content="https://danielmangum.com/images/twitter-card.png"/><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2023-04-17T00:10:34-06:00" />
-<meta property="article:modified_time" content="2023-04-17T00:10:34-06:00" />
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png">
+	<meta name="twitter:title" content="RISC-V Bytes: Zephyr on the ESP32">
+	<meta name="twitter:description" content="In the most recent post in the RISC-V Bytes series, we had our first experience with real hardware, exploring the bootloader on an ESP32-C3-DevKitC-02 module. We were using esp-idf, which, behind the scenes uses an implementation of FreeRTOS. In this post, we’ll swap out the Espressif FreeRTOS implementation for Zephyr, exploring some similarities and differences between the build process and produced artifacts. We’ll also see how we can slim down a Zephyr installation, only fetching the code and tools that we need to target the ESP32-C3 chipset.">
+
+<meta property="og:url" content="https://danielmangum.com/posts/risc-v-bytes-zephyr-on-esp32/">
+	<meta property="og:site_name" content="Daniel Mangum">
+	<meta property="og:title" content="RISC-V Bytes: Zephyr on the ESP32">
+	<meta property="og:description" content="In the most recent post in the RISC-V Bytes series, we had our first experience with real hardware, exploring the bootloader on an ESP32-C3-DevKitC-02 module. We were using esp-idf, which, behind the scenes uses an implementation of FreeRTOS. In this post, we’ll swap out the Espressif FreeRTOS implementation for Zephyr, exploring some similarities and differences between the build process and produced artifacts. We’ll also see how we can slim down a Zephyr installation, only fetching the code and tools that we need to target the ESP32-C3 chipset.">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2023-04-17T00:10:34-06:00">
+		<meta property="article:modified_time" content="2023-04-17T00:10:34-06:00">
+		<meta property="og:image" content="https://danielmangum.com/images/twitter-card.png">
 
 
 
@@ -34,12 +52,14 @@
 <link rel="canonical" href="https://danielmangum.com/posts/risc-v-bytes-zephyr-on-esp32/">
 
 
-<link rel="preload" href="https://danielmangum.com/fonts/forkawesome-webfont.woff2?v=1.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.36f76aaf39a14ecf5c3a3c6250dcaf06c238b3d8365d17d646f95cb1874e852b.css" integrity="sha256-NvdqrzmhTs9cOjxiUNyvBsI4s9g2XRfWRvlcsYdOhSs=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.99567d92fecf5fea9cb7334988cf143f47317b7af46c0b00d9d2f887406436ff.css" integrity="sha256-mVZ9kv7PX&#43;qctzNJiM8UP0cxe3r0bAsA2dL4h0BkNv8=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -49,7 +69,7 @@
   
     
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.216e36d3eaf6f4cdfd67dc1200c49a8169e6478102977b3e9ac51a064c57054c.css" integrity="sha256-IW420&#43;r29M39Z9wSAMSagWnmR4ECl3s&#43;msUaBkxXBUw=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.18009bfd4d743e18b114540e52f4779776386464bc365c00d3717af96f8936b2.css" integrity="sha256-GACb/U10PhixFFQOUvR3l3Y4ZGS8NlwA03F6&#43;W&#43;JNrI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -57,13 +77,14 @@
  
   
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.7eb906735c986306997653e3c0f049b4c53e1ab1f240f25728f2c1c67d31cd61.css" integrity="sha256-frkGc1yYYwaZdlPjwPBJtMU&#43;GrHyQPJXKPLBxn0xzWE=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.0a323dfbe34c80271fad4482c4dfdc3cf4cfba74fb483668b41b610b2319f58a.css" integrity="sha256-CjI9&#43;&#43;NMgCcfrUSCxN/cPPTPunT7SDZotBthCyMZ9Yo=" crossorigin="anonymous" media="screen" />
   
 
 
 
 
 
+<link rel="icon" type="image/svg+xml" href="https://danielmangum.com/images/favicon.svg" sizes="any">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-16x16.png" sizes="16x16">
 
@@ -76,13 +97,12 @@
 
 
 
-<meta name="generator" content="Hugo 0.111.3">
 
 
 
 
 
-  </head>
+</head>
 
 
 
@@ -93,7 +113,7 @@
   
 <div class="float-container">
     <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
     </a>
 </div>
 
@@ -101,31 +121,50 @@
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
+    
     <a class="navigation-title" href="https://danielmangum.com/">
       Daniel Mangum
     </a>
     
+    
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa fa-bars fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
       <ul class="navigation-list">
         
+        
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/categories/risc-v-bytes/">[RISC-V Bytes]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/categories/risc-v-bytes/">
+                [RISC-V Bytes]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/risc-v-tips/">[RISC-V Tips]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/risc-v-tips/">
+                [RISC-V Tips]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/posts/">[Blog]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/posts/">
+                [Blog]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/about/">[About]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/about/">
+                [About]
+	            </a>
             </li>
           
         
@@ -151,83 +190,86 @@
         <div class="post-meta">
           <div class="date">
             <span class="posted-on">
-              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2023-04-17T00:10:34-06:00">
                 April 17, 2023
               </time>
             </span>
             <span class="reading-time">
-              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
               19-minute read
             </span>
           </div>
           
           <div class="categories">
-  <i class="fa fa-folder" aria-hidden="true"></i>
-    <a href="https://danielmangum.com/categories/risc-v-bytes/">RISC-V Bytes</a></div>
+  <i class="fa-solid fa-folder" aria-hidden="true"></i>
+    <a href="https://danielmangum.com/categories/risc-v-bytes/">RISC-v Bytes</a></div>
 
           
         </div>
       </header>
 
+      
+
+
       <div class="post-content">
         
-        <p>In the <a href="https://danielmangum.com/posts/risc-v-bytes-exploring-custom-esp32-bootloader/">most recent
+        <p>In the <a href="https://danielmangum.com/posts/risc-v-bytes-exploring-custom-esp32-bootloader/"  class="external-link" target="_blank" rel="noopener">most recent
 post</a>
-in the <a href="https://danielmangum.com/categories/risc-v-bytes/">RISC-V Bytes</a> series,
+in the <a href="https://danielmangum.com/categories/risc-v-bytes/"  class="external-link" target="_blank" rel="noopener">RISC-V Bytes</a> series,
 we had our first experience with real hardware, exploring the bootloader on an
-<a href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/hw-reference/esp32c3/user-guide-devkitc-02.html">ESP32-C3-DevKitC-02</a>
-module. We were using <a href="https://github.com/espressif/esp-idf">esp-idf</a>, which,
-behind the scenes uses an <a href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/freertos.html">implementation of
+<a href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/hw-reference/esp32c3/user-guide-devkitc-02.html"  class="external-link" target="_blank" rel="noopener">ESP32-C3-DevKitC-02</a>
+module. We were using <a href="https://github.com/espressif/esp-idf"  class="external-link" target="_blank" rel="noopener">esp-idf</a>, which,
+behind the scenes uses an <a href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/system/freertos.html"  class="external-link" target="_blank" rel="noopener">implementation of
 FreeRTOS</a>.
 In this post, we&rsquo;ll swap out the Espressif FreeRTOS implementation for
-<a href="https://github.com/zephyrproject-rtos/zephyr/tree/main">Zephyr</a>, exploring some
+<a href="https://github.com/zephyrproject-rtos/zephyr/tree/main"  class="external-link" target="_blank" rel="noopener">Zephyr</a>, exploring some
 similarities and differences between the build process and produced artifacts.
 We&rsquo;ll also see how we can slim down a Zephyr installation, only fetching the
 code and tools that we need to target the ESP32-C3 chipset.</p>
 <p><img src="../../static/risc_v_zephyr_image_header.png" alt="risc-v-zephyr-image-header"></p>
 <blockquote>
 <p>Please excuse my attempt at an illustration of <code>esptool.py</code> inside of a
-<a href="https://en.wikipedia.org/wiki/Trojan_Horse">Trojan Horse</a>.</p>
+<a href="https://en.wikipedia.org/wiki/Trojan_Horse"  class="external-link" target="_blank" rel="noopener">Trojan Horse</a>.</p>
 </blockquote>
 <h2 id="sections">
   Sections
   <a class="heading-link" href="#sections">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <ul>
-<li><a href="#installing-tools">Installing Tools</a></li>
-<li><a href="#setting-up-a-workspace">Setting up a Workspace</a></li>
-<li><a href="#getting-a-toolchain">Getting a Toolchain</a></li>
-<li><a href="#building-the-image">Building the Image</a></li>
-<li><a href="#flashing-and-running">Flashing and Running</a></li>
+<li><a href="#installing-tools" >Installing Tools</a></li>
+<li><a href="#setting-up-a-workspace" >Setting up a Workspace</a></li>
+<li><a href="#getting-a-toolchain" >Getting a Toolchain</a></li>
+<li><a href="#building-the-image" >Building the Image</a></li>
+<li><a href="#flashing-and-running" >Flashing and Running</a></li>
 </ul>
 <h2 id="installing-tools">
   Installing Tools
   <a class="heading-link" href="#installing-tools">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>Zephyr encourages the use of
-<a href="https://docs.zephyrproject.org/latest/develop/west/index.html"><code>west</code></a>, which
+<a href="https://docs.zephyrproject.org/latest/develop/west/index.html"  class="external-link" target="_blank" rel="noopener"><code>west</code></a>, which
 essentially is an extensible wrapper around a variety of other tools. If you are
 familiar with the underlying tools, using <code>west</code> can feel a bit cumbersome, but
 opting out of doing so means that much of the guides and documentation will not
 be applicable to your workflow. I found myself using <code>west</code> in somewhat of a
-minimal fashion, but not going fully into <a href="https://docs.zephyrproject.org/latest/develop/west/without-west.html">using Zephyr without
+minimal fashion, but not going fully into <a href="https://docs.zephyrproject.org/latest/develop/west/without-west.html"  class="external-link" target="_blank" rel="noopener">using Zephyr without
 <code>west</code></a>.</p>
 <p><code>west</code>-based workflows allow developing Zephyr applications via three different
 models:</p>
 <ul>
-<li><a href="https://docs.zephyrproject.org/latest/develop/application/index.html#zephyr-repo-app"><code>repository</code></a>:
+<li><a href="https://docs.zephyrproject.org/latest/develop/application/index.html#zephyr-repo-app"  class="external-link" target="_blank" rel="noopener"><code>repository</code></a>:
 building an application within the Zephyr repository</li>
-<li><a href="https://docs.zephyrproject.org/latest/develop/application/index.html#zephyr-workspace-app"><code>workspace</code></a>:
+<li><a href="https://docs.zephyrproject.org/latest/develop/application/index.html#zephyr-workspace-app"  class="external-link" target="_blank" rel="noopener"><code>workspace</code></a>:
 building an application in the same workspace as the Zephyr repository (i.e.
 sharing a parent directory)</li>
-<li><a href="https://docs.zephyrproject.org/latest/develop/application/index.html#zephyr-freestanding-application"><code>freestanding</code></a>:
+<li><a href="https://docs.zephyrproject.org/latest/develop/application/index.html#zephyr-freestanding-application"  class="external-link" target="_blank" rel="noopener"><code>freestanding</code></a>:
 building an application that is configured to point to some installation of
 Zephyr</li>
 </ul>
@@ -240,15 +282,15 @@ We&rsquo;ll explore the resulting directory structure when using a <code>freesta
 model in the next section.</p>
 <p>Initial tooling setup mostly looks the same regardless of what model you are
 going to use. The full steps for installing <code>cmake</code>, <code>python</code>, and <code>dtc</code> are
-outlined in the <a href="https://docs.zephyrproject.org/latest/develop/getting_started/index.html">Getting Started
+outlined in the <a href="https://docs.zephyrproject.org/latest/develop/getting_started/index.html"  class="external-link" target="_blank" rel="noopener">Getting Started
 Guide</a>.
 I opted, partially due to my desire to use the <code>freestanding</code> model, to do a
 global installation of <code>west</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ pip3 install --user -U west
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ pip3 install --user -U west
 </span></span></code></pre></div><h2 id="setting-up-a-workspace">
   Setting up a Workspace
   <a class="heading-link" href="#setting-up-a-workspace">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -257,7 +299,7 @@ global installation of <code>west</code>.</p>
 <code>~/zephyrproject/zephyr</code>, I created a new subdirectory in my existing
 <code>~/code/github.com/zephyrproject</code> directory for workspaces, and a subdirectory
 within it for the workspace we will use for the remainder of this blog post.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ mkdir -p workspaces/v3.3.0
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ mkdir -p workspaces/v3.3.0
 </span></span></code></pre></div><p>As the name suggests, this workspace will be set up to with Zephyr <code>v3.3.0</code>,
 which is the latest release. Within the <code>v3.3.0</code> directory, rather than
 running a bare <code>west init</code> as the guide suggests, we&rsquo;ll create a <em>manifest
@@ -269,7 +311,7 @@ be our application repository itself. If we were using the <code>repository</cod
 application model, the manifest repository would be Zephyr.</p>
 </blockquote>
 <p><code>v3.3.0/manifest/west.yml</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="font-weight:bold">manifest</span>:
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="font-weight:bold">manifest</span>:
 </span></span><span style="display:flex;"><span>  <span style="font-weight:bold">projects</span>:
 </span></span><span style="display:flex;"><span>    - <span style="font-weight:bold">name</span>: zephyr
 </span></span><span style="display:flex;"><span>      <span style="font-weight:bold">revision</span>: v3.3.0
@@ -282,14 +324,14 @@ application model, the manifest repository would be Zephyr.</p>
 want the <code>hal_espressif</code> project imported from the list of projects in its
 <code>west.yml</code>. Now we can run <code>west init</code> in the <code>v3.3.0</code> directory and point
 it to our local manifest repository.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ west init -l manifest/
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ west init -l manifest/
 </span></span><span style="display:flex;"><span>=== Initializing from existing manifest repository manifest
 </span></span><span style="display:flex;"><span>--- Creating /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/.west and local configuration file
 </span></span><span style="display:flex;"><span>=== Initialized. Now run &#34;west update&#34; inside /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0.
 </span></span></code></pre></div><p>All this will do is setup <code>west</code> to use the local manifest for future
 operations. Following the instructions in the output, along with some extra
 flags, will download Zephyr and the <code>hal_espressif</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ west update --narrow -o=--depth=1
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ west update --narrow -o=--depth=1
 </span></span><span style="display:flex;"><span>=== updating zephyr (zephyr):
 </span></span><span style="display:flex;"><span>--- zephyr: initializing
 </span></span><span style="display:flex;"><span>Initialized empty Git repository in /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/zephyr/.git/
@@ -330,14 +372,14 @@ when getting started, but it also means that they will likely download a number
 of projects they will never use.</p>
 <p>The <code>--narrow</code> and <code>-o=--depth=1</code> flags are also useful in reducing the amount
 of content we download and store. Without the former,
-<a href="https://git-scm.com/docs/git-fetch#Documentation/git-fetch.txt---tags"><code>--tags</code></a>
-is <a href="https://github.com/zephyrproject-rtos/west/blob/c0de98350deb9ff09cf66a31d728e0d2d3b2b822/src/west/app/project.py#L1420">passed to <code>git fetch</code></a>,
+<a href="https://git-scm.com/docs/git-fetch#Documentation/git-fetch.txt---tags"  class="external-link" target="_blank" rel="noopener"><code>--tags</code></a>
+is <a href="https://github.com/zephyrproject-rtos/west/blob/c0de98350deb9ff09cf66a31d728e0d2d3b2b822/src/west/app/project.py#L1420"  class="external-link" target="_blank" rel="noopener">passed to <code>git fetch</code></a>,
 causing all tags to be fetched from the remote. The latter passes the
-<a href="https://git-scm.com/docs/git-fetch#Documentation/git-fetch.txt---depthltdepthgt"><code>--depth</code></a>
-flag <a href="https://github.com/zephyrproject-rtos/west/blob/c0de98350deb9ff09cf66a31d728e0d2d3b2b822/src/west/app/project.py#L1427">to <code>git fetch</code></a>.
+<a href="https://git-scm.com/docs/git-fetch#Documentation/git-fetch.txt---depthltdepthgt"  class="external-link" target="_blank" rel="noopener"><code>--depth</code></a>
+flag <a href="https://github.com/zephyrproject-rtos/west/blob/c0de98350deb9ff09cf66a31d728e0d2d3b2b822/src/west/app/project.py#L1427"  class="external-link" target="_blank" rel="noopener">to <code>git fetch</code></a>.
 The result of these operations can be observed by viewing the <code>git</code> history of
 Zephyr and <code>hal_espressif</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ git -C zephyr/ log
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ git -C zephyr/ log
 </span></span><span style="display:flex;"><span>commit 07c6af3b8c35c1e49186578ca61a25c76e2fb308 (grafted, HEAD, manifest-rev)
 </span></span><span style="display:flex;"><span>Author: Stephanos Ioannidis &lt;root@stephanos.io&gt;
 </span></span><span style="display:flex;"><span>Date:   Sat Feb 18 07:13:22 2023 +0900
@@ -361,11 +403,11 @@ Zephyr and <code>hal_espressif</code>.</p>
 </span></span></code></pre></div><blockquote>
 <p>Note: If your application depends on functionality that is only available in
 binary form, it may be necessary to fetch
-<a href="https://docs.zephyrproject.org/latest/contribute/bin_blobs.html">blobs</a>.
+<a href="https://docs.zephyrproject.org/latest/contribute/bin_blobs.html"  class="external-link" target="_blank" rel="noopener">blobs</a>.
 Examples of blobs that may be required when targeting ESP32 systems can be
-found in the <code>hal_espressif</code> <a href="https://github.com/zephyrproject-rtos/hal_espressif/blob/8e5da13712012d2cc480f7abc699235352153e05/zephyr/module.yml#L7"><code>module.yml</code>
+found in the <code>hal_espressif</code> <a href="https://github.com/zephyrproject-rtos/hal_espressif/blob/8e5da13712012d2cc480f7abc699235352153e05/zephyr/module.yml#L7"  class="external-link" target="_blank" rel="noopener"><code>module.yml</code>
 file</a>,
-and instructions for how to fetch are present in the <a href="https://docs.zephyrproject.org/3.3.0/boards/riscv/esp32c3_devkitm/doc/index.html#prerequisites">ESP32-C3
+and instructions for how to fetch are present in the <a href="https://docs.zephyrproject.org/3.3.0/boards/riscv/esp32c3_devkitm/doc/index.html#prerequisites"  class="external-link" target="_blank" rel="noopener">ESP32-C3
 guide</a>.</p>
 </blockquote>
 <p>This may not be a great strategy for other project layouts where it is expected
@@ -379,124 +421,124 @@ install all Python dependencies. The latter can be done with the following
 command, which will tell CMake where to look for configuration for this version
 of Zephyr. This will allow us to add the Zephyr package to our <code>freestanding</code>
 project a bit later.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-go" data-lang="go"><span style="display:flex;"><span><span style="color:#f00">$</span> west zephyr-export
-</span></span><span style="display:flex;"><span>Zephyr (/home/hasheddan/code/github.com/zephyrproject/workspaces/v3<span style="color:#ff0;font-weight:bold">.3.0</span>/zephyr/share/zephyr-<span style="color:#fff;font-weight:bold">package</span>/cmake)
-</span></span><span style="display:flex;"><span>has been added to the user <span style="color:#fff;font-weight:bold">package</span> registry in:
-</span></span><span style="display:flex;"><span><span style="color:#f00">~</span>/.cmake/packages/Zephyr
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript3" data-lang="gdscript3"><span style="display:flex;"><span>$ west zephyr-<span style="color:#fff;font-weight:bold">export</span>
+</span></span><span style="display:flex;"><span>Zephyr (/home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/zephyr/share/zephyr-package/cmake)
+</span></span><span style="display:flex;"><span>has been added to the user package registry in:
+</span></span><span style="display:flex;"><span>~/.cmake/packages/Zephyr
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>ZephyrUnittest (/home/hasheddan/code/github.com/zephyrproject/workspaces/v3<span style="color:#ff0;font-weight:bold">.3.0</span>/zephyr/share/zephyrunittest-<span style="color:#fff;font-weight:bold">package</span>/cmake)
-</span></span><span style="display:flex;"><span>has been added to the user <span style="color:#fff;font-weight:bold">package</span> registry in:
-</span></span><span style="display:flex;"><span><span style="color:#f00">~</span>/.cmake/packages/ZephyrUnittest
+</span></span><span style="display:flex;"><span>ZephyrUnittest (/home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/zephyr/share/zephyrunittest-package/cmake)
+</span></span><span style="display:flex;"><span>has been added to the user package registry in:
+</span></span><span style="display:flex;"><span>~/.cmake/packages/ZephyrUnittest
 </span></span></code></pre></div><p>Installing Python dependencies is a simple as doing a <code>pip install</code> on the
 Zephyr repository&rsquo;s <code>requirements.txt</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>pip3 install --user -r zephyr/scripts/requirements.txt
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>pip3 install --user -r zephyr/scripts/requirements.txt
 </span></span></code></pre></div><h2 id="getting-a-toolchain">
   Getting a Toolchain
   <a class="heading-link" href="#getting-a-toolchain">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>We have all of the code we will need, but we need a toolchain in order to build
-our image. Zephyr has made this quite straightforward via the <a href="https://github.com/zephyrproject-rtos/sdk-ng">Zephyr
+our image. Zephyr has made this quite straightforward via the <a href="https://github.com/zephyrproject-rtos/sdk-ng"  class="external-link" target="_blank" rel="noopener">Zephyr
 SDK</a>. It provides toolchains for
 every Zephyr supported target. However, the getting started guide will once
 again have you install all of them by default. This is RISC-V Bytes and we only
 need our RISC-V toolchain to target the ESP32-C3, so we&rsquo;ll instead use the
 <em>minimal</em> bundle and only specify the toolchain we want when performing setup.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ cd ~
-</span></span><span style="display:flex;"><span>$ wget https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v0.16.0/zephyr-sdk-0.16.0_linux-x86_64_minimal.tar.xz
-</span></span><span style="display:flex;"><span>--2023-04-16 20:46:36--  https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v0.16.0/zephyr-sdk-0.16.0_linux-x86_64_minimal.tar.xz
-</span></span><span style="display:flex;"><span>Resolving github.com (github.com)... 140.82.113.3
-</span></span><span style="display:flex;"><span>Connecting to github.com (github.com)|140.82.113.3|:443... connected.
-</span></span><span style="display:flex;"><span>HTTP request sent, awaiting response... 302 Found
-</span></span><span style="display:flex;"><span>Location: https://objects.githubusercontent.com/github-production-release-asset-2e65be/92793986/dfb8508d-575a-412c-ad6a-b758f91650fa?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAIWNJYAX4CSVEH53A%2F20230417%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20230417T004638Z&amp;X-Amz-Expires=300&amp;X-Amz-Signature=8392a1e3072e6ebc2c9c4e1ce83b91e971fc3de99f3733fa62b87e4b8bcf0885&amp;X-Amz-SignedHeaders=host&amp;actor_id=0&amp;key_id=0&amp;repo_id=92793986&amp;response-content-disposition=attachment%3B%20filename%3Dzephyr-sdk-0.16.0_linux-x86_64_minimal.tar.xz&amp;response-content-type=application%2Foctet-stream [following]
-</span></span><span style="display:flex;"><span>--2023-04-16 20:46:36--  https://objects.githubusercontent.com/github-production-release-asset-2e65be/92793986/dfb8508d-575a-412c-ad6a-b758f91650fa?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAIWNJYAX4CSVEH53A%2F20230417%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20230417T004638Z&amp;X-Amz-Expires=300&amp;X-Amz-Signature=8392a1e3072e6ebc2c9c4e1ce83b91e971fc3de99f3733fa62b87e4b8bcf0885&amp;X-Amz-SignedHeaders=host&amp;actor_id=0&amp;key_id=0&amp;repo_id=92793986&amp;response-content-disposition=attachment%3B%20filename%3Dzephyr-sdk-0.16.0_linux-x86_64_minimal.tar.xz&amp;response-content-type=application%2Foctet-stream
-</span></span><span style="display:flex;"><span>Resolving objects.githubusercontent.com (objects.githubusercontent.com)... 185.199.110.133, 185.199.111.133, 185.199.109.133, ...
-</span></span><span style="display:flex;"><span>Connecting to objects.githubusercontent.com (objects.githubusercontent.com)|185.199.110.133|:443... connected.
-</span></span><span style="display:flex;"><span>HTTP request sent, awaiting response... 200 OK
-</span></span><span style="display:flex;"><span>Length: 41512804 (40M) [application/octet-stream]
-</span></span><span style="display:flex;"><span>Saving to: ‘zephyr-sdk-0.16.0_linux-x86_64_minimal.tar.xz’
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript3" data-lang="gdscript3"><span style="display:flex;"><span>$ cd ~
+</span></span><span style="display:flex;"><span>$ wget https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v0.<span style="color:#ff0;font-weight:bold">16.0</span>/zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>_linux-x86_64_minimal.tar.xz
+</span></span><span style="display:flex;"><span>--<span style="color:#ff0;font-weight:bold">2023</span>-<span style="color:#ff0;font-weight:bold">04</span>-<span style="color:#ff0;font-weight:bold">16</span> <span style="color:#ff0;font-weight:bold">20</span>:<span style="color:#ff0;font-weight:bold">46</span>:<span style="color:#ff0;font-weight:bold">36</span>--  https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v0.<span style="color:#ff0;font-weight:bold">16.0</span>/zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>_linux-x86_64_minimal.tar.xz
+</span></span><span style="display:flex;"><span>Resolving github.com (github.com)... <span style="color:#ff0;font-weight:bold">140.82</span>.<span style="color:#ff0;font-weight:bold">113.3</span>
+</span></span><span style="display:flex;"><span>Connecting to github.com (github.com)|<span style="color:#ff0;font-weight:bold">140.82</span>.<span style="color:#ff0;font-weight:bold">113.3</span>|:<span style="color:#ff0;font-weight:bold">443.</span>.. connected.
+</span></span><span style="display:flex;"><span>HTTP request sent, awaiting response... <span style="color:#ff0;font-weight:bold">302</span> Found
+</span></span><span style="display:flex;"><span>Location: https://objects.githubusercontent.com/github-production-release-asset-<span style="color:#ff0;font-weight:bold">2e65</span>be/<span style="color:#ff0;font-weight:bold">92793986</span>/dfb8508d-<span style="color:#ff0;font-weight:bold">575</span>a-<span style="color:#ff0;font-weight:bold">412</span>c-ad6a-b758f91650fa<span style="color:#f00">?</span>X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAIWNJYAX4CSVEH53A%<span style="color:#ff0;font-weight:bold">2</span>F20230417%<span style="color:#ff0;font-weight:bold">2</span>Fus-east-<span style="color:#ff0;font-weight:bold">1</span>%<span style="color:#ff0;font-weight:bold">2</span>Fs3%<span style="color:#ff0;font-weight:bold">2</span>Faws4_request&amp;X-Amz-Date=<span style="color:#ff0;font-weight:bold">20230417</span>T004638Z&amp;X-Amz-Expires=<span style="color:#ff0;font-weight:bold">300</span>&amp;X-Amz-Signature=<span style="color:#ff0;font-weight:bold">8392</span>a1e3072e6ebc2c9c4e1ce83b91e971fc3de99f3733fa62b87e4b8bcf0885&amp;X-Amz-SignedHeaders=host&amp;actor_id=<span style="color:#ff0;font-weight:bold">0</span>&amp;key_id=<span style="color:#ff0;font-weight:bold">0</span>&amp;repo_id=<span style="color:#ff0;font-weight:bold">92793986</span>&amp;response-content-disposition=attachment%<span style="color:#ff0;font-weight:bold">3</span>B%<span style="color:#ff0;font-weight:bold">20</span>filename%<span style="color:#ff0;font-weight:bold">3</span>Dzephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>_linux-x86_64_minimal.tar.xz&amp;response-content-type=application%<span style="color:#ff0;font-weight:bold">2</span>Foctet-stream [following]
+</span></span><span style="display:flex;"><span>--<span style="color:#ff0;font-weight:bold">2023</span>-<span style="color:#ff0;font-weight:bold">04</span>-<span style="color:#ff0;font-weight:bold">16</span> <span style="color:#ff0;font-weight:bold">20</span>:<span style="color:#ff0;font-weight:bold">46</span>:<span style="color:#ff0;font-weight:bold">36</span>--  https://objects.githubusercontent.com/github-production-release-asset-<span style="color:#ff0;font-weight:bold">2e65</span>be/<span style="color:#ff0;font-weight:bold">92793986</span>/dfb8508d-<span style="color:#ff0;font-weight:bold">575</span>a-<span style="color:#ff0;font-weight:bold">412</span>c-ad6a-b758f91650fa<span style="color:#f00">?</span>X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAIWNJYAX4CSVEH53A%<span style="color:#ff0;font-weight:bold">2</span>F20230417%<span style="color:#ff0;font-weight:bold">2</span>Fus-east-<span style="color:#ff0;font-weight:bold">1</span>%<span style="color:#ff0;font-weight:bold">2</span>Fs3%<span style="color:#ff0;font-weight:bold">2</span>Faws4_request&amp;X-Amz-Date=<span style="color:#ff0;font-weight:bold">20230417</span>T004638Z&amp;X-Amz-Expires=<span style="color:#ff0;font-weight:bold">300</span>&amp;X-Amz-Signature=<span style="color:#ff0;font-weight:bold">8392</span>a1e3072e6ebc2c9c4e1ce83b91e971fc3de99f3733fa62b87e4b8bcf0885&amp;X-Amz-SignedHeaders=host&amp;actor_id=<span style="color:#ff0;font-weight:bold">0</span>&amp;key_id=<span style="color:#ff0;font-weight:bold">0</span>&amp;repo_id=<span style="color:#ff0;font-weight:bold">92793986</span>&amp;response-content-disposition=attachment%<span style="color:#ff0;font-weight:bold">3</span>B%<span style="color:#ff0;font-weight:bold">20</span>filename%<span style="color:#ff0;font-weight:bold">3</span>Dzephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>_linux-x86_64_minimal.tar.xz&amp;response-content-type=application%<span style="color:#ff0;font-weight:bold">2</span>Foctet-stream
+</span></span><span style="display:flex;"><span>Resolving objects.githubusercontent.com (objects.githubusercontent.com)... <span style="color:#ff0;font-weight:bold">185.199</span>.<span style="color:#ff0;font-weight:bold">110.133</span>, <span style="color:#ff0;font-weight:bold">185.199</span>.<span style="color:#ff0;font-weight:bold">111.133</span>, <span style="color:#ff0;font-weight:bold">185.199</span>.<span style="color:#ff0;font-weight:bold">109.133</span>, ...
+</span></span><span style="display:flex;"><span>Connecting to objects.githubusercontent.com (objects.githubusercontent.com)|<span style="color:#ff0;font-weight:bold">185.199</span>.<span style="color:#ff0;font-weight:bold">110.133</span>|:<span style="color:#ff0;font-weight:bold">443.</span>.. connected.
+</span></span><span style="display:flex;"><span>HTTP request sent, awaiting response... <span style="color:#ff0;font-weight:bold">200</span> OK
+</span></span><span style="display:flex;"><span>Length: <span style="color:#ff0;font-weight:bold">41512804</span> (<span style="color:#ff0;font-weight:bold">40</span>M) [application/octet-stream]
+</span></span><span style="display:flex;"><span>Saving to: <span style="color:#f00">‘</span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>_linux-x86_64_minimal.tar.xz<span style="color:#f00">’</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>zephyr-sdk-0.16.0_linux-x86_64_minimal.tar.xz      100%[===============================================================================================================&gt;]  39.59M  27.6MB/s    in 1.4s    
+</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>_linux-x86_64_minimal.tar.xz      <span style="color:#ff0;font-weight:bold">100</span>%[===============================================================================================================&gt;]  <span style="color:#ff0;font-weight:bold">39.59</span>M  <span style="color:#ff0;font-weight:bold">27.6</span>MB/s    in <span style="color:#ff0;font-weight:bold">1.4</span>s    
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>2023-04-16 20:46:38 (27.6 MB/s) - ‘zephyr-sdk-0.16.0_linux-x86_64_minimal.tar.xz’ saved [41512804/41512804]
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">2023</span>-<span style="color:#ff0;font-weight:bold">04</span>-<span style="color:#ff0;font-weight:bold">16</span> <span style="color:#ff0;font-weight:bold">20</span>:<span style="color:#ff0;font-weight:bold">46</span>:<span style="color:#ff0;font-weight:bold">38</span> (<span style="color:#ff0;font-weight:bold">27.6</span> MB/s) - <span style="color:#f00">‘</span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>_linux-x86_64_minimal.tar.xz<span style="color:#f00">’</span> saved [<span style="color:#ff0;font-weight:bold">41512804</span>/<span style="color:#ff0;font-weight:bold">41512804</span>]
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>$ wget -O - https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v0.16.0/sha256.sum | shasum --check --ignore-missing
-</span></span><span style="display:flex;"><span>--2023-04-16 20:46:38--  https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v0.16.0/sha256.sum
-</span></span><span style="display:flex;"><span>Resolving github.com (github.com)... 140.82.113.3
-</span></span><span style="display:flex;"><span>Connecting to github.com (github.com)|140.82.113.3|:443... connected.
-</span></span><span style="display:flex;"><span>HTTP request sent, awaiting response... 302 Found
-</span></span><span style="display:flex;"><span>Location: https://objects.githubusercontent.com/github-production-release-asset-2e65be/92793986/e2809f41-5011-41dc-a209-4fe00924abb5?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAIWNJYAX4CSVEH53A%2F20230417%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20230417T004645Z&amp;X-Amz-Expires=300&amp;X-Amz-Signature=91a3b3d1be93ebd02b64d993b32ed9a2db4b48d333b8e3ebf36af319d1b2f132&amp;X-Amz-SignedHeaders=host&amp;actor_id=0&amp;key_id=0&amp;repo_id=92793986&amp;response-content-disposition=attachment%3B%20filename%3Dsha256.sum&amp;response-content-type=application%2Foctet-stream [following]
-</span></span><span style="display:flex;"><span>--2023-04-16 20:46:43--  https://objects.githubusercontent.com/github-production-release-asset-2e65be/92793986/e2809f41-5011-41dc-a209-4fe00924abb5?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAIWNJYAX4CSVEH53A%2F20230417%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20230417T004645Z&amp;X-Amz-Expires=300&amp;X-Amz-Signature=91a3b3d1be93ebd02b64d993b32ed9a2db4b48d333b8e3ebf36af319d1b2f132&amp;X-Amz-SignedHeaders=host&amp;actor_id=0&amp;key_id=0&amp;repo_id=92793986&amp;response-content-disposition=attachment%3B%20filename%3Dsha256.sum&amp;response-content-type=application%2Foctet-stream
-</span></span><span style="display:flex;"><span>Resolving objects.githubusercontent.com (objects.githubusercontent.com)... 185.199.109.133, 185.199.111.133, 185.199.110.133, ...
-</span></span><span style="display:flex;"><span>Connecting to objects.githubusercontent.com (objects.githubusercontent.com)|185.199.109.133|:443... connected.
-</span></span><span style="display:flex;"><span>HTTP request sent, awaiting response... 200 OK
-</span></span><span style="display:flex;"><span>Length: 12148 (12K) [application/octet-stream]
-</span></span><span style="display:flex;"><span>Saving to: ‘STDOUT’
+</span></span><span style="display:flex;"><span>$ wget -O - https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v0.<span style="color:#ff0;font-weight:bold">16.0</span>/sha256.sum | shasum --check --ignore-missing
+</span></span><span style="display:flex;"><span>--<span style="color:#ff0;font-weight:bold">2023</span>-<span style="color:#ff0;font-weight:bold">04</span>-<span style="color:#ff0;font-weight:bold">16</span> <span style="color:#ff0;font-weight:bold">20</span>:<span style="color:#ff0;font-weight:bold">46</span>:<span style="color:#ff0;font-weight:bold">38</span>--  https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v0.<span style="color:#ff0;font-weight:bold">16.0</span>/sha256.sum
+</span></span><span style="display:flex;"><span>Resolving github.com (github.com)... <span style="color:#ff0;font-weight:bold">140.82</span>.<span style="color:#ff0;font-weight:bold">113.3</span>
+</span></span><span style="display:flex;"><span>Connecting to github.com (github.com)|<span style="color:#ff0;font-weight:bold">140.82</span>.<span style="color:#ff0;font-weight:bold">113.3</span>|:<span style="color:#ff0;font-weight:bold">443.</span>.. connected.
+</span></span><span style="display:flex;"><span>HTTP request sent, awaiting response... <span style="color:#ff0;font-weight:bold">302</span> Found
+</span></span><span style="display:flex;"><span>Location: https://objects.githubusercontent.com/github-production-release-asset-<span style="color:#ff0;font-weight:bold">2e65</span>be/<span style="color:#ff0;font-weight:bold">92793986</span>/e2809f41-<span style="color:#ff0;font-weight:bold">5011</span>-<span style="color:#ff0;font-weight:bold">41</span>dc-a209-<span style="color:#ff0;font-weight:bold">4</span>fe00924abb5<span style="color:#f00">?</span>X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAIWNJYAX4CSVEH53A%<span style="color:#ff0;font-weight:bold">2</span>F20230417%<span style="color:#ff0;font-weight:bold">2</span>Fus-east-<span style="color:#ff0;font-weight:bold">1</span>%<span style="color:#ff0;font-weight:bold">2</span>Fs3%<span style="color:#ff0;font-weight:bold">2</span>Faws4_request&amp;X-Amz-Date=<span style="color:#ff0;font-weight:bold">20230417</span>T004645Z&amp;X-Amz-Expires=<span style="color:#ff0;font-weight:bold">300</span>&amp;X-Amz-Signature=<span style="color:#ff0;font-weight:bold">91</span>a3b3d1be93ebd02b64d993b32ed9a2db4b48d333b8e3ebf36af319d1b2f132&amp;X-Amz-SignedHeaders=host&amp;actor_id=<span style="color:#ff0;font-weight:bold">0</span>&amp;key_id=<span style="color:#ff0;font-weight:bold">0</span>&amp;repo_id=<span style="color:#ff0;font-weight:bold">92793986</span>&amp;response-content-disposition=attachment%<span style="color:#ff0;font-weight:bold">3</span>B%<span style="color:#ff0;font-weight:bold">20</span>filename%<span style="color:#ff0;font-weight:bold">3</span>Dsha256.sum&amp;response-content-type=application%<span style="color:#ff0;font-weight:bold">2</span>Foctet-stream [following]
+</span></span><span style="display:flex;"><span>--<span style="color:#ff0;font-weight:bold">2023</span>-<span style="color:#ff0;font-weight:bold">04</span>-<span style="color:#ff0;font-weight:bold">16</span> <span style="color:#ff0;font-weight:bold">20</span>:<span style="color:#ff0;font-weight:bold">46</span>:<span style="color:#ff0;font-weight:bold">43</span>--  https://objects.githubusercontent.com/github-production-release-asset-<span style="color:#ff0;font-weight:bold">2e65</span>be/<span style="color:#ff0;font-weight:bold">92793986</span>/e2809f41-<span style="color:#ff0;font-weight:bold">5011</span>-<span style="color:#ff0;font-weight:bold">41</span>dc-a209-<span style="color:#ff0;font-weight:bold">4</span>fe00924abb5<span style="color:#f00">?</span>X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAIWNJYAX4CSVEH53A%<span style="color:#ff0;font-weight:bold">2</span>F20230417%<span style="color:#ff0;font-weight:bold">2</span>Fus-east-<span style="color:#ff0;font-weight:bold">1</span>%<span style="color:#ff0;font-weight:bold">2</span>Fs3%<span style="color:#ff0;font-weight:bold">2</span>Faws4_request&amp;X-Amz-Date=<span style="color:#ff0;font-weight:bold">20230417</span>T004645Z&amp;X-Amz-Expires=<span style="color:#ff0;font-weight:bold">300</span>&amp;X-Amz-Signature=<span style="color:#ff0;font-weight:bold">91</span>a3b3d1be93ebd02b64d993b32ed9a2db4b48d333b8e3ebf36af319d1b2f132&amp;X-Amz-SignedHeaders=host&amp;actor_id=<span style="color:#ff0;font-weight:bold">0</span>&amp;key_id=<span style="color:#ff0;font-weight:bold">0</span>&amp;repo_id=<span style="color:#ff0;font-weight:bold">92793986</span>&amp;response-content-disposition=attachment%<span style="color:#ff0;font-weight:bold">3</span>B%<span style="color:#ff0;font-weight:bold">20</span>filename%<span style="color:#ff0;font-weight:bold">3</span>Dsha256.sum&amp;response-content-type=application%<span style="color:#ff0;font-weight:bold">2</span>Foctet-stream
+</span></span><span style="display:flex;"><span>Resolving objects.githubusercontent.com (objects.githubusercontent.com)... <span style="color:#ff0;font-weight:bold">185.199</span>.<span style="color:#ff0;font-weight:bold">109.133</span>, <span style="color:#ff0;font-weight:bold">185.199</span>.<span style="color:#ff0;font-weight:bold">111.133</span>, <span style="color:#ff0;font-weight:bold">185.199</span>.<span style="color:#ff0;font-weight:bold">110.133</span>, ...
+</span></span><span style="display:flex;"><span>Connecting to objects.githubusercontent.com (objects.githubusercontent.com)|<span style="color:#ff0;font-weight:bold">185.199</span>.<span style="color:#ff0;font-weight:bold">109.133</span>|:<span style="color:#ff0;font-weight:bold">443.</span>.. connected.
+</span></span><span style="display:flex;"><span>HTTP request sent, awaiting response... <span style="color:#ff0;font-weight:bold">200</span> OK
+</span></span><span style="display:flex;"><span>Length: <span style="color:#ff0;font-weight:bold">12148</span> (<span style="color:#ff0;font-weight:bold">12</span>K) [application/octet-stream]
+</span></span><span style="display:flex;"><span>Saving to: <span style="color:#f00">‘</span>STDOUT<span style="color:#f00">’</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>-                                                  100%[===============================================================================================================&gt;]  11.86K  --.-KB/s    in 0.001s  
+</span></span><span style="display:flex;"><span>-                                                  <span style="color:#ff0;font-weight:bold">100</span>%[===============================================================================================================&gt;]  <span style="color:#ff0;font-weight:bold">11.86</span>K  --.-KB/s    in <span style="color:#ff0;font-weight:bold">0.001</span>s  
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>2023-04-16 20:46:48 (15.7 MB/s) - written to stdout [12148/12148]
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">2023</span>-<span style="color:#ff0;font-weight:bold">04</span>-<span style="color:#ff0;font-weight:bold">16</span> <span style="color:#ff0;font-weight:bold">20</span>:<span style="color:#ff0;font-weight:bold">46</span>:<span style="color:#ff0;font-weight:bold">48</span> (<span style="color:#ff0;font-weight:bold">15.7</span> MB/s) - written to stdout [<span style="color:#ff0;font-weight:bold">12148</span>/<span style="color:#ff0;font-weight:bold">12148</span>]
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>zephyr-sdk-0.16.0_linux-x86_64_minimal.tar.xz: OK
+</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>_linux-x86_64_minimal.tar.xz: OK
 </span></span></code></pre></div><p>The minimal bundle includes a <code>setup.sh</code> script that will prompt the user for
 toolchains that should be installed. We can extract the bundle, then run
 <code>setup.sh</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-go" data-lang="go"><span style="display:flex;"><span><span style="color:#f00">$</span> tar xvf zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16.0</span>_linux-x86_64_minimal.tar.xz -C <span style="color:#f00">~</span>/.local/
-</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16.0</span>/
-</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16.0</span>/sdk_version
-</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16.0</span>/sdk_toolchains
-</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16.0</span>/cmake/
-</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16.0</span>/cmake/Zephyr-sdkConfig.cmake
-</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16.0</span>/cmake/Zephyr-sdkConfigVersion.cmake
-</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16.0</span>/cmake/zephyr/
-</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16.0</span>/cmake/zephyr/Kconfig
-</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16.0</span>/cmake/zephyr/generic.cmake
-</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16.0</span>/cmake/zephyr/host-tools.cmake
-</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16.0</span>/cmake/zephyr/target.cmake
-</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16.0</span>/cmake/zephyr_sdk_export.cmake
-</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16.0</span>/zephyr-sdk-x86_64-hosttools-standalone-<span style="color:#ff0;font-weight:bold">0.9</span>.sh
-</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16.0</span>/setup.sh
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript3" data-lang="gdscript3"><span style="display:flex;"><span>$ tar xvf zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>_linux-x86_64_minimal.tar.xz -C ~/.local/
+</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/
+</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/sdk_version
+</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/sdk_toolchains
+</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/cmake/
+</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/cmake/Zephyr-sdkConfig.cmake
+</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/cmake/Zephyr-sdkConfigVersion.cmake
+</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/cmake/zephyr/
+</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/cmake/zephyr/Kconfig
+</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/cmake/zephyr/generic.cmake
+</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/cmake/zephyr/host-tools.cmake
+</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/cmake/zephyr/target.cmake
+</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/cmake/zephyr_sdk_export.cmake
+</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/zephyr-sdk-x86_64-hosttools-standalone-<span style="color:#ff0;font-weight:bold">0.9</span>.sh
+</span></span><span style="display:flex;"><span>zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/setup.sh
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#f00">$</span> <span style="color:#f00">~</span>/.local/zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16.0</span>/setup.sh 
-</span></span><span style="display:flex;"><span>Zephyr SDK <span style="color:#ff0;font-weight:bold">0.16.0</span> Setup
+</span></span><span style="display:flex;"><span>$ ~/.local/zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/setup.sh 
+</span></span><span style="display:flex;"><span>Zephyr SDK <span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span> Setup
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>** NOTE **
 </span></span><span style="display:flex;"><span>You only need to run this script once after extracting the Zephyr SDK
 </span></span><span style="display:flex;"><span>distribution bundle archive.
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>Install toolchains <span style="color:#fff;font-weight:bold">for</span> all targets [y/n]<span style="color:#f00">?</span> n
-</span></span><span style="display:flex;"><span>Install <span style="color:#f00">&#39;</span>aarch64-zephyr-elf<span style="color:#f00">&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
-</span></span><span style="display:flex;"><span>Install <span style="color:#f00">&#39;</span>arc64-zephyr-elf<span style="color:#f00">&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
-</span></span><span style="display:flex;"><span>Install <span style="color:#f00">&#39;</span>arc-zephyr-elf<span style="color:#f00">&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
-</span></span><span style="display:flex;"><span>Install <span style="color:#f00">&#39;</span>arm-zephyr-eabi<span style="color:#f00">&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
-</span></span><span style="display:flex;"><span>Install <span style="color:#f00">&#39;</span>microblazeel-zephyr-elf<span style="color:#f00">&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
-</span></span><span style="display:flex;"><span>Install <span style="color:#f00">&#39;</span>mips-zephyr-elf<span style="color:#f00">&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
-</span></span><span style="display:flex;"><span>Install <span style="color:#f00">&#39;</span>nios2-zephyr-elf<span style="color:#f00">&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
-</span></span><span style="display:flex;"><span>Install <span style="color:#f00">&#39;</span>riscv64-zephyr-elf<span style="color:#f00">&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> y
-</span></span><span style="display:flex;"><span>Install <span style="color:#f00">&#39;</span>sparc-zephyr-elf<span style="color:#f00">&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
-</span></span><span style="display:flex;"><span>Install <span style="color:#f00">&#39;</span>x86_64-zephyr-elf<span style="color:#f00">&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
-</span></span><span style="display:flex;"><span>Install <span style="color:#f00">&#39;</span>xtensa-espressif_esp32_zephyr-elf<span style="color:#f00">&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
-</span></span><span style="display:flex;"><span>Install <span style="color:#f00">&#39;</span>xtensa-espressif_esp32s2_zephyr-elf<span style="color:#f00">&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
-</span></span><span style="display:flex;"><span>Install <span style="color:#f00">&#39;</span>xtensa-espressif_esp32s3_zephyr-elf<span style="color:#f00">&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
-</span></span><span style="display:flex;"><span>Install <span style="color:#f00">&#39;</span>xtensa-intel_apl_adsp_zephyr-elf<span style="color:#f00">&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
-</span></span><span style="display:flex;"><span>Install <span style="color:#f00">&#39;</span>xtensa-intel_s1000_zephyr-elf<span style="color:#f00">&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
-</span></span><span style="display:flex;"><span>Install <span style="color:#f00">&#39;</span>xtensa-nxp_imx_adsp_zephyr-elf<span style="color:#f00">&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
-</span></span><span style="display:flex;"><span>Install <span style="color:#f00">&#39;</span>xtensa-nxp_imx8m_adsp_zephyr-elf<span style="color:#f00">&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
-</span></span><span style="display:flex;"><span>Install <span style="color:#f00">&#39;</span>xtensa-sample_controller_zephyr-elf<span style="color:#f00">&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
+</span></span><span style="display:flex;"><span>Install <span style="color:#0ff;font-weight:bold">&#39;aarch64-zephyr-elf&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
+</span></span><span style="display:flex;"><span>Install <span style="color:#0ff;font-weight:bold">&#39;arc64-zephyr-elf&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
+</span></span><span style="display:flex;"><span>Install <span style="color:#0ff;font-weight:bold">&#39;arc-zephyr-elf&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
+</span></span><span style="display:flex;"><span>Install <span style="color:#0ff;font-weight:bold">&#39;arm-zephyr-eabi&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
+</span></span><span style="display:flex;"><span>Install <span style="color:#0ff;font-weight:bold">&#39;microblazeel-zephyr-elf&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
+</span></span><span style="display:flex;"><span>Install <span style="color:#0ff;font-weight:bold">&#39;mips-zephyr-elf&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
+</span></span><span style="display:flex;"><span>Install <span style="color:#0ff;font-weight:bold">&#39;nios2-zephyr-elf&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
+</span></span><span style="display:flex;"><span>Install <span style="color:#0ff;font-weight:bold">&#39;riscv64-zephyr-elf&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> y
+</span></span><span style="display:flex;"><span>Install <span style="color:#0ff;font-weight:bold">&#39;sparc-zephyr-elf&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
+</span></span><span style="display:flex;"><span>Install <span style="color:#0ff;font-weight:bold">&#39;x86_64-zephyr-elf&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
+</span></span><span style="display:flex;"><span>Install <span style="color:#0ff;font-weight:bold">&#39;xtensa-espressif_esp32_zephyr-elf&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
+</span></span><span style="display:flex;"><span>Install <span style="color:#0ff;font-weight:bold">&#39;xtensa-espressif_esp32s2_zephyr-elf&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
+</span></span><span style="display:flex;"><span>Install <span style="color:#0ff;font-weight:bold">&#39;xtensa-espressif_esp32s3_zephyr-elf&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
+</span></span><span style="display:flex;"><span>Install <span style="color:#0ff;font-weight:bold">&#39;xtensa-intel_apl_adsp_zephyr-elf&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
+</span></span><span style="display:flex;"><span>Install <span style="color:#0ff;font-weight:bold">&#39;xtensa-intel_s1000_zephyr-elf&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
+</span></span><span style="display:flex;"><span>Install <span style="color:#0ff;font-weight:bold">&#39;xtensa-nxp_imx_adsp_zephyr-elf&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
+</span></span><span style="display:flex;"><span>Install <span style="color:#0ff;font-weight:bold">&#39;xtensa-nxp_imx8m_adsp_zephyr-elf&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
+</span></span><span style="display:flex;"><span>Install <span style="color:#0ff;font-weight:bold">&#39;xtensa-sample_controller_zephyr-elf&#39;</span> toolchain [y/n]<span style="color:#f00">?</span> n
 </span></span><span style="display:flex;"><span>Install host tools [y/n]<span style="color:#f00">?</span> y
-</span></span><span style="display:flex;"><span>Register Zephyr SDK CMake <span style="color:#fff;font-weight:bold">package</span> [y/n]<span style="color:#f00">?</span> y
+</span></span><span style="display:flex;"><span>Register Zephyr SDK CMake package [y/n]<span style="color:#f00">?</span> y
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Installing <span style="color:#f00">&#39;</span>riscv64-zephyr-elf<span style="color:#f00">&#39;</span> toolchain ...
+</span></span><span style="display:flex;"><span>Installing <span style="color:#0ff;font-weight:bold">&#39;riscv64-zephyr-elf&#39;</span> toolchain ...
 </span></span><span style="display:flex;"><span>toolchain_linux-x86_64_riscv64-zephyr-elf.tar.xz   <span style="color:#ff0;font-weight:bold">100</span>%[===============================================================================================================&gt;] <span style="color:#ff0;font-weight:bold">105.29</span>M  <span style="color:#ff0;font-weight:bold">35.9</span>MB/s    in <span style="color:#ff0;font-weight:bold">2.9</span>s    
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>Installing host tools ...
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Registering Zephyr SDK CMake <span style="color:#fff;font-weight:bold">package</span> ...
-</span></span><span style="display:flex;"><span>Zephyr-sdk (/home/hasheddan/.local/zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16.0</span>/cmake)
-</span></span><span style="display:flex;"><span>has been added to the user <span style="color:#fff;font-weight:bold">package</span> registry in:
-</span></span><span style="display:flex;"><span><span style="color:#f00">~</span>/.cmake/packages/Zephyr-sdk
+</span></span><span style="display:flex;"><span>Registering Zephyr SDK CMake package ...
+</span></span><span style="display:flex;"><span>Zephyr-sdk (/home/hasheddan/.local/zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/cmake)
+</span></span><span style="display:flex;"><span>has been added to the user package registry in:
+</span></span><span style="display:flex;"><span>~/.cmake/packages/Zephyr-sdk
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>All done.
@@ -507,28 +549,28 @@ toolchains that should be installed. We can extract the bundle, then run
 target both 32-bit and 64-bit architectures (as specified by flags).</p>
 </blockquote>
 <p>You should see all RISC-V tools now present.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ ls ~/.local/zephyr-sdk-0.16.0/riscv64-zephyr-elf/bin/
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript3" data-lang="gdscript3"><span style="display:flex;"><span>$ ls ~/.local/zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/riscv64-zephyr-elf/bin/
 </span></span><span style="display:flex;"><span>riscv64-zephyr-elf-addr2line  riscv64-zephyr-elf-cpp           riscv64-zephyr-elf-gcc-ar      riscv64-zephyr-elf-gdb               riscv64-zephyr-elf-ld        riscv64-zephyr-elf-ranlib
 </span></span><span style="display:flex;"><span>riscv64-zephyr-elf-ar         riscv64-zephyr-elf-ct-ng.config  riscv64-zephyr-elf-gcc-nm      riscv64-zephyr-elf-gdb-add-index     riscv64-zephyr-elf-ld.bfd    riscv64-zephyr-elf-readelf
 </span></span><span style="display:flex;"><span>riscv64-zephyr-elf-as         riscv64-zephyr-elf-elfedit       riscv64-zephyr-elf-gcc-ranlib  riscv64-zephyr-elf-gdb-add-index-py  riscv64-zephyr-elf-lto-dump  riscv64-zephyr-elf-size
 </span></span><span style="display:flex;"><span>riscv64-zephyr-elf-c++        riscv64-zephyr-elf-g++           riscv64-zephyr-elf-gcov        riscv64-zephyr-elf-gdb-py            riscv64-zephyr-elf-nm        riscv64-zephyr-elf-strings
 </span></span><span style="display:flex;"><span>riscv64-zephyr-elf-cc         riscv64-zephyr-elf-gcc           riscv64-zephyr-elf-gcov-dump   riscv64-zephyr-elf-gprof             riscv64-zephyr-elf-objcopy   riscv64-zephyr-elf-strip
-</span></span><span style="display:flex;"><span>riscv64-zephyr-elf-c++filt    riscv64-zephyr-elf-gcc-12.2.0    riscv64-zephyr-elf-gcov-tool   riscv64-zephyr-elf-gprof-py          riscv64-zephyr-elf-objdump
+</span></span><span style="display:flex;"><span>riscv64-zephyr-elf-c++filt    riscv64-zephyr-elf-gcc-<span style="color:#ff0;font-weight:bold">12.2</span>.<span style="color:#ff0;font-weight:bold">0</span>    riscv64-zephyr-elf-gcov-<span style="color:#fff;font-weight:bold">tool</span>   riscv64-zephyr-elf-gprof-py          riscv64-zephyr-elf-objdump
 </span></span></code></pre></div><h2 id="building-the-image">
   Building the Image
   <a class="heading-link" href="#building-the-image">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>After quite a bit of setup, we are now ready to build! We can setup a simple
-<code>freestanding</code> repository that builds a similar image to the <a href="https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/hello_world">sample
+<code>freestanding</code> repository that builds a similar image to the <a href="https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/hello_world"  class="external-link" target="_blank" rel="noopener">sample
 <code>hello_world</code>
 application</a>.</p>
 <p>Create a new directory outside of any Zephyr workspace (I chose
 <code>~/code/github.com/hasheddan/zephyr-freestanding</code>), and create a
 <code>CMakeLists.txt</code> file, as well as <code>src/main.c</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ mkdir -p zephyr-freestanding/src
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ mkdir -p zephyr-freestanding/src
 </span></span><span style="display:flex;"><span>$ cd zephyr-freestanding &amp;&amp; touch CMakeLists.txt src/main.c
 </span></span><span style="display:flex;"><span>$ tree
 </span></span><span style="display:flex;"><span>.
@@ -538,19 +580,19 @@ application</a>.</p>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>1 directory, 2 files
 </span></span></code></pre></div><p>All that our application will do is print a message and exit. Including
-<a href="https://github.com/zephyrproject-rtos/zephyr/blob/81872eb7015f745127841c0a1fee96aa1d2d52d9/include/zephyr/kernel.h"><code>zepher/kernel.h</code></a> gives us access to <a href="https://github.com/zephyrproject-rtos/zephyr/blob/81872eb7015f745127841c0a1fee96aa1d2d52d9/lib/os/printk.c#L203"><code>printk</code></a>, which allows for printing kernel debugging messages.</p>
+<a href="https://github.com/zephyrproject-rtos/zephyr/blob/81872eb7015f745127841c0a1fee96aa1d2d52d9/include/zephyr/kernel.h"  class="external-link" target="_blank" rel="noopener"><code>zepher/kernel.h</code></a> gives us access to <a href="https://github.com/zephyrproject-rtos/zephyr/blob/81872eb7015f745127841c0a1fee96aa1d2d52d9/lib/os/printk.c#L203"  class="external-link" target="_blank" rel="noopener"><code>printk</code></a>, which allows for printing kernel debugging messages.</p>
 <p><code>src/main.c</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>#include &lt;zephyr/kernel.h&gt;
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>int main(void)
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#0f0;font-weight:bold">#include</span> <span style="color:#0f0;font-weight:bold">&lt;zephyr/kernel.h&gt;</span><span style="color:#0f0;font-weight:bold">
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">int</span> main(<span style="color:#fff;font-weight:bold">void</span>)
 </span></span><span style="display:flex;"><span>{
-</span></span><span style="display:flex;"><span>	printk(&#34;Hello, RISC-V Bytes!\n&#34;);
-</span></span><span style="display:flex;"><span>	return 0;
+</span></span><span style="display:flex;"><span>	printk(<span style="color:#0ff;font-weight:bold">&#34;Hello, RISC-V Bytes!</span><span style="color:#0ff;font-weight:bold">\n</span><span style="color:#0ff;font-weight:bold">&#34;</span>);
+</span></span><span style="display:flex;"><span>	<span style="color:#fff;font-weight:bold">return</span> <span style="color:#ff0;font-weight:bold">0</span>;
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>In <code>CMakeLists.txt</code>, we&rsquo;ll need to inform the build system where to find our
 Zephyr installation, as well as where the source(s) for our application live.</p>
 <p><code>CMakeLists.txt</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>cmake_minimum_required(VERSION 3.20.0)
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>cmake_minimum_required(VERSION 3.20.0)
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>find_package(Zephyr 3.3.0 REQUIRED)
 </span></span><span style="display:flex;"><span>project(zephyr-freestanding)
@@ -560,7 +602,7 @@ Zephyr installation, as well as where the source(s) for our application live.</p
 and the <code>REQUIRED</code> directive such that we will fail early if CMake is unable to
 identify a suitable package. However, in order to use CMake via the recommended
 <code>west build</code> command, we&rsquo;ll still need to set <code>ZEPHYR_BASE</code>. This is due to the
-fact that the <code>build</code> command is implemented as a plugin that <a href="https://github.com/zephyrproject-rtos/zephyr/blob/main/scripts/west_commands/build.py">lives in the
+fact that the <code>build</code> command is implemented as a plugin that <a href="https://github.com/zephyrproject-rtos/zephyr/blob/main/scripts/west_commands/build.py"  class="external-link" target="_blank" rel="noopener">lives in the
 Zephyr
 repository</a>,
 rather than a built-in command. The only argument that needs to be supplied is
@@ -571,155 +613,155 @@ modules. Let&rsquo;s run the build and analyze the output.</p>
 ESP32-C3-DevKitC-02. Because these two boards both use the ESP32-C3 chip, the
 configuration is mostly the same.</p>
 </blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ export ZEPHYR_BASE=~/code/github.com/zephyrproject/workspaces/v3.3.0/zephyr
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript3" data-lang="gdscript3"><span style="display:flex;"><span>$ <span style="color:#fff;font-weight:bold">export</span> ZEPHYR_BASE=~/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/zephyr
 </span></span><span style="display:flex;"><span>$ west build -b esp32c3_devkitm
 </span></span><span style="display:flex;"><span>-- west build: generating a build system
 </span></span><span style="display:flex;"><span>Loading Zephyr default modules (Zephyr base).
 </span></span><span style="display:flex;"><span>-- Application: /home/hasheddan/code/github.com/hasheddan/zephyr-freestanding
-</span></span><span style="display:flex;"><span>-- CMake version: 3.22.1
-</span></span><span style="display:flex;"><span>-- Found Python3: /usr/bin/python3.10 (found suitable exact version &#34;3.10.6&#34;) found components: Interpreter 
+</span></span><span style="display:flex;"><span>-- CMake version: <span style="color:#ff0;font-weight:bold">3.22</span>.<span style="color:#ff0;font-weight:bold">1</span>
+</span></span><span style="display:flex;"><span>-- Found Python3: /usr/bin/python3.<span style="color:#ff0;font-weight:bold">10</span> (found suitable exact version <span style="color:#0ff;font-weight:bold">&#34;3.10.6&#34;</span>) found components: Interpreter 
 </span></span><span style="display:flex;"><span>-- Cache files will be written to: /home/hasheddan/.cache/zephyr
-</span></span><span style="display:flex;"><span>-- Zephyr version: 3.3.0 (/home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/zephyr)
-</span></span><span style="display:flex;"><span>-- Found west (found suitable version &#34;1.0.0&#34;, minimum required is &#34;0.7.1&#34;)
+</span></span><span style="display:flex;"><span>-- Zephyr version: <span style="color:#ff0;font-weight:bold">3.3</span>.<span style="color:#ff0;font-weight:bold">0</span> (/home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/zephyr)
+</span></span><span style="display:flex;"><span>-- Found west (found suitable version <span style="color:#0ff;font-weight:bold">&#34;1.0.0&#34;</span>, minimum required is <span style="color:#0ff;font-weight:bold">&#34;0.7.1&#34;</span>)
 </span></span><span style="display:flex;"><span>-- Board: esp32c3_devkitm
 </span></span><span style="display:flex;"><span>-- ZEPHYR_TOOLCHAIN_VARIANT not set, trying to locate Zephyr SDK
-</span></span><span style="display:flex;"><span>-- Found host-tools: zephyr 0.16.0 (/home/hasheddan/.local/zephyr-sdk-0.16.0)
-</span></span><span style="display:flex;"><span>-- Found toolchain: zephyr 0.16.0 (/home/hasheddan/.local/zephyr-sdk-0.16.0)
-</span></span><span style="display:flex;"><span>-- Found Dtc: /home/hasheddan/.local/zephyr-sdk-0.16.0/sysroots/x86_64-pokysdk-linux/usr/bin/dtc (found suitable version &#34;1.6.0&#34;, minimum required is &#34;1.4.6&#34;) 
-</span></span><span style="display:flex;"><span>-- Found BOARD.dts: /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/zephyr/boards/riscv/esp32c3_devkitm/esp32c3_devkitm.dts
+</span></span><span style="display:flex;"><span>-- Found host-tools: zephyr <span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span> (/home/hasheddan/.local/zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>)
+</span></span><span style="display:flex;"><span>-- Found toolchain: zephyr <span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span> (/home/hasheddan/.local/zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>)
+</span></span><span style="display:flex;"><span>-- Found Dtc: /home/hasheddan/.local/zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/sysroots/x86_64-pokysdk-linux/usr/bin/dtc (found suitable version <span style="color:#0ff;font-weight:bold">&#34;1.6.0&#34;</span>, minimum required is <span style="color:#0ff;font-weight:bold">&#34;1.4.6&#34;</span>) 
+</span></span><span style="display:flex;"><span>-- Found BOARD.dts: /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/zephyr/boards/riscv/esp32c3_devkitm/esp32c3_devkitm.dts
 </span></span><span style="display:flex;"><span>-- Generated zephyr.dts: /home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/zephyr/zephyr.dts
 </span></span><span style="display:flex;"><span>-- Generated devicetree_generated.h: /home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/zephyr/include/generated/devicetree_generated.h
 </span></span><span style="display:flex;"><span>-- Including generated dts.cmake file: /home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/zephyr/dts.cmake
-</span></span><span style="display:flex;"><span>Parsing /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/zephyr/Kconfig
-</span></span><span style="display:flex;"><span>Loaded configuration &#39;/home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/zephyr/boards/riscv/esp32c3_devkitm/esp32c3_devkitm_defconfig&#39;
-</span></span><span style="display:flex;"><span>Configuration saved to &#39;/home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/zephyr/.config&#39;
-</span></span><span style="display:flex;"><span>Kconfig header saved to &#39;/home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/zephyr/include/generated/autoconf.h&#39;
-</span></span><span style="display:flex;"><span>-- The C compiler identification is GNU 12.2.0
-</span></span><span style="display:flex;"><span>-- The CXX compiler identification is GNU 12.2.0
+</span></span><span style="display:flex;"><span>Parsing /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/zephyr/Kconfig
+</span></span><span style="display:flex;"><span>Loaded configuration <span style="color:#0ff;font-weight:bold">&#39;/home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/zephyr/boards/riscv/esp32c3_devkitm/esp32c3_devkitm_defconfig&#39;</span>
+</span></span><span style="display:flex;"><span>Configuration saved to <span style="color:#0ff;font-weight:bold">&#39;/home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/zephyr/.config&#39;</span>
+</span></span><span style="display:flex;"><span>Kconfig header saved to <span style="color:#0ff;font-weight:bold">&#39;/home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/zephyr/include/generated/autoconf.h&#39;</span>
+</span></span><span style="display:flex;"><span>-- The C compiler identification is GNU <span style="color:#ff0;font-weight:bold">12.2</span>.<span style="color:#ff0;font-weight:bold">0</span>
+</span></span><span style="display:flex;"><span>-- The CXX compiler identification is GNU <span style="color:#ff0;font-weight:bold">12.2</span>.<span style="color:#ff0;font-weight:bold">0</span>
 </span></span><span style="display:flex;"><span>-- The ASM compiler identification is GNU
-</span></span><span style="display:flex;"><span>-- Found assembler: /home/hasheddan/.local/zephyr-sdk-0.16.0/riscv64-zephyr-elf/bin/riscv64-zephyr-elf-gcc
+</span></span><span style="display:flex;"><span>-- Found assembler: /home/hasheddan/.local/zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/riscv64-zephyr-elf/bin/riscv64-zephyr-elf-gcc
 </span></span><span style="display:flex;"><span>-- Configuring done
 </span></span><span style="display:flex;"><span>-- Generating done
 </span></span><span style="display:flex;"><span>-- Build files have been written to: /home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build
 </span></span><span style="display:flex;"><span>-- west build: building application
-</span></span><span style="display:flex;"><span>[1/179] Preparing syscall dependency handling
+</span></span><span style="display:flex;"><span>[<span style="color:#ff0;font-weight:bold">1</span>/<span style="color:#ff0;font-weight:bold">179</span>] Preparing syscall dependency handling
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>[2/179] Generating include/generated/version.h
-</span></span><span style="display:flex;"><span>-- Zephyr version: 3.3.0 (/home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/zephyr), build: 07c6af3b8c35
-</span></span><span style="display:flex;"><span>[162/179] Performing configure step for &#39;EspIdfBootloader&#39;
-</span></span><span style="display:flex;"><span>-- Found Git: /usr/bin/git (found version &#34;2.34.1&#34;) 
+</span></span><span style="display:flex;"><span>[<span style="color:#ff0;font-weight:bold">2</span>/<span style="color:#ff0;font-weight:bold">179</span>] Generating include/generated/version.h
+</span></span><span style="display:flex;"><span>-- Zephyr version: <span style="color:#ff0;font-weight:bold">3.3</span>.<span style="color:#ff0;font-weight:bold">0</span> (/home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/zephyr), build: <span style="color:#ff0;font-weight:bold">07</span>c6af3b8c35
+</span></span><span style="display:flex;"><span>[<span style="color:#ff0;font-weight:bold">162</span>/<span style="color:#ff0;font-weight:bold">179</span>] Performing configure step <span style="color:#fff;font-weight:bold">for</span> <span style="color:#0ff;font-weight:bold">&#39;EspIdfBootloader&#39;</span>
+</span></span><span style="display:flex;"><span>-- Found Git: /usr/bin/git (found version <span style="color:#0ff;font-weight:bold">&#34;2.34.1&#34;</span>) 
 </span></span><span style="display:flex;"><span>...
-</span></span><span style="display:flex;"><span>-- Building ESP-IDF components for target esp32c3
+</span></span><span style="display:flex;"><span>-- Building ESP-IDF components <span style="color:#fff;font-weight:bold">for</span> target esp32c3
 </span></span><span style="display:flex;"><span>-- Project sdkconfig file /home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/esp-idf/build/sdkconfig
-</span></span><span style="display:flex;"><span>-- Adding linker script /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/soc/esp32c3/ld/esp32c3.peripherals.ld
-</span></span><span style="display:flex;"><span>-- Adding linker script /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/esp_rom/esp32c3/ld/esp32c3.rom.ld
-</span></span><span style="display:flex;"><span>-- Adding linker script /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/esp_rom/esp32c3/ld/esp32c3.rom.api.ld
-</span></span><span style="display:flex;"><span>-- Adding linker script /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/esp_rom/esp32c3/ld/esp32c3.rom.libgcc.ld
-</span></span><span style="display:flex;"><span>-- Adding linker script /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/esp_rom/esp32c3/ld/esp32c3.rom.newlib.ld
-</span></span><span style="display:flex;"><span>-- Adding linker script /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/bootloader/subproject/main/ld/esp32c3/bootloader.ld
-</span></span><span style="display:flex;"><span>-- Adding linker script /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/bootloader/subproject/main/ld/esp32c3/bootloader.rom.ld
-</span></span><span style="display:flex;"><span>-- Components: bootloader bootloader_support efuse esp32c3 esp_common esp_hw_support esp_rom esp_system esptool_py freertos hal log main micro-ecc newlib partition_table riscv soc spi_flash
-</span></span><span style="display:flex;"><span>-- Component paths: /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/bootloader /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/bootloader_support /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/efuse /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/esp32c3 /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/esp_common /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/esp_hw_support /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/esp_rom /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/esp_system /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/esptool_py /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/freertos /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/hal /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/log /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/bootloader/subproject/main /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/bootloader/subproject/components/micro-ecc /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/newlib /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/partition_table /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/riscv /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/soc /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/spi_flash
+</span></span><span style="display:flex;"><span>-- Adding linker script /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/soc/esp32c3/ld/esp32c3.peripherals.ld
+</span></span><span style="display:flex;"><span>-- Adding linker script /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/esp_rom/esp32c3/ld/esp32c3.rom.ld
+</span></span><span style="display:flex;"><span>-- Adding linker script /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/esp_rom/esp32c3/ld/esp32c3.rom.api.ld
+</span></span><span style="display:flex;"><span>-- Adding linker script /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/esp_rom/esp32c3/ld/esp32c3.rom.libgcc.ld
+</span></span><span style="display:flex;"><span>-- Adding linker script /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/esp_rom/esp32c3/ld/esp32c3.rom.newlib.ld
+</span></span><span style="display:flex;"><span>-- Adding linker script /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/bootloader/subproject/main/ld/esp32c3/bootloader.ld
+</span></span><span style="display:flex;"><span>-- Adding linker script /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/bootloader/subproject/main/ld/esp32c3/bootloader.rom.ld
+</span></span><span style="display:flex;"><span>-- Components: bootloader bootloader_support efuse esp32c3 esp_common esp_hw_support esp_rom esp_system esptool_py freertos hal <span style="color:#fff;font-weight:bold">log</span> main micro-ecc newlib partition_table riscv soc spi_flash
+</span></span><span style="display:flex;"><span>-- Component paths: /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/bootloader /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/bootloader_support /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/efuse /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/esp32c3 /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/esp_common /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/esp_hw_support /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/esp_rom /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/esp_system /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/esptool_py /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/freertos /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/hal /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/<span style="color:#fff;font-weight:bold">log</span> /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/bootloader/subproject/main /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/bootloader/subproject/components/micro-ecc /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/newlib /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/partition_table /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/riscv /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/soc /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/spi_flash
 </span></span><span style="display:flex;"><span>-- Configuring done
 </span></span><span style="display:flex;"><span>-- Generating done
 </span></span><span style="display:flex;"><span>-- Build files have been written to: /home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/esp-idf/build/bootloader
-</span></span><span style="display:flex;"><span>[163/179] Performing build step for &#39;EspIdfBootloader&#39;
-</span></span><span style="display:flex;"><span>[1/88] Generating project_elf_src_esp32c3.c
-</span></span><span style="display:flex;"><span>[2/88] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/soc_include_legacy_warn.c.obj
+</span></span><span style="display:flex;"><span>[<span style="color:#ff0;font-weight:bold">163</span>/<span style="color:#ff0;font-weight:bold">179</span>] Performing build step <span style="color:#fff;font-weight:bold">for</span> <span style="color:#0ff;font-weight:bold">&#39;EspIdfBootloader&#39;</span>
+</span></span><span style="display:flex;"><span>[<span style="color:#ff0;font-weight:bold">1</span>/<span style="color:#ff0;font-weight:bold">88</span>] Generating project_elf_src_esp32c3.c
+</span></span><span style="display:flex;"><span>[<span style="color:#ff0;font-weight:bold">2</span>/<span style="color:#ff0;font-weight:bold">88</span>] Building C object esp-idf/soc/CMakeFiles/__idf_soc.dir/soc_include_legacy_warn.c.obj
 </span></span><span style="display:flex;"><span>...
-</span></span><span style="display:flex;"><span>[86/88] Linking C executable bootloader.elf
-</span></span><span style="display:flex;"><span>[87/88] Generating binary image from built executable
-</span></span><span style="display:flex;"><span>esptool.py v3.3
+</span></span><span style="display:flex;"><span>[<span style="color:#ff0;font-weight:bold">86</span>/<span style="color:#ff0;font-weight:bold">88</span>] Linking C executable bootloader.elf
+</span></span><span style="display:flex;"><span>[<span style="color:#ff0;font-weight:bold">87</span>/<span style="color:#ff0;font-weight:bold">88</span>] Generating binary image from built executable
+</span></span><span style="display:flex;"><span>esptool.py v3.<span style="color:#ff0;font-weight:bold">3</span>
 </span></span><span style="display:flex;"><span>Creating esp32c3 image...
-</span></span><span style="display:flex;"><span>Merged 1 ELF section
+</span></span><span style="display:flex;"><span>Merged <span style="color:#ff0;font-weight:bold">1</span> ELF section
 </span></span><span style="display:flex;"><span>Successfully created esp32c3 image.
 </span></span><span style="display:flex;"><span>Generated /home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/esp-idf/build/bootloader/bootloader.bin
-</span></span><span style="display:flex;"><span>[88/88] cd /home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/esp-idf/build/bootloader/esp-idf/esptool_py &amp;&amp; /usr/bin/python3.10 /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/esp-idf/build/bootloader/bootloader.bin
-</span></span><span style="display:flex;"><span>Bootloader binary size 0x4ba0 bytes. 0x3460 bytes (41%) free.
-</span></span><span style="display:flex;"><span>[169/179] Linking C executable zephyr/zephyr_pre0.elf
+</span></span><span style="display:flex;"><span>[<span style="color:#ff0;font-weight:bold">88</span>/<span style="color:#ff0;font-weight:bold">88</span>] cd /home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/esp-idf/build/bootloader/esp-idf/esptool_py &amp;&amp; /usr/bin/python3.<span style="color:#ff0;font-weight:bold">10</span> /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/partition_table/check_sizes.py --offset <span style="color:#ff0;font-weight:bold">0x8000</span> bootloader <span style="color:#ff0;font-weight:bold">0x0</span> /home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/esp-idf/build/bootloader/bootloader.bin
+</span></span><span style="display:flex;"><span>Bootloader binary size <span style="color:#ff0;font-weight:bold">0x4ba0</span> bytes. <span style="color:#ff0;font-weight:bold">0x3460</span> bytes (<span style="color:#ff0;font-weight:bold">41</span>%) free.
+</span></span><span style="display:flex;"><span>[<span style="color:#ff0;font-weight:bold">169</span>/<span style="color:#ff0;font-weight:bold">179</span>] Linking C executable zephyr/zephyr_pre0.elf
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>[173/179] Linking C executable zephyr/zephyr_pre1.elf
+</span></span><span style="display:flex;"><span>[<span style="color:#ff0;font-weight:bold">173</span>/<span style="color:#ff0;font-weight:bold">179</span>] Linking C executable zephyr/zephyr_pre1.elf
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>[179/179] Linking C executable zephyr/zephyr.elf
+</span></span><span style="display:flex;"><span>[<span style="color:#ff0;font-weight:bold">179</span>/<span style="color:#ff0;font-weight:bold">179</span>] Linking C executable zephyr/zephyr.elf
 </span></span><span style="display:flex;"><span>Memory region         Used Size  Region Size  %age Used
-</span></span><span style="display:flex;"><span>     mcuboot_hdr:          32 B         32 B    100.00%
-</span></span><span style="display:flex;"><span>        metadata:          28 B         32 B     87.50%
-</span></span><span style="display:flex;"><span>             ROM:       32164 B    4194240 B      0.77%
-</span></span><span style="display:flex;"><span>     iram0_0_seg:       11376 B       320 KB      3.47%
-</span></span><span style="display:flex;"><span>     irom0_0_seg:       83568 B    4194272 B      1.99%
-</span></span><span style="display:flex;"><span>     drom0_0_seg:        2008 B    4194240 B      0.05%
-</span></span><span style="display:flex;"><span>     dram0_0_seg:       21268 B       320 KB      6.49%
-</span></span><span style="display:flex;"><span>    rtc_iram_seg:          0 GB         8 KB      0.00%
-</span></span><span style="display:flex;"><span>        IDT_LIST:          0 GB         8 KB      0.00%
-</span></span><span style="display:flex;"><span>esptool.py v3.3
+</span></span><span style="display:flex;"><span>     mcuboot_hdr:          <span style="color:#ff0;font-weight:bold">32</span> B         <span style="color:#ff0;font-weight:bold">32</span> B    <span style="color:#ff0;font-weight:bold">100.00</span>%
+</span></span><span style="display:flex;"><span>        metadata:          <span style="color:#ff0;font-weight:bold">28</span> B         <span style="color:#ff0;font-weight:bold">32</span> B     <span style="color:#ff0;font-weight:bold">87.50</span>%
+</span></span><span style="display:flex;"><span>             ROM:       <span style="color:#ff0;font-weight:bold">32164</span> B    <span style="color:#ff0;font-weight:bold">4194240</span> B      <span style="color:#ff0;font-weight:bold">0.77</span>%
+</span></span><span style="display:flex;"><span>     iram0_0_seg:       <span style="color:#ff0;font-weight:bold">11376</span> B       <span style="color:#ff0;font-weight:bold">320</span> KB      <span style="color:#ff0;font-weight:bold">3.47</span>%
+</span></span><span style="display:flex;"><span>     irom0_0_seg:       <span style="color:#ff0;font-weight:bold">83568</span> B    <span style="color:#ff0;font-weight:bold">4194272</span> B      <span style="color:#ff0;font-weight:bold">1.99</span>%
+</span></span><span style="display:flex;"><span>     drom0_0_seg:        <span style="color:#ff0;font-weight:bold">2008</span> B    <span style="color:#ff0;font-weight:bold">4194240</span> B      <span style="color:#ff0;font-weight:bold">0.05</span>%
+</span></span><span style="display:flex;"><span>     dram0_0_seg:       <span style="color:#ff0;font-weight:bold">21268</span> B       <span style="color:#ff0;font-weight:bold">320</span> KB      <span style="color:#ff0;font-weight:bold">6.49</span>%
+</span></span><span style="display:flex;"><span>    rtc_iram_seg:          <span style="color:#ff0;font-weight:bold">0</span> GB         <span style="color:#ff0;font-weight:bold">8</span> KB      <span style="color:#ff0;font-weight:bold">0.00</span>%
+</span></span><span style="display:flex;"><span>        IDT_LIST:          <span style="color:#ff0;font-weight:bold">0</span> GB         <span style="color:#ff0;font-weight:bold">8</span> KB      <span style="color:#ff0;font-weight:bold">0.00</span>%
+</span></span><span style="display:flex;"><span>esptool.py v3.<span style="color:#ff0;font-weight:bold">3</span>
 </span></span><span style="display:flex;"><span>Creating esp32c3 image...
-</span></span><span style="display:flex;"><span>Merged 6 ELF sections
+</span></span><span style="display:flex;"><span>Merged <span style="color:#ff0;font-weight:bold">6</span> ELF sections
 </span></span><span style="display:flex;"><span>Successfully created esp32c3 image.
 </span></span></code></pre></div><p>If some of this output looks familiar, it is likely because you have seen many
 of the same steps when using
-<a href="https://github.com/espressif/esptool"><code>esptool.py</code></a> /
-<a href="https://github.com/espressif/esp-idf/blob/master/tools/idf.py"><code>idf.py</code></a>. The
+<a href="https://github.com/espressif/esptool"  class="external-link" target="_blank" rel="noopener"><code>esptool.py</code></a> /
+<a href="https://github.com/espressif/esp-idf/blob/master/tools/idf.py"  class="external-link" target="_blank" rel="noopener"><code>idf.py</code></a>. The
 Zephyr build system wraps these tools from
-<a href="https://github.com/zephyrproject-rtos/hal_espressif"><code>hal_espressif</code></a>, which is
-essentially a fork of <a href="https://github.com/espressif/esp-idf"><code>esp-idf</code></a>. In
+<a href="https://github.com/zephyrproject-rtos/hal_espressif"  class="external-link" target="_blank" rel="noopener"><code>hal_espressif</code></a>, which is
+essentially a fork of <a href="https://github.com/espressif/esp-idf"  class="external-link" target="_blank" rel="noopener"><code>esp-idf</code></a>. In
 fact, until we get to building the actual Zephyr application, we are building
 the same second stage bootloader from <code>esp-idf</code> that we saw in the last post.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ ls build/esp-idf/build/bootloader
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript3" data-lang="gdscript3"><span style="display:flex;"><span>$ ls build/esp-idf/build/bootloader
 </span></span><span style="display:flex;"><span>bootloader.bin  bootloader.map  CMakeCache.txt  cmake_install.cmake    config      esp-idf      kconfigs_projbuild.in     project_elf_src_esp32c3.c
 </span></span><span style="display:flex;"><span>bootloader.elf  build.ninja     CMakeFiles      compile_commands.json  config.env  kconfigs.in  project_description.json
 </span></span></code></pre></div><p>If we examine the <code>bootloader.elf</code> file, we&rsquo;ll see the same steps to load and
 jump to the application image.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ ~/.local/zephyr-sdk-0.16.0/riscv64-zephyr-elf/bin/riscv64-zephyr-elf-objdump -D -j .iram.text build/esp-idf/build/bootloader/bootloader.elf | head -48
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript3" data-lang="gdscript3"><span style="display:flex;"><span>$ ~/.local/zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/riscv64-zephyr-elf/bin/riscv64-zephyr-elf-objdump -D -j .iram.text build/esp-idf/build/bootloader/bootloader.elf | head -<span style="color:#ff0;font-weight:bold">48</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>build/esp-idf/build/bootloader/bootloader.elf:     file format elf32-littleriscv
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>Disassembly of section .iram.text:
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>403ce000 &lt;call_start_cpu0&gt;:
-</span></span><span style="display:flex;"><span>403ce000:	7131                	addi	sp,sp,-192
-</span></span><span style="display:flex;"><span>403ce002:	df06                	sw	ra,188(sp)
-</span></span><span style="display:flex;"><span>403ce004:	00000793          	li	a5,0
-</span></span><span style="display:flex;"><span>403ce008:	c789                	beqz	a5,403ce012 &lt;call_start_cpu0+0x12&gt;
-</span></span><span style="display:flex;"><span>403ce00a:	00000097          	auipc	ra,0x0
-</span></span><span style="display:flex;"><span>403ce00e:	000000e7          	jalr	zero # 0 &lt;mapped-0x3fcd6000&gt;
-</span></span><span style="display:flex;"><span>403ce012:	288d                	jal	403ce084 &lt;bootloader_init&gt;
-</span></span><span style="display:flex;"><span>403ce014:	c119                	beqz	a0,403ce01a &lt;call_start_cpu0+0x1a&gt;
-</span></span><span style="display:flex;"><span>403ce016:	444030ef          	jal	ra,403d145a &lt;bootloader_reset&gt;
-</span></span><span style="display:flex;"><span>403ce01a:	00000793          	li	a5,0
-</span></span><span style="display:flex;"><span>403ce01e:	c789                	beqz	a5,403ce028 &lt;call_start_cpu0+0x28&gt;
-</span></span><span style="display:flex;"><span>403ce020:	00000097          	auipc	ra,0x0
-</span></span><span style="display:flex;"><span>403ce024:	000000e7          	jalr	zero # 0 &lt;mapped-0x3fcd6000&gt;
-</span></span><span style="display:flex;"><span>403ce028:	0a000613          	li	a2,160
-</span></span><span style="display:flex;"><span>403ce02c:	4581                	li	a1,0
-</span></span><span style="display:flex;"><span>403ce02e:	0808                	addi	a0,sp,16
-</span></span><span style="display:flex;"><span>403ce030:	ffc32097          	auipc	ra,0xffc32
-</span></span><span style="display:flex;"><span>403ce034:	324080e7          	jalr	804(ra) # 40000354 &lt;memset&gt;
-</span></span><span style="display:flex;"><span>403ce038:	0808                	addi	a0,sp,16
-</span></span><span style="display:flex;"><span>403ce03a:	076030ef          	jal	ra,403d10b0 &lt;bootloader_utility_load_partition_table&gt;
-</span></span><span style="display:flex;"><span>403ce03e:	e10d                	bnez	a0,403ce060 &lt;call_start_cpu0+0x60&gt;
-</span></span><span style="display:flex;"><span>403ce040:	5be020ef          	jal	ra,403d05fe &lt;esp_log_early_timestamp&gt;
-</span></span><span style="display:flex;"><span>403ce044:	85aa                	mv	a1,a0
-</span></span><span style="display:flex;"><span>403ce046:	3fcd6637          	lui	a2,0x3fcd6
-</span></span><span style="display:flex;"><span>403ce04a:	3fcd6537          	lui	a0,0x3fcd6
-</span></span><span style="display:flex;"><span>403ce04e:	14c60613          	addi	a2,a2,332 # 3fcd614c &lt;_data_end+0x48&gt;
-</span></span><span style="display:flex;"><span>403ce052:	15450513          	addi	a0,a0,340 # 3fcd6154 &lt;_data_end+0x50&gt;
-</span></span><span style="display:flex;"><span>403ce056:	ffc32097          	auipc	ra,0xffc32
-</span></span><span style="display:flex;"><span>403ce05a:	fea080e7          	jalr	-22(ra) # 40000040 &lt;esp_rom_printf&gt;
-</span></span><span style="display:flex;"><span>403ce05e:	bf65                	j	403ce016 &lt;call_start_cpu0+0x16&gt;
-</span></span><span style="display:flex;"><span>403ce060:	0808                	addi	a0,sp,16
-</span></span><span style="display:flex;"><span>403ce062:	27c030ef          	jal	ra,403d12de &lt;bootloader_utility_get_selected_boot_partition&gt;
-</span></span><span style="display:flex;"><span>403ce066:	f9d00793          	li	a5,-99
-</span></span><span style="display:flex;"><span>403ce06a:	c62a                	sw	a0,12(sp)
-</span></span><span style="display:flex;"><span>403ce06c:	faf505e3          	beq	a0,a5,403ce016 &lt;call_start_cpu0+0x16&gt;
-</span></span><span style="display:flex;"><span>403ce070:	4501                	li	a0,0
-</span></span><span style="display:flex;"><span>403ce072:	2029                	jal	403ce07c &lt;bootloader_common_get_reset_reason&gt;
-</span></span><span style="display:flex;"><span>403ce074:	45b2                	lw	a1,12(sp)
-</span></span><span style="display:flex;"><span>403ce076:	0808                	addi	a0,sp,16
-</span></span><span style="display:flex;"><span>403ce078:	400030ef          	jal	ra,403d1478 &lt;bootloader_utility_load_boot_image&gt;
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce000 &lt;call_start_cpu0&gt;:
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce000:	<span style="color:#ff0;font-weight:bold">7131</span>                	addi	sp,sp,-<span style="color:#ff0;font-weight:bold">192</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce002:	df06                	sw	ra,<span style="color:#ff0;font-weight:bold">188</span>(sp)
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce004:	<span style="color:#ff0;font-weight:bold">00000793</span>          	li	a5,<span style="color:#ff0;font-weight:bold">0</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce008:	c789                	beqz	a5,<span style="color:#ff0;font-weight:bold">403</span>ce012 &lt;call_start_cpu0+<span style="color:#ff0;font-weight:bold">0x12</span>&gt;
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce00a:	<span style="color:#ff0;font-weight:bold">00000097</span>          	auipc	ra,<span style="color:#ff0;font-weight:bold">0x0</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce00e:	<span style="color:#ff0;font-weight:bold">000000e7</span>          	jalr	zero <span style="color:#007f7f"># 0 &lt;mapped-0x3fcd6000&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce012:	<span style="color:#ff0;font-weight:bold">288</span>d                	jal	<span style="color:#ff0;font-weight:bold">403</span>ce084 &lt;bootloader_init&gt;
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce014:	c119                	beqz	a0,<span style="color:#ff0;font-weight:bold">403</span>ce01a &lt;call_start_cpu0+<span style="color:#ff0;font-weight:bold">0x1a</span>&gt;
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce016:	<span style="color:#ff0;font-weight:bold">444030</span>ef          	jal	ra,<span style="color:#ff0;font-weight:bold">403</span>d145a &lt;bootloader_reset&gt;
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce01a:	<span style="color:#ff0;font-weight:bold">00000793</span>          	li	a5,<span style="color:#ff0;font-weight:bold">0</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce01e:	c789                	beqz	a5,<span style="color:#ff0;font-weight:bold">403</span>ce028 &lt;call_start_cpu0+<span style="color:#ff0;font-weight:bold">0x28</span>&gt;
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce020:	<span style="color:#ff0;font-weight:bold">00000097</span>          	auipc	ra,<span style="color:#ff0;font-weight:bold">0x0</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce024:	<span style="color:#ff0;font-weight:bold">000000e7</span>          	jalr	zero <span style="color:#007f7f"># 0 &lt;mapped-0x3fcd6000&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce028:	<span style="color:#ff0;font-weight:bold">0</span>a000613          	li	a2,<span style="color:#ff0;font-weight:bold">160</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce02c:	<span style="color:#ff0;font-weight:bold">4581</span>                	li	a1,<span style="color:#ff0;font-weight:bold">0</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce02e:	<span style="color:#ff0;font-weight:bold">0808</span>                	addi	a0,sp,<span style="color:#ff0;font-weight:bold">16</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce030:	ffc32097          	auipc	ra,<span style="color:#ff0;font-weight:bold">0xffc32</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce034:	<span style="color:#ff0;font-weight:bold">324080e7</span>          	jalr	<span style="color:#ff0;font-weight:bold">804</span>(ra) <span style="color:#007f7f"># 40000354 &lt;memset&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce038:	<span style="color:#ff0;font-weight:bold">0808</span>                	addi	a0,sp,<span style="color:#ff0;font-weight:bold">16</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce03a:	<span style="color:#ff0;font-weight:bold">076030</span>ef          	jal	ra,<span style="color:#ff0;font-weight:bold">403</span>d10b0 &lt;bootloader_utility_load_partition_table&gt;
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce03e:	e10d                	bnez	a0,<span style="color:#ff0;font-weight:bold">403</span>ce060 &lt;call_start_cpu0+<span style="color:#ff0;font-weight:bold">0x60</span>&gt;
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce040:	<span style="color:#ff0;font-weight:bold">5</span>be020ef          	jal	ra,<span style="color:#ff0;font-weight:bold">403</span>d05fe &lt;esp_log_early_timestamp&gt;
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce044:	<span style="color:#ff0;font-weight:bold">85</span>aa                	mv	a1,a0
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce046:	<span style="color:#ff0;font-weight:bold">3</span>fcd6637          	lui	a2,<span style="color:#ff0;font-weight:bold">0x3fcd6</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce04a:	<span style="color:#ff0;font-weight:bold">3</span>fcd6537          	lui	a0,<span style="color:#ff0;font-weight:bold">0x3fcd6</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce04e:	<span style="color:#ff0;font-weight:bold">14</span>c60613          	addi	a2,a2,<span style="color:#ff0;font-weight:bold">332</span> <span style="color:#007f7f"># 3fcd614c &lt;_data_end+0x48&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce052:	<span style="color:#ff0;font-weight:bold">15450513</span>          	addi	a0,a0,<span style="color:#ff0;font-weight:bold">340</span> <span style="color:#007f7f"># 3fcd6154 &lt;_data_end+0x50&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce056:	ffc32097          	auipc	ra,<span style="color:#ff0;font-weight:bold">0xffc32</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce05a:	fea080e7          	jalr	-<span style="color:#ff0;font-weight:bold">22</span>(ra) <span style="color:#007f7f"># 40000040 &lt;esp_rom_printf&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce05e:	bf65                	j	<span style="color:#ff0;font-weight:bold">403</span>ce016 &lt;call_start_cpu0+<span style="color:#ff0;font-weight:bold">0x16</span>&gt;
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce060:	<span style="color:#ff0;font-weight:bold">0808</span>                	addi	a0,sp,<span style="color:#ff0;font-weight:bold">16</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce062:	<span style="color:#ff0;font-weight:bold">27</span>c030ef          	jal	ra,<span style="color:#ff0;font-weight:bold">403</span>d12de &lt;bootloader_utility_get_selected_boot_partition&gt;
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce066:	f9d00793          	li	a5,-<span style="color:#ff0;font-weight:bold">99</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce06a:	c62a                	sw	a0,<span style="color:#ff0;font-weight:bold">12</span>(sp)
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce06c:	faf505e3          	beq	a0,a5,<span style="color:#ff0;font-weight:bold">403</span>ce016 &lt;call_start_cpu0+<span style="color:#ff0;font-weight:bold">0x16</span>&gt;
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce070:	<span style="color:#ff0;font-weight:bold">4501</span>                	li	a0,<span style="color:#ff0;font-weight:bold">0</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce072:	<span style="color:#ff0;font-weight:bold">2029</span>                	jal	<span style="color:#ff0;font-weight:bold">403</span>ce07c &lt;bootloader_common_get_reset_reason&gt;
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce074:	<span style="color:#ff0;font-weight:bold">45</span>b2                	lw	a1,<span style="color:#ff0;font-weight:bold">12</span>(sp)
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce076:	<span style="color:#ff0;font-weight:bold">0808</span>                	addi	a0,sp,<span style="color:#ff0;font-weight:bold">16</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff0;font-weight:bold">403</span>ce078:	<span style="color:#ff0;font-weight:bold">400030</span>ef          	jal	ra,<span style="color:#ff0;font-weight:bold">403</span>d1478 &lt;bootloader_utility_load_boot_image&gt;
 </span></span></code></pre></div><p>The application it loads lives at <code>build/zephyr/zephyr.elf</code>. We can see the
 assembly dump of our <code>main()</code> function in the <code>.flash.text</code> section.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ ~/.local/zephyr-sdk-0.16.0/riscv64-zephyr-elf/bin/riscv64-zephyr-elf-objdump -D -j .flash.text build/zephyr/zephyr.elf | head -20
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ ~/.local/zephyr-sdk-0.16.0/riscv64-zephyr-elf/bin/riscv64-zephyr-elf-objdump -D -j .flash.text build/zephyr/zephyr.elf | head -20
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>build/zephyr/zephyr.elf:     file format elf32-littleriscv
 </span></span><span style="display:flex;"><span>
@@ -743,7 +785,7 @@ assembly dump of our <code>main()</code> function in the <code>.flash.text</code
 </span></span></code></pre></div><p>Lastly, we can find our partition table at
 <code>build/esp-idf/build/partitions_singleapp.bin</code>, which looks very similar to the
 one we saw when using <code>esp-idf</code> directly.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ hexdump build/esp-idf/build/partitions_singleapp.bin 
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ hexdump build/esp-idf/build/partitions_singleapp.bin 
 </span></span><span style="display:flex;"><span>0000000 50aa 0201 9000 0000 6000 0000 766e 0073
 </span></span><span style="display:flex;"><span>0000010 0000 0000 0000 0000 0000 0000 0000 0000
 </span></span><span style="display:flex;"><span>0000020 50aa 0101 f000 0000 1000 0000 6870 5f79
@@ -758,28 +800,28 @@ one we saw when using <code>esp-idf</code> directly.</p>
 </span></span></code></pre></div><h2 id="flashing-and-running">
   Flashing and Running
   <a class="heading-link" href="#flashing-and-running">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>With our three binaries constructed, all that is left to do is flashing and
-running. One thing we skipped in the getting started guide was setting up <a href="https://wiki.debian.org/udev">udev
+running. One thing we skipped in the getting started guide was setting up <a href="https://wiki.debian.org/udev"  class="external-link" target="_blank" rel="noopener">udev
 rules</a> that allow us to access the board. The
-Zephyr SDK bundles rules from <a href="https://openocd.org/">OpenOCD</a>, but we need to
+Zephyr SDK bundles rules from <a href="https://openocd.org/"  class="external-link" target="_blank" rel="noopener">OpenOCD</a>, but we need to
 ensure that it includes a rule that gives us access to the USB-to-UART bridge
 that lives on the ESP32-C3-DevKitC-02 board. We can use <code>lsusb</code> to determine the
 vendor and product ID for the bridge.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ lsusb | grep UART
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ lsusb | grep UART
 </span></span><span style="display:flex;"><span>Bus 002 Device 009: ID 10c4:ea60 Silicon Labs CP210x UART Bridge
 </span></span></code></pre></div><p>The bundled rules can be found in the
 <code>sysroots/x86_64-pokysdk-linux/usr/share/openocd/contrib/60-openocd.rules</code> file.
 There is not a matching entry for the <code>10c4</code> vendor ID and <code>ea60</code> product ID,
 but we can add one in the following format.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span># Silicon Labs USB-UART bridge
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span># Silicon Labs USB-UART bridge
 </span></span><span style="display:flex;"><span>ATTRS{idVendor}==&#34;10c4&#34;, ATTRS{idProduct}==&#34;ea60&#34;, MODE=&#34;660&#34;, GROUP=&#34;plugdev&#34;, TAG+=&#34;uaccess&#34;
 </span></span></code></pre></div><p>After doing so, we can copy these rules into the <code>/etc/udev/rules.d/</code> directory,
 then reload the rules.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ sudo cp ~/.local/zephyr-sdk-0.16.0/sysroots/x86_64-pokysdk-linux/usr/share/openocd/contrib/60-openocd.rules /etc/udev/rules.d/
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript3" data-lang="gdscript3"><span style="display:flex;"><span>$ sudo cp ~/.local/zephyr-sdk-<span style="color:#ff0;font-weight:bold">0.16</span>.<span style="color:#ff0;font-weight:bold">0</span>/sysroots/x86_64-pokysdk-linux/usr/share/openocd/contrib/<span style="color:#ff0;font-weight:bold">60</span>-openocd.rules /etc/udev/rules.d/
 </span></span><span style="display:flex;"><span>$ sudo udevadm control --reload
 </span></span></code></pre></div><p>Now we are ready to run <code>west flash</code>. This time we&rsquo;ll supply the <code>-v</code> flag to
 instruct <code>west</code> to emit verbose output, which will allow us to see exactly how
@@ -789,39 +831,39 @@ it is wrapping our Espressif tools.</p>
 <code>west</code>. Ensure that your <code>ZEPHYR_BASE</code> is still set to the proper path to use
 it.</p>
 </blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ west -v flash
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript3" data-lang="gdscript3"><span style="display:flex;"><span>$ west -v flash
 </span></span><span style="display:flex;"><span>-- west flash: rebuilding
-</span></span><span style="display:flex;"><span>cmake version 3.22.1 is OK; minimum version is 3.13.1
+</span></span><span style="display:flex;"><span>cmake version <span style="color:#ff0;font-weight:bold">3.22</span>.<span style="color:#ff0;font-weight:bold">1</span> is OK; minimum version is <span style="color:#ff0;font-weight:bold">3.13</span>.<span style="color:#ff0;font-weight:bold">1</span>
 </span></span><span style="display:flex;"><span>Running CMake: /usr/bin/cmake --build /home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build
-</span></span><span style="display:flex;"><span>ninja: no work to do.
+</span></span><span style="display:flex;"><span>ninja: no work to <span style="color:#fff;font-weight:bold">do</span>.
 </span></span><span style="display:flex;"><span>-- west flash: using runner esp32
-</span></span><span style="display:flex;"><span>-- runners.esp32: Flashing esp32 chip on None (921600bps)
-</span></span><span style="display:flex;"><span>runners.esp32: /usr/bin/python3 /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.3.0/modules/hal/espressif/components/esptool_py/esptool/esptool.py --chip auto --baud 921600 --before default_reset --after hard_reset write_flash -u --flash_mode dio --flash_freq 40m --flash_size detect 0x0 /home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/esp-idf/build/bootloader/bootloader.bin 0x8000 /home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/esp-idf/build/partitions_singleapp.bin 0x10000 /home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/zephyr/zephyr.bin
-</span></span><span style="display:flex;"><span>esptool.py v3.3
-</span></span><span style="display:flex;"><span>Found 1 serial ports
+</span></span><span style="display:flex;"><span>-- runners.esp32: Flashing esp32 chip on None (<span style="color:#ff0;font-weight:bold">921600</span>bps)
+</span></span><span style="display:flex;"><span>runners.esp32: /usr/bin/python3 /home/hasheddan/code/github.com/zephyrproject/workspaces/v3.<span style="color:#ff0;font-weight:bold">3.0</span>/modules/hal/espressif/components/esptool_py/esptool/esptool.py --chip auto --baud <span style="color:#ff0;font-weight:bold">921600</span> --before default_reset --after hard_reset write_flash -u --flash_mode dio --flash_freq <span style="color:#ff0;font-weight:bold">40</span>m --flash_size detect <span style="color:#ff0;font-weight:bold">0x0</span> /home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/esp-idf/build/bootloader/bootloader.bin <span style="color:#ff0;font-weight:bold">0x8000</span> /home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/esp-idf/build/partitions_singleapp.bin <span style="color:#ff0;font-weight:bold">0x10000</span> /home/hasheddan/code/github.com/hasheddan/zephyr-freestanding/build/zephyr/zephyr.bin
+</span></span><span style="display:flex;"><span>esptool.py v3.<span style="color:#ff0;font-weight:bold">3</span>
+</span></span><span style="display:flex;"><span>Found <span style="color:#ff0;font-weight:bold">1</span> serial ports
 </span></span><span style="display:flex;"><span>Serial port /dev/ttyUSB0
 </span></span><span style="display:flex;"><span>Connecting....
 </span></span><span style="display:flex;"><span>Detecting chip type... ESP32-C3
-</span></span><span style="display:flex;"><span>Chip is ESP32-C3 (revision 3)
+</span></span><span style="display:flex;"><span>Chip is ESP32-C3 (revision <span style="color:#ff0;font-weight:bold">3</span>)
 </span></span><span style="display:flex;"><span>Features: Wi-Fi
-</span></span><span style="display:flex;"><span>Crystal is 40MHz
-</span></span><span style="display:flex;"><span>MAC: 58:cf:79:16:7d:a0
+</span></span><span style="display:flex;"><span>Crystal is <span style="color:#ff0;font-weight:bold">40</span>MHz
+</span></span><span style="display:flex;"><span>MAC: <span style="color:#ff0;font-weight:bold">58</span>:cf:<span style="color:#ff0;font-weight:bold">79</span>:<span style="color:#ff0;font-weight:bold">16</span>:<span style="color:#ff0;font-weight:bold">7</span>d:a0
 </span></span><span style="display:flex;"><span>Uploading stub...
 </span></span><span style="display:flex;"><span>Running stub...
 </span></span><span style="display:flex;"><span>Stub running...
-</span></span><span style="display:flex;"><span>Changing baud rate to 921600
+</span></span><span style="display:flex;"><span>Changing baud rate to <span style="color:#ff0;font-weight:bold">921600</span>
 </span></span><span style="display:flex;"><span>Changed.
 </span></span><span style="display:flex;"><span>Configuring flash size...
-</span></span><span style="display:flex;"><span>Auto-detected Flash size: 4MB
-</span></span><span style="display:flex;"><span>Flash will be erased from 0x00000000 to 0x00004fff...
-</span></span><span style="display:flex;"><span>Flash will be erased from 0x00008000 to 0x00008fff...
-</span></span><span style="display:flex;"><span>Flash will be erased from 0x00010000 to 0x00034fff...
-</span></span><span style="display:flex;"><span>Flash params set to 0x0220
-</span></span><span style="display:flex;"><span>Wrote 32768 bytes at 0x00000000 in 0.5 seconds (556.5 kbit/s)...
+</span></span><span style="display:flex;"><span>Auto-detected Flash size: <span style="color:#ff0;font-weight:bold">4</span>MB
+</span></span><span style="display:flex;"><span>Flash will be erased from <span style="color:#ff0;font-weight:bold">0x00000000</span> to <span style="color:#ff0;font-weight:bold">0x00004fff</span>...
+</span></span><span style="display:flex;"><span>Flash will be erased from <span style="color:#ff0;font-weight:bold">0x00008000</span> to <span style="color:#ff0;font-weight:bold">0x00008fff</span>...
+</span></span><span style="display:flex;"><span>Flash will be erased from <span style="color:#ff0;font-weight:bold">0x00010000</span> to <span style="color:#ff0;font-weight:bold">0x00034fff</span>...
+</span></span><span style="display:flex;"><span>Flash params set to <span style="color:#ff0;font-weight:bold">0x0220</span>
+</span></span><span style="display:flex;"><span>Wrote <span style="color:#ff0;font-weight:bold">32768</span> bytes at <span style="color:#ff0;font-weight:bold">0x00000000</span> in <span style="color:#ff0;font-weight:bold">0.5</span> seconds (<span style="color:#ff0;font-weight:bold">556.5</span> kbit/s)...
 </span></span><span style="display:flex;"><span>Hash of data verified.
-</span></span><span style="display:flex;"><span>Wrote 16384 bytes at 0x00008000 in 0.3 seconds (497.4 kbit/s)...
+</span></span><span style="display:flex;"><span>Wrote <span style="color:#ff0;font-weight:bold">16384</span> bytes at <span style="color:#ff0;font-weight:bold">0x00008000</span> in <span style="color:#ff0;font-weight:bold">0.3</span> seconds (<span style="color:#ff0;font-weight:bold">497.4</span> kbit/s)...
 </span></span><span style="display:flex;"><span>Hash of data verified.
-</span></span><span style="display:flex;"><span>Wrote 163840 bytes at 0x00010000 in 2.2 seconds (589.2 kbit/s)...
+</span></span><span style="display:flex;"><span>Wrote <span style="color:#ff0;font-weight:bold">163840</span> bytes at <span style="color:#ff0;font-weight:bold">0x00010000</span> in <span style="color:#ff0;font-weight:bold">2.2</span> seconds (<span style="color:#ff0;font-weight:bold">589.2</span> kbit/s)...
 </span></span><span style="display:flex;"><span>Hash of data verified.
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>Leaving...
@@ -830,50 +872,50 @@ it.</p>
 binaries to flash in the same locations we did when building with <code>esp-idf</code>. We
 can use the <code>west espressif monitor</code> command to reset the board and stream the
 output, or we can connect with <code>minicom</code> and use the RST button.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>$ minicom -D /dev/ttyUSB0
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-gdscript3" data-lang="gdscript3"><span style="display:flex;"><span>$ minicom -D /dev/ttyUSB0
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>ESP-ROM:esp32c3-api1-20210207
-</span></span><span style="display:flex;"><span>Build:Feb  7 2021
-</span></span><span style="display:flex;"><span>rst:0x1 (POWERON),boot:0xc (SPI_FAST_FLASH_BOOT)
-</span></span><span style="display:flex;"><span>SPIWP:0xee
-</span></span><span style="display:flex;"><span>mode:DIO, clock div:2
-</span></span><span style="display:flex;"><span>load:0x3fcd6100,len:0x15e0
-</span></span><span style="display:flex;"><span>load:0x403ce000,len:0x920
-</span></span><span style="display:flex;"><span>load:0x403d0000,len:0x2c4c
-</span></span><span style="display:flex;"><span>SHA-256 comparison failed:
+</span></span><span style="display:flex;"><span>ESP-ROM:esp32c3-api1-<span style="color:#ff0;font-weight:bold">20210207</span>
+</span></span><span style="display:flex;"><span>Build:Feb  <span style="color:#ff0;font-weight:bold">7</span> <span style="color:#ff0;font-weight:bold">2021</span>
+</span></span><span style="display:flex;"><span>rst:<span style="color:#ff0;font-weight:bold">0x1</span> (POWERON),boot:<span style="color:#ff0;font-weight:bold">0xc</span> (SPI_FAST_FLASH_BOOT)
+</span></span><span style="display:flex;"><span>SPIWP:<span style="color:#ff0;font-weight:bold">0xee</span>
+</span></span><span style="display:flex;"><span>mode:DIO, clock div:<span style="color:#ff0;font-weight:bold">2</span>
+</span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">load</span>:<span style="color:#ff0;font-weight:bold">0x3fcd6100</span>,len:<span style="color:#ff0;font-weight:bold">0x15e0</span>
+</span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">load</span>:<span style="color:#ff0;font-weight:bold">0x403ce000</span>,len:<span style="color:#ff0;font-weight:bold">0x920</span>
+</span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">load</span>:<span style="color:#ff0;font-weight:bold">0x403d0000</span>,len:<span style="color:#ff0;font-weight:bold">0x2c4c</span>
+</span></span><span style="display:flex;"><span>SHA-<span style="color:#ff0;font-weight:bold">256</span> comparison failed:
 </span></span><span style="display:flex;"><span>Calculated: b77f73687acc559bca77cc4a4bea5409988930863749b80f171cc4a0501ff313
-</span></span><span style="display:flex;"><span>Expected: 318a48640313d299386e53a1953994f766ddfffed726be1320e4e027aa578799
+</span></span><span style="display:flex;"><span>Expected: <span style="color:#ff0;font-weight:bold">318</span>a48640313d299386e53a1953994f766ddfffed726be1320e4e027aa578799
 </span></span><span style="display:flex;"><span>Attempting to boot anyway...
-</span></span><span style="display:flex;"><span>entry 0x403ce000
-</span></span><span style="display:flex;"><span>I (49) boot: ESP-IDF 73e7af1 2nd stage bootloader
-</span></span><span style="display:flex;"><span>I (49) boot: compile time 22:29:26
-</span></span><span style="display:flex;"><span>I (49) boot: chip revision: 3
-</span></span><span style="display:flex;"><span>I (51) boot.esp32c3: SPI Speed      : 40MHz
-</span></span><span style="display:flex;"><span>I (56) boot.esp32c3: SPI Mode       : DIO
-</span></span><span style="display:flex;"><span>I (60) boot.esp32c3: SPI Flash Size : 4MB
-</span></span><span style="display:flex;"><span>I (65) boot: Enabling RNG early entropy source...
-</span></span><span style="display:flex;"><span>I (70) boot: Partition Table:
-</span></span><span style="display:flex;"><span>I (74) boot: ## Label            Usage          Type ST Offset   Length
-</span></span><span style="display:flex;"><span>I (81) boot:  0 nvs              WiFi data        01 02 00009000 00006000
-</span></span><span style="display:flex;"><span>I (89) boot:  1 phy_init         RF data          01 01 0000f000 00001000
-</span></span><span style="display:flex;"><span>I (96) boot:  2 factory          factory app      00 00 00010000 00100000
-</span></span><span style="display:flex;"><span>I (104) boot: End of partition table
-</span></span><span style="display:flex;"><span>I (108) esp_image: segment 0: paddr=00010020 vaddr=00000020 size=0001ch (    28) 
-</span></span><span style="display:flex;"><span>I (116) esp_image: segment 1: paddr=00010044 vaddr=3fc85020 size=000b8h (   184) load
-</span></span><span style="display:flex;"><span>I (125) esp_image: segment 2: paddr=00010104 vaddr=3fc850d8 size=0023ch (   572) load
-</span></span><span style="display:flex;"><span>I (133) esp_image: segment 3: paddr=00010348 vaddr=40380000 size=02c68h ( 11368) load
-</span></span><span style="display:flex;"><span>I (145) esp_image: segment 4: paddr=00012fb8 vaddr=00000000 size=0d080h ( 53376) 
-</span></span><span style="display:flex;"><span>I (162) esp_image: segment 5: paddr=00020040 vaddr=3c000040 size=007d8h (  2008) map
-</span></span><span style="display:flex;"><span>I (162) esp_image: segment 6: paddr=00020820 vaddr=00000000 size=0f7f8h ( 63480) 
-</span></span><span style="display:flex;"><span>I (181) esp_image: segment 7: paddr=00030020 vaddr=42010020 size=04670h ( 18032) map
-</span></span><span style="display:flex;"><span>I (186) boot: Loaded app from partition at offset 0x10000
-</span></span><span style="display:flex;"><span>I (186) boot: Disabling RNG early entropy source...
-</span></span><span style="display:flex;"><span>�*** Booting Zephyr OS build 07c6af3b8c35 ***
+</span></span><span style="display:flex;"><span>entry <span style="color:#ff0;font-weight:bold">0x403ce000</span>
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">49</span>) boot: ESP-IDF <span style="color:#ff0;font-weight:bold">73e7</span>af1 <span style="color:#ff0;font-weight:bold">2</span>nd stage bootloader
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">49</span>) boot: compile time <span style="color:#ff0;font-weight:bold">22</span>:<span style="color:#ff0;font-weight:bold">29</span>:<span style="color:#ff0;font-weight:bold">26</span>
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">49</span>) boot: chip revision: <span style="color:#ff0;font-weight:bold">3</span>
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">51</span>) boot.esp32c3: SPI Speed      : <span style="color:#ff0;font-weight:bold">40</span>MHz
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">56</span>) boot.esp32c3: SPI Mode       : DIO
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">60</span>) boot.esp32c3: SPI Flash Size : <span style="color:#ff0;font-weight:bold">4</span>MB
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">65</span>) boot: Enabling RNG early entropy source...
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">70</span>) boot: Partition Table:
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">74</span>) boot: <span style="color:#007f7f">## Label            Usage          Type ST Offset   Length</span>
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">81</span>) boot:  <span style="color:#ff0;font-weight:bold">0</span> nvs              WiFi data        <span style="color:#ff0;font-weight:bold">01</span> <span style="color:#ff0;font-weight:bold">02</span> <span style="color:#ff0;font-weight:bold">00009000</span> <span style="color:#ff0;font-weight:bold">00006000</span>
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">89</span>) boot:  <span style="color:#ff0;font-weight:bold">1</span> phy_init         RF data          <span style="color:#ff0;font-weight:bold">01</span> <span style="color:#ff0;font-weight:bold">01</span> <span style="color:#ff0;font-weight:bold">0000</span>f000 <span style="color:#ff0;font-weight:bold">00001000</span>
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">96</span>) boot:  <span style="color:#ff0;font-weight:bold">2</span> factory          factory app      <span style="color:#ff0;font-weight:bold">00</span> <span style="color:#ff0;font-weight:bold">00</span> <span style="color:#ff0;font-weight:bold">00010000</span> <span style="color:#ff0;font-weight:bold">00100000</span>
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">104</span>) boot: End of partition table
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">108</span>) esp_image: segment <span style="color:#ff0;font-weight:bold">0</span>: paddr=<span style="color:#ff0;font-weight:bold">00010020</span> vaddr=<span style="color:#ff0;font-weight:bold">00000020</span> size=<span style="color:#ff0;font-weight:bold">0001</span>ch (    <span style="color:#ff0;font-weight:bold">28</span>) 
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">116</span>) esp_image: segment <span style="color:#ff0;font-weight:bold">1</span>: paddr=<span style="color:#ff0;font-weight:bold">00010044</span> vaddr=<span style="color:#ff0;font-weight:bold">3</span>fc85020 size=<span style="color:#ff0;font-weight:bold">000</span>b8h (   <span style="color:#ff0;font-weight:bold">184</span>) <span style="color:#fff;font-weight:bold">load</span>
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">125</span>) esp_image: segment <span style="color:#ff0;font-weight:bold">2</span>: paddr=<span style="color:#ff0;font-weight:bold">00010104</span> vaddr=<span style="color:#ff0;font-weight:bold">3</span>fc850d8 size=<span style="color:#ff0;font-weight:bold">0023</span>ch (   <span style="color:#ff0;font-weight:bold">572</span>) <span style="color:#fff;font-weight:bold">load</span>
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">133</span>) esp_image: segment <span style="color:#ff0;font-weight:bold">3</span>: paddr=<span style="color:#ff0;font-weight:bold">00010348</span> vaddr=<span style="color:#ff0;font-weight:bold">40380000</span> size=<span style="color:#ff0;font-weight:bold">02</span>c68h ( <span style="color:#ff0;font-weight:bold">11368</span>) <span style="color:#fff;font-weight:bold">load</span>
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">145</span>) esp_image: segment <span style="color:#ff0;font-weight:bold">4</span>: paddr=<span style="color:#ff0;font-weight:bold">00012</span>fb8 vaddr=<span style="color:#ff0;font-weight:bold">00000000</span> size=<span style="color:#ff0;font-weight:bold">0</span>d080h ( <span style="color:#ff0;font-weight:bold">53376</span>) 
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">162</span>) esp_image: segment <span style="color:#ff0;font-weight:bold">5</span>: paddr=<span style="color:#ff0;font-weight:bold">00020040</span> vaddr=<span style="color:#ff0;font-weight:bold">3</span>c000040 size=<span style="color:#ff0;font-weight:bold">007</span>d8h (  <span style="color:#ff0;font-weight:bold">2008</span>) map
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">162</span>) esp_image: segment <span style="color:#ff0;font-weight:bold">6</span>: paddr=<span style="color:#ff0;font-weight:bold">00020820</span> vaddr=<span style="color:#ff0;font-weight:bold">00000000</span> size=<span style="color:#ff0;font-weight:bold">0</span>f7f8h ( <span style="color:#ff0;font-weight:bold">63480</span>) 
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">181</span>) esp_image: segment <span style="color:#ff0;font-weight:bold">7</span>: paddr=<span style="color:#ff0;font-weight:bold">00030020</span> vaddr=<span style="color:#ff0;font-weight:bold">42010020</span> size=<span style="color:#ff0;font-weight:bold">04670</span>h ( <span style="color:#ff0;font-weight:bold">18032</span>) map
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">186</span>) boot: Loaded app from partition at offset <span style="color:#ff0;font-weight:bold">0x10000</span>
+</span></span><span style="display:flex;"><span>I (<span style="color:#ff0;font-weight:bold">186</span>) boot: Disabling RNG early entropy source...
+</span></span><span style="display:flex;"><span><span style="color:#f00">�</span>*** Booting Zephyr OS build <span style="color:#ff0;font-weight:bold">07</span>c6af3b8c35 ***
 </span></span><span style="display:flex;"><span>Hello, RISC-V Bytes!
 </span></span></code></pre></div><h2 id="concluding-thoughts">
   Concluding Thoughts
   <a class="heading-link" href="#concluding-thoughts">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -886,8 +928,8 @@ future RISC-V Bytes post.</p>
 interested in learning more about RISC-V and low-level software in general. If I
 can do a better job of reaching that goal, or you have any questions or
 comments, please feel free to send me a message
-<a href="https://twitter.com/hasheddan">@hasheddan</a> on Twitter or
-<a href="https://types.pl/web/@hasheddan">@hasheddan@types.pl</a> on Mastodon!</p>
+<a href="https://twitter.com/hasheddan"  class="external-link" target="_blank" rel="noopener">@hasheddan</a> on Twitter or
+<a href="https://types.pl/web/@hasheddan"  class="external-link" target="_blank" rel="noopener">@hasheddan@types.pl</a> on Mastodon!</p>
 
       </div>
 
@@ -896,6 +938,10 @@ comments, please feel free to send me a message
         
 
 
+        
+        
+        
+        
         
         
         
@@ -915,7 +961,7 @@ comments, please feel free to send me a message
      Daniel Mangum 
     ·
     
-    Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>
@@ -926,24 +972,34 @@ comments, please feel free to send me a message
 
   
   
-  <script src="https://danielmangum.com/js/coder.min.27afce394fb6284f521b3fbc9f6a8326342333c3092267f3944d770489876fed.js" integrity="sha256-J6/OOU&#43;2KE9SGz&#43;8n2qDJjQjM8MJImfzlE13BImHb&#43;0="></script>
+  <script src="https://danielmangum.com/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
   
 
   
 
   
-<script type="application/javascript">
-var doNotTrack = false;
-if (!doNotTrack) {
-	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-	ga('create', 'UA-116820283-1', 'auto');
-	
-	ga('send', 'pageview');
-}
-</script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 

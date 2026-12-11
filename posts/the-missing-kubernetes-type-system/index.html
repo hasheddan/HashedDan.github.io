@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>
+
+<head>
+  <title>
   The Missing Kubernetes Type System · Daniel Mangum
 </title>
-    <meta charset="utf-8">
+  <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 
@@ -12,21 +13,45 @@
 
 
 <meta name="author" content="Daniel Mangum">
-<meta name="description" content="Sometimes I hear folks in the Crossplane community ask if they can just use Helm instead of opting into our package manager. The technical answer to this question is &ldquo;yes&rdquo;, but it typically represents a misinterpretation of what Crossplane is providing in a Kubernetes cluster. That being said, I completely understand why someone would ask this question, and quite frankly, I think the confusion is our fault. In Crossplane and across the Kubernetes community we lean in heavily to the idea that everything is &ldquo;just an object&rdquo;.">
+<meta name="description" content="Sometimes I hear folks in the Crossplane community ask
+if they can just use Helm instead of opting into our
+package manager. The
+technical answer to this question is &ldquo;yes&rdquo;, but it typically represents a
+misinterpretation of what Crossplane is providing in a
+Kubernetes cluster. That being said, I completely
+understand why someone would ask this question, and quite frankly, I think the
+confusion is our fault. In Crossplane and across the Kubernetes community we
+lean in heavily to the idea that everything is &ldquo;just an object&rdquo;. While this is
+true in some respects, it has led us to providing a weak separation between
+operations that are defining the cluster and those that are consuming the
+cluster. Unsurprisingly, this is not the first time in the history of computing
+that a system has skewed towards flexibility. In fact, the basic task of
+programming a computer has slowly migrated from extremely flexible assembly
+instructions, to languages with high levels of abstraction and constraints.
+While low-level access to a machine is still necessary in some cases, the vast
+majority of code that is written today is better off interfacing with the
+hardware through a level of abstraction that offers protection, whether via a
+runtime or the compiler. These abstractions are presented in the form of a type
+system.">
 <meta name="keywords" content="blog,developer,personal">
 
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png"/>
 
-<meta name="twitter:title" content="The Missing Kubernetes Type System"/>
-<meta name="twitter:description" content="Sometimes I hear folks in the Crossplane community ask if they can just use Helm instead of opting into our package manager. The technical answer to this question is &ldquo;yes&rdquo;, but it typically represents a misinterpretation of what Crossplane is providing in a Kubernetes cluster. That being said, I completely understand why someone would ask this question, and quite frankly, I think the confusion is our fault. In Crossplane and across the Kubernetes community we lean in heavily to the idea that everything is &ldquo;just an object&rdquo;."/>
 
-<meta property="og:title" content="The Missing Kubernetes Type System" />
-<meta property="og:description" content="Sometimes I hear folks in the Crossplane community ask if they can just use Helm instead of opting into our package manager. The technical answer to this question is &ldquo;yes&rdquo;, but it typically represents a misinterpretation of what Crossplane is providing in a Kubernetes cluster. That being said, I completely understand why someone would ask this question, and quite frankly, I think the confusion is our fault. In Crossplane and across the Kubernetes community we lean in heavily to the idea that everything is &ldquo;just an object&rdquo;." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://danielmangum.com/posts/the-missing-kubernetes-type-system/" /><meta property="og:image" content="https://danielmangum.com/images/twitter-card.png"/><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2022-02-07T00:10:34-06:00" />
-<meta property="article:modified_time" content="2022-02-07T00:10:34-06:00" />
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png">
+	<meta name="twitter:title" content="The Missing Kubernetes Type System">
+	<meta name="twitter:description" content="Sometimes I hear folks in the Crossplane community ask if they can just use Helm instead of opting into our package manager. The technical answer to this question is “yes”, but it typically represents a misinterpretation of what Crossplane is providing in a Kubernetes cluster. That being said, I completely understand why someone would ask this question, and quite frankly, I think the confusion is our fault. In Crossplane and across the Kubernetes community we lean in heavily to the idea that everything is “just an object”. While this is true in some respects, it has led us to providing a weak separation between operations that are defining the cluster and those that are consuming the cluster. Unsurprisingly, this is not the first time in the history of computing that a system has skewed towards flexibility. In fact, the basic task of programming a computer has slowly migrated from extremely flexible assembly instructions, to languages with high levels of abstraction and constraints. While low-level access to a machine is still necessary in some cases, the vast majority of code that is written today is better off interfacing with the hardware through a level of abstraction that offers protection, whether via a runtime or the compiler. These abstractions are presented in the form of a type system.">
+
+<meta property="og:url" content="https://danielmangum.com/posts/the-missing-kubernetes-type-system/">
+	<meta property="og:site_name" content="Daniel Mangum">
+	<meta property="og:title" content="The Missing Kubernetes Type System">
+	<meta property="og:description" content="Sometimes I hear folks in the Crossplane community ask if they can just use Helm instead of opting into our package manager. The technical answer to this question is “yes”, but it typically represents a misinterpretation of what Crossplane is providing in a Kubernetes cluster. That being said, I completely understand why someone would ask this question, and quite frankly, I think the confusion is our fault. In Crossplane and across the Kubernetes community we lean in heavily to the idea that everything is “just an object”. While this is true in some respects, it has led us to providing a weak separation between operations that are defining the cluster and those that are consuming the cluster. Unsurprisingly, this is not the first time in the history of computing that a system has skewed towards flexibility. In fact, the basic task of programming a computer has slowly migrated from extremely flexible assembly instructions, to languages with high levels of abstraction and constraints. While low-level access to a machine is still necessary in some cases, the vast majority of code that is written today is better off interfacing with the hardware through a level of abstraction that offers protection, whether via a runtime or the compiler. These abstractions are presented in the form of a type system.">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2022-02-07T00:10:34-06:00">
+		<meta property="article:modified_time" content="2022-02-07T00:10:34-06:00">
+		<meta property="og:image" content="https://danielmangum.com/images/twitter-card.png">
 
 
 
@@ -34,12 +59,14 @@
 <link rel="canonical" href="https://danielmangum.com/posts/the-missing-kubernetes-type-system/">
 
 
-<link rel="preload" href="https://danielmangum.com/fonts/forkawesome-webfont.woff2?v=1.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.36f76aaf39a14ecf5c3a3c6250dcaf06c238b3d8365d17d646f95cb1874e852b.css" integrity="sha256-NvdqrzmhTs9cOjxiUNyvBsI4s9g2XRfWRvlcsYdOhSs=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.99567d92fecf5fea9cb7334988cf143f47317b7af46c0b00d9d2f887406436ff.css" integrity="sha256-mVZ9kv7PX&#43;qctzNJiM8UP0cxe3r0bAsA2dL4h0BkNv8=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -49,7 +76,7 @@
   
     
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.216e36d3eaf6f4cdfd67dc1200c49a8169e6478102977b3e9ac51a064c57054c.css" integrity="sha256-IW420&#43;r29M39Z9wSAMSagWnmR4ECl3s&#43;msUaBkxXBUw=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.18009bfd4d743e18b114540e52f4779776386464bc365c00d3717af96f8936b2.css" integrity="sha256-GACb/U10PhixFFQOUvR3l3Y4ZGS8NlwA03F6&#43;W&#43;JNrI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -57,13 +84,14 @@
  
   
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.7eb906735c986306997653e3c0f049b4c53e1ab1f240f25728f2c1c67d31cd61.css" integrity="sha256-frkGc1yYYwaZdlPjwPBJtMU&#43;GrHyQPJXKPLBxn0xzWE=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.0a323dfbe34c80271fad4482c4dfdc3cf4cfba74fb483668b41b610b2319f58a.css" integrity="sha256-CjI9&#43;&#43;NMgCcfrUSCxN/cPPTPunT7SDZotBthCyMZ9Yo=" crossorigin="anonymous" media="screen" />
   
 
 
 
 
 
+<link rel="icon" type="image/svg+xml" href="https://danielmangum.com/images/favicon.svg" sizes="any">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-16x16.png" sizes="16x16">
 
@@ -76,13 +104,12 @@
 
 
 
-<meta name="generator" content="Hugo 0.111.3">
 
 
 
 
 
-  </head>
+</head>
 
 
 
@@ -93,7 +120,7 @@
   
 <div class="float-container">
     <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
     </a>
 </div>
 
@@ -101,31 +128,50 @@
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
+    
     <a class="navigation-title" href="https://danielmangum.com/">
       Daniel Mangum
     </a>
     
+    
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa fa-bars fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
       <ul class="navigation-list">
         
+        
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/categories/risc-v-bytes/">[RISC-V Bytes]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/categories/risc-v-bytes/">
+                [RISC-V Bytes]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/risc-v-tips/">[RISC-V Tips]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/risc-v-tips/">
+                [RISC-V Tips]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/posts/">[Blog]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/posts/">
+                [Blog]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/about/">[About]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/about/">
+                [About]
+	            </a>
             </li>
           
         
@@ -151,13 +197,13 @@
         <div class="post-meta">
           <div class="date">
             <span class="posted-on">
-              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2022-02-07T00:10:34-06:00">
                 February 7, 2022
               </time>
             </span>
             <span class="reading-time">
-              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
               14-minute read
             </span>
           </div>
@@ -167,14 +213,17 @@
         </div>
       </header>
 
+      
+
+
       <div class="post-content">
         
-        <p>Sometimes I hear folks in the <a href="https://crossplane.io/">Crossplane</a> community ask
-if they can just use <a href="https://helm.sh/">Helm</a> instead of opting into <a href="https://crossplane.io/docs/v1.6/concepts/packages.html">our
+        <p>Sometimes I hear folks in the <a href="https://crossplane.io/"  class="external-link" target="_blank" rel="noopener">Crossplane</a> community ask
+if they can just use <a href="https://helm.sh/"  class="external-link" target="_blank" rel="noopener">Helm</a> instead of opting into <a href="https://crossplane.io/docs/v1.6/concepts/packages.html"  class="external-link" target="_blank" rel="noopener">our
 package manager</a>. The
 technical answer to this question is &ldquo;yes&rdquo;, but it typically represents a
 misinterpretation of what Crossplane is providing in a
-<a href="https://kubernetes.io/">Kubernetes</a> cluster. That being said, I completely
+<a href="https://kubernetes.io/"  class="external-link" target="_blank" rel="noopener">Kubernetes</a> cluster. That being said, I completely
 understand why someone would ask this question, and quite frankly, I think the
 confusion is our fault. In Crossplane and across the Kubernetes community we
 lean in heavily to the idea that everything is &ldquo;just an object&rdquo;. While this is
@@ -192,7 +241,7 @@ system.</p>
 <h2 id="what-is-a-type-system">
   What is a Type System?
   <a class="heading-link" href="#what-is-a-type-system">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -208,10 +257,10 @@ be <em>primitive types</em>, which represent simple numeric and logical values, 
 an <code>integer</code> or <code>boolean</code>, or <em>composite types</em>, which express logic at a higher
 level, such as an <code>array</code>. Many languages also support <strong>user-defined</strong> types,
 which offer a way to <em>define your own types</em> using the built-in types. For
-example, <a href="https://go.dev/">Go</a> allows you to create your own primitive types
+example, <a href="https://go.dev/"  class="external-link" target="_blank" rel="noopener">Go</a> allows you to create your own primitive types
 that add custom functionality, such as attaching methods to an <code>int</code>, as well as
 your own composite types by defining members and methods on a <code>struct</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-go" data-lang="go"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-go" data-lang="go"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">type</span> CoolInteger <span style="color:#fff;font-weight:bold">int</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">func</span> (c CoolInteger) Print(w io.Writer) {
@@ -230,7 +279,7 @@ built-in types to be able to safely express higher-level concepts. Almost all
 is one that is defined by its <em>behavior</em> rather than its <em>implementation</em>. Once
 again, a built-in type, such as an <code>interface</code>, allows us to define these for
 ourselves.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-go" data-lang="go"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-go" data-lang="go"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">type</span> CoolAbstractType <span style="color:#fff;font-weight:bold">interface</span> {
 </span></span><span style="display:flex;"><span>	This()
 </span></span><span style="display:flex;"><span>	Is() <span style="color:#fff;font-weight:bold">error</span>
@@ -249,7 +298,7 @@ activities.</p>
 <h3 id="a-note-on-safety">
   A Note on Safety
   <a class="heading-link" href="#a-note-on-safety">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
@@ -257,7 +306,7 @@ activities.</p>
 higher-level logic. The degree of safety we get from a language is highly
 dependant on the type system. Safety guarantees are propagated from built-in
 types to the user-defined types constructed on top of them. For instance, a
-language like <a href="https://www.rust-lang.org/">Rust</a> (ignoring <code>unsafe</code> code for a
+language like <a href="https://www.rust-lang.org/"  class="external-link" target="_blank" rel="noopener">Rust</a> (ignoring <code>unsafe</code> code for a
 moment) does not allow for simultaneous mutable ownership of the same data,
 while a language like C gives the programmer unfettered access to the machine&rsquo;s
 resources. The machine is offering the same capabilities to both of these
@@ -281,35 +330,35 @@ what Rust programmers are collectively saying is: &ldquo;let&rsquo;s shrink the 
 unsafe operations we need to do down to the bare necessities, standardize them
 in a single system, and test that system rigorously&rdquo;. <strong>If we have confidence in
 the correctness of that small system, arbitrarily large systems can be built on
-top of it</strong>. This is the same premise behind hardware <a href="https://danielmangum.com/posts/risc-v-bytes-privilege-levels/">privilege
+top of it</strong>. This is the same premise behind hardware <a href="https://danielmangum.com/posts/risc-v-bytes-privilege-levels/"  class="external-link" target="_blank" rel="noopener">privilege
 levels</a> and the
 operating systems that utilize them.</p>
 <h2 id="the-kubernetes-type-system">
   The Kubernetes Type System
   <a class="heading-link" href="#the-kubernetes-type-system">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>Kubernetes allows you to add new types (<code>kind</code> in Kubernetes parlance) by
-<a href="https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/">creating a <code>CustomResourceDefinition</code>
+<a href="https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/"  class="external-link" target="_blank" rel="noopener">creating a <code>CustomResourceDefinition</code>
 (CRD)</a>.
 When we add a new CRD to a Kubernetes cluster, we may, at first glance, view the
 operation as analogous to adding a new user-defined type. We are using a
 built-in primitive to define something that we can then create instances of.
 From this perspective, it makes sense why we might use the same tool, whether it
-be Helm, <a href="https://kustomize.io/">Kustomize</a>, or plain old <code>kubectl apply</code>, to
+be Helm, <a href="https://kustomize.io/"  class="external-link" target="_blank" rel="noopener">Kustomize</a>, or plain old <code>kubectl apply</code>, to
 manage our type definitions and instances. If we are drawing a comparison to
 programs we write, we are defining our <code>struct</code> and creating instances of it in
 the same place.</p>
 <p>However, when we define a new type in Kubernetes, we typically also want to add
 some associated behavior. This takes the form of a
-<a href="https://kubernetes.io/docs/concepts/architecture/controller/">controller</a>,
+<a href="https://kubernetes.io/docs/concepts/architecture/controller/"  class="external-link" target="_blank" rel="noopener">controller</a>,
 which essentially performs some computation in response to the creation, update,
 or deletion of instances of the type defined by our CRD. Kubernetes itself
 places no limits on this computation, and while there are
-<a href="https://github.com/kubernetes-sigs/controller-runtime">many</a>
-<a href="https://github.com/crossplane/crossplane-runtime">frameworks</a> for writing
+<a href="https://github.com/kubernetes-sigs/controller-runtime"  class="external-link" target="_blank" rel="noopener">many</a>
+<a href="https://github.com/crossplane/crossplane-runtime"  class="external-link" target="_blank" rel="noopener">frameworks</a> for writing
 idiomatic controllers, there is no check to say &ldquo;you probably don&rsquo;t want to do
 that&rdquo;. If Kubernetes is the machine we are programming, writing controllers is
 like writing C.</p>
@@ -317,7 +366,7 @@ like writing C.</p>
 your controllers are performing non-critical tasks, this might not be too scary
 for you. Odds are this is not the case though, as Kubernetes has grown far
 beyond a container orchestration platform, even to the point that projects like
-<a href="https://github.com/kcp-dev/kcp">kcp</a> (among others) are working to make it easy
+<a href="https://github.com/kcp-dev/kcp"  class="external-link" target="_blank" rel="noopener">kcp</a> (among others) are working to make it easy
 to use Kubernetes without many of the built-in APIs. And this gets to crux of
 the issue: <strong>we view adding CRDs and controllers to a cluster as adding
 <em>user-defined types</em>, when in reality it is much more akin to adding <em>built-in
@@ -346,7 +395,7 @@ types.</p>
 <p>So is the answer for an organization to only use vendor-backed or reputable open
 source controllers to extend Kubernetes? I don&rsquo;t think that is a realistic
 scenario. Organizations are complex and if they want to go &ldquo;all in&rdquo; on the
-Kubernetes API, which is <a href="https://twitter.com/d_feldman/status/1489755902861324288?s=20&amp;t=Hc1_JAemEyXQviQKneIsZQ">quickly becoming a POSIX-like
+Kubernetes API, which is <a href="https://twitter.com/d_feldman/status/1489755902861324288?s=20&amp;t=Hc1_JAemEyXQviQKneIsZQ"  class="external-link" target="_blank" rel="noopener">quickly becoming a POSIX-like
 interface</a>
 (i.e. ubiquitous), they are going to eventually find themselves needing to add
 some custom functionality. What may be surprising to some organizations is that,
@@ -357,13 +406,13 @@ great.</p>
 <h2 id="do-namespaces-address-this">
   Do Namespaces Address This?
   <a class="heading-link" href="#do-namespaces-address-this">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
-<p><a href="https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/">Namespaces</a>
+<p><a href="https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/"  class="external-link" target="_blank" rel="noopener">Namespaces</a>
 are primarily used in Kubernetes for categorization and isolation via
-<a href="https://kubernetes.io/docs/reference/access-authn-authz/rbac/">role-based access control
+<a href="https://kubernetes.io/docs/reference/access-authn-authz/rbac/"  class="external-link" target="_blank" rel="noopener">role-based access control
 (RBAC)</a>. Many
 types are namespace-scoped (e.g. <code>Pod</code>, <code>Service</code>, <code>Deployment</code>), meaning that
 their instances must be associated with a single namespace, while others are
@@ -372,7 +421,7 @@ cluster-scoped (e.g. <code>CustomResourceDefinition</code>, <code>ClusterRole</c
 about today, but the &ldquo;big bag of objects&rdquo; diagram in the preceding section is
 bound to make someone upset, and it is worth distinguishing what namespaces give
 us vs. what a type system gives us. Fortunately, most programming languages are
-<a href="https://en.wikipedia.org/wiki/Namespace#In_programming_languages">namespaced as
+<a href="https://en.wikipedia.org/wiki/Namespace#In_programming_languages"  class="external-link" target="_blank" rel="noopener">namespaced as
 well</a>, and
 this gives us a nice parallel. Namespaces are a wonderful way of grouping types
 and preventing library consumers from accessing things they shouldn&rsquo;t (e.g. by
@@ -392,13 +441,13 @@ building it for us.</p>
 <h2 id="a-model-for-user-defined-types">
   A Model for User-Defined Types
   <a class="heading-link" href="#a-model-for-user-defined-types">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>If you ask anyone who is moderately familiar with Crossplane what its value
 proposition is they won&rsquo;t miss a beat: provisioning cloud infrastructure using
-the Kubernetes API. We even say so <a href="https://crossplane.io/">on the front page</a>.
+the Kubernetes API. We even say so <a href="https://crossplane.io/"  class="external-link" target="_blank" rel="noopener">on the front page</a>.
 However, if you dig a bit deeper, you&rsquo;ll find that all of the components of the
 core system actually have nothing to do with cloud infrastructure specifically.
 The Crossplane community often talks about building &ldquo;control planes&rdquo;, which can
@@ -406,17 +455,17 @@ be thought of as Kubernetes clusters plus additional APIs. <strong>Your control 
 is your distributed systems programming language, Crossplane is your compiler</strong>.</p>
 <p>How does this work? Since I started this post talking about Crossplane packages,
 let&rsquo;s begin there. Crossplane offers two types of packages:
-<a href="https://crossplane.io/docs/v1.6/concepts/packages.html#provider-packages">Providers</a>
+<a href="https://crossplane.io/docs/v1.6/concepts/packages.html#provider-packages"  class="external-link" target="_blank" rel="noopener">Providers</a>
 and
-<a href="https://crossplane.io/docs/v1.6/concepts/packages.html#configuration-packages">Configurations</a>.
+<a href="https://crossplane.io/docs/v1.6/concepts/packages.html#configuration-packages"  class="external-link" target="_blank" rel="noopener">Configurations</a>.
 These map quite nicely to our <em>built-in types</em> and <em>user-defined types</em>.
-Providers are just CRDs and their controllers packaged up into an <a href="https://github.com/opencontainers/image-spec">OCI
+Providers are just CRDs and their controllers packaged up into an <a href="https://github.com/opencontainers/image-spec"  class="external-link" target="_blank" rel="noopener">OCI
 image</a>. They look like other
 Kubernetes add-ons you see in the wild, with the difference being that they are
 installed via the Crossplane package manager, which provides additional
 guarantees, such as preventing multiple Providers from acting on the same types.</p>
 <blockquote>
-<p>Exclusive ownership of mutable data? That sounds like <a href="https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#ownership-rules">something we talked
+<p>Exclusive ownership of mutable data? That sounds like <a href="https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#ownership-rules"  class="external-link" target="_blank" rel="noopener">something we talked
 about
 earlier</a>!</p>
 </blockquote>
@@ -426,18 +475,18 @@ and energy to making behavior correct build these (more on this in a bit), which
 allows everyone else to build on top of them safely.</p>
 <p>Configurations supply <em>user-defined</em> types. This works through a Crossplane
 feature called
-<a href="https://crossplane.io/docs/v1.6/reference/composition.html">composition</a>, which
+<a href="https://crossplane.io/docs/v1.6/reference/composition.html"  class="external-link" target="_blank" rel="noopener">composition</a>, which
 is controlled by the <code>CompositeResourceDefinition</code> (XRD) (though very closely
 related, this is not the same thing as a CRD) and <code>Composition</code> types. XRDs are
 how we define <em>abstract types</em>, while <code>Composition</code>s are how we define
 <em>composite types</em>. Just like the parallel concepts in programming languages,
 there can be many <code>Composition</code>s that satisfy the interface defined by a given
 XRD, bringing
-<a href="https://en.wikipedia.org/wiki/Polymorphism_(computer_science)">polymorphism</a> to
+<a href="https://en.wikipedia.org/wiki/Polymorphism_%28computer_science%29"  class="external-link" target="_blank" rel="noopener">polymorphism</a> to
 your control plane APIs. A single <code>Composition</code> is selected at &ldquo;run time&rdquo; (i.e.
 when a user creates an instance of the type defined by an XRD) based on
 attributes of the environment, essentially employing the same techniques as
-<a href="https://en.wikipedia.org/wiki/Dynamic_dispatch">dynamic dispatch</a>. A
+<a href="https://en.wikipedia.org/wiki/Dynamic_dispatch"  class="external-link" target="_blank" rel="noopener">dynamic dispatch</a>. A
 <code>Composition</code> embeds one or more resources that Crossplane&rsquo;s composition engine
 renders based on the specification of the <code>Composition</code> and the values passed in
 the instance of the type defined by the XRD. The embedded resources may be
@@ -460,19 +509,19 @@ server), which exist at the same level as Providers.</p>
 </blockquote>
 <p>A programming language&rsquo;s type system gives you a way to safely define your
 program. In Kubernetes, your program is an application packaged up into
-something like a Helm chart or a <a href="https://carvel.dev/">Carvel</a> package.
+something like a Helm chart or a <a href="https://carvel.dev/"  class="external-link" target="_blank" rel="noopener">Carvel</a> package.
 Crossplane gives you a way to build the type system that governs it.</p>
 <blockquote>
 <p>If you want to learn more about how all of these mechanisms work under the
 hood, I wrote about packages
-<a href="https://danielmangum.com/posts/infrastructure-in-your-software-packages/">here</a>
+<a href="https://danielmangum.com/posts/infrastructure-in-your-software-packages/"  class="external-link" target="_blank" rel="noopener">here</a>
 and composition
-<a href="https://danielmangum.com/posts/crossplane-infrastructure-llvm/">here</a>.</p>
+<a href="https://danielmangum.com/posts/crossplane-infrastructure-llvm/"  class="external-link" target="_blank" rel="noopener">here</a>.</p>
 </blockquote>
 <h3 id="flexibility-in-the-compiler">
   Flexibility in the Compiler
   <a class="heading-link" href="#flexibility-in-the-compiler">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
@@ -482,7 +531,7 @@ dedication to a set of values, while still providing escape hatches for
 exceptional use-cases (e.g. <code>unsafe</code> blocks in Rust). Sometimes I am a little
 brash, but I&rsquo;m not brash enough to sit here and say that Crossplane has
 implemented the one true mechanism for defining types in Kubernetes. Though I
-called Crossplane a compiler, it&rsquo;s more like a compiler framework (see <a href="https://danielmangum.com/posts/crossplane-infrastructure-llvm/">Is
+called Crossplane a compiler, it&rsquo;s more like a compiler framework (see <a href="https://danielmangum.com/posts/crossplane-infrastructure-llvm/"  class="external-link" target="_blank" rel="noopener">Is
 Crossplane the Infrastructure
 LLVM?</a>).</p>
 <blockquote>
@@ -492,7 +541,7 @@ could be &ldquo;type system manager&rdquo;.</p>
 <p>We know at this point that CRDs and controllers (i.e. Providers) are
 terrifyingly flexible, so we are mostly unconstrained with our <em>built-in types</em>.
 Fortunately, composition (i.e. the engine that turns instances of <em>user-defined
-types</em> into a set of <em>built-in types</em>) will also <a href="https://github.com/crossplane/crossplane/issues/2524">soon be
+types</em> into a set of <em>built-in types</em>) will also <a href="https://github.com/crossplane/crossplane/issues/2524"  class="external-link" target="_blank" rel="noopener">soon be
 pluggable</a>. This means
 that the way you define relationships between your abstract types and your
 composite types can be expanded to cover additional use-cases. The point is that
@@ -502,7 +551,7 @@ using <em>some</em> type system</strong>.</p>
 <h2 id="who-writes-the-controllers">
   Who Writes the Controllers?
   <a class="heading-link" href="#who-writes-the-controllers">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -512,8 +561,8 @@ has the time and resources to invest in writing them well, creating that smaller
 bit of trusted unsafe code that allows us to safely build arbitrarily large
 abstractions on top. Today this looks like subject matter experts in various
 fields. For instance, the folks working on
-<a href="https://cert-manager.io/">cert-manager</a> know a lot about managing TLS
-certificates and the folks working on <a href="https://knative.dev/docs/">Knative</a> know
+<a href="https://cert-manager.io/"  class="external-link" target="_blank" rel="noopener">cert-manager</a> know a lot about managing TLS
+certificates and the folks working on <a href="https://knative.dev/docs/"  class="external-link" target="_blank" rel="noopener">Knative</a> know
 a lot about serverless compute. In the Crossplane community, we do a lot of work
 on writing CRDs and controllers (Providers) for cloud providers, and well,
 really any APIs folks want to access via Kubernetes. Along the way we put effort
@@ -533,7 +582,7 @@ users have this power, I want my implementation to be the best.</strong></p>
 <h2 id="final-thoughts">
   Final Thoughts
   <a class="heading-link" href="#final-thoughts">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -556,6 +605,10 @@ us.</p>
         
         
         
+        
+        
+        
+        
       </footer>
     </article>
 
@@ -572,7 +625,7 @@ us.</p>
      Daniel Mangum 
     ·
     
-    Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>
@@ -583,24 +636,34 @@ us.</p>
 
   
   
-  <script src="https://danielmangum.com/js/coder.min.27afce394fb6284f521b3fbc9f6a8326342333c3092267f3944d770489876fed.js" integrity="sha256-J6/OOU&#43;2KE9SGz&#43;8n2qDJjQjM8MJImfzlE13BImHb&#43;0="></script>
+  <script src="https://danielmangum.com/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
   
 
   
 
   
-<script type="application/javascript">
-var doNotTrack = false;
-if (!doNotTrack) {
-	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-	ga('create', 'UA-116820283-1', 'auto');
-	
-	ga('send', 'pageview');
-}
-</script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 

@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>
+
+<head>
+  <title>
   RISC-V Bytes: Introduction to Instruction Formats · Daniel Mangum
 </title>
-    <meta charset="utf-8">
+  <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 
@@ -12,24 +13,38 @@
 
 
 <meta name="author" content="Daniel Mangum">
-<meta name="description" content="This is part of a series on the blog where we explore RISC-V by breaking down real programs and explaining how they work. You can view all posts in this series on the RISC-V Bytes page.
-So far in this series, we have been looking at the assembly generated when compiling relatively simple programs. At this point, we have seen instructions that perform a wide variety of operations. Let&rsquo;s take another look at our minimal example from the Passing on the Stack post:">
+<meta name="description" content="
+This is part of a series on the blog where we explore
+RISC-V by breaking down real programs and explaining how
+they work. You can view all posts in this series on the RISC-V Bytes
+page.
+
+So far in this series, we have been looking at the assembly generated when
+compiling relatively simple programs. At this point, we have seen instructions
+that perform a wide variety of operations. Let&rsquo;s take another look at our
+minimal example from the Passing on the Stack
+post:">
 <meta name="keywords" content="blog,developer,personal">
 
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png"/>
 
-<meta name="twitter:title" content="RISC-V Bytes: Introduction to Instruction Formats"/>
-<meta name="twitter:description" content="This is part of a series on the blog where we explore RISC-V by breaking down real programs and explaining how they work. You can view all posts in this series on the RISC-V Bytes page.
-So far in this series, we have been looking at the assembly generated when compiling relatively simple programs. At this point, we have seen instructions that perform a wide variety of operations. Let&rsquo;s take another look at our minimal example from the Passing on the Stack post:"/>
 
-<meta property="og:title" content="RISC-V Bytes: Introduction to Instruction Formats" />
-<meta property="og:description" content="This is part of a series on the blog where we explore RISC-V by breaking down real programs and explaining how they work. You can view all posts in this series on the RISC-V Bytes page.
-So far in this series, we have been looking at the assembly generated when compiling relatively simple programs. At this point, we have seen instructions that perform a wide variety of operations. Let&rsquo;s take another look at our minimal example from the Passing on the Stack post:" />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://danielmangum.com/posts/risc-v-bytes-intro-instruction-formats/" /><meta property="og:image" content="https://danielmangum.com/images/twitter-card.png"/><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2021-07-12T00:10:34-06:00" />
-<meta property="article:modified_time" content="2021-07-12T00:10:34-06:00" />
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png">
+	<meta name="twitter:title" content="RISC-V Bytes: Introduction to Instruction Formats">
+	<meta name="twitter:description" content="This is part of a series on the blog where we explore RISC-V by breaking down real programs and explaining how they work. You can view all posts in this series on the RISC-V Bytes page.
+So far in this series, we have been looking at the assembly generated when compiling relatively simple programs. At this point, we have seen instructions that perform a wide variety of operations. Let’s take another look at our minimal example from the Passing on the Stack post:">
+
+<meta property="og:url" content="https://danielmangum.com/posts/risc-v-bytes-intro-instruction-formats/">
+	<meta property="og:site_name" content="Daniel Mangum">
+	<meta property="og:title" content="RISC-V Bytes: Introduction to Instruction Formats">
+	<meta property="og:description" content="This is part of a series on the blog where we explore RISC-V by breaking down real programs and explaining how they work. You can view all posts in this series on the RISC-V Bytes page.
+So far in this series, we have been looking at the assembly generated when compiling relatively simple programs. At this point, we have seen instructions that perform a wide variety of operations. Let’s take another look at our minimal example from the Passing on the Stack post:">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2021-07-12T00:10:34-06:00">
+		<meta property="article:modified_time" content="2021-07-12T00:10:34-06:00">
+		<meta property="og:image" content="https://danielmangum.com/images/twitter-card.png">
 
 
 
@@ -37,12 +52,14 @@ So far in this series, we have been looking at the assembly generated when compi
 <link rel="canonical" href="https://danielmangum.com/posts/risc-v-bytes-intro-instruction-formats/">
 
 
-<link rel="preload" href="https://danielmangum.com/fonts/forkawesome-webfont.woff2?v=1.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.36f76aaf39a14ecf5c3a3c6250dcaf06c238b3d8365d17d646f95cb1874e852b.css" integrity="sha256-NvdqrzmhTs9cOjxiUNyvBsI4s9g2XRfWRvlcsYdOhSs=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.99567d92fecf5fea9cb7334988cf143f47317b7af46c0b00d9d2f887406436ff.css" integrity="sha256-mVZ9kv7PX&#43;qctzNJiM8UP0cxe3r0bAsA2dL4h0BkNv8=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -52,7 +69,7 @@ So far in this series, we have been looking at the assembly generated when compi
   
     
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.216e36d3eaf6f4cdfd67dc1200c49a8169e6478102977b3e9ac51a064c57054c.css" integrity="sha256-IW420&#43;r29M39Z9wSAMSagWnmR4ECl3s&#43;msUaBkxXBUw=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.18009bfd4d743e18b114540e52f4779776386464bc365c00d3717af96f8936b2.css" integrity="sha256-GACb/U10PhixFFQOUvR3l3Y4ZGS8NlwA03F6&#43;W&#43;JNrI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -60,13 +77,14 @@ So far in this series, we have been looking at the assembly generated when compi
  
   
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.7eb906735c986306997653e3c0f049b4c53e1ab1f240f25728f2c1c67d31cd61.css" integrity="sha256-frkGc1yYYwaZdlPjwPBJtMU&#43;GrHyQPJXKPLBxn0xzWE=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.0a323dfbe34c80271fad4482c4dfdc3cf4cfba74fb483668b41b610b2319f58a.css" integrity="sha256-CjI9&#43;&#43;NMgCcfrUSCxN/cPPTPunT7SDZotBthCyMZ9Yo=" crossorigin="anonymous" media="screen" />
   
 
 
 
 
 
+<link rel="icon" type="image/svg+xml" href="https://danielmangum.com/images/favicon.svg" sizes="any">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-16x16.png" sizes="16x16">
 
@@ -79,13 +97,12 @@ So far in this series, we have been looking at the assembly generated when compi
 
 
 
-<meta name="generator" content="Hugo 0.111.3">
 
 
 
 
 
-  </head>
+</head>
 
 
 
@@ -96,7 +113,7 @@ So far in this series, we have been looking at the assembly generated when compi
   
 <div class="float-container">
     <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
     </a>
 </div>
 
@@ -104,31 +121,50 @@ So far in this series, we have been looking at the assembly generated when compi
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
+    
     <a class="navigation-title" href="https://danielmangum.com/">
       Daniel Mangum
     </a>
     
+    
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa fa-bars fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
       <ul class="navigation-list">
         
+        
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/categories/risc-v-bytes/">[RISC-V Bytes]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/categories/risc-v-bytes/">
+                [RISC-V Bytes]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/risc-v-tips/">[RISC-V Tips]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/risc-v-tips/">
+                [RISC-V Tips]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/posts/">[Blog]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/posts/">
+                [Blog]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/about/">[About]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/about/">
+                [About]
+	            </a>
             </li>
           
         
@@ -154,42 +190,45 @@ So far in this series, we have been looking at the assembly generated when compi
         <div class="post-meta">
           <div class="date">
             <span class="posted-on">
-              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2021-07-12T00:10:34-06:00">
                 July 12, 2021
               </time>
             </span>
             <span class="reading-time">
-              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
               24-minute read
             </span>
           </div>
           
           <div class="categories">
-  <i class="fa fa-folder" aria-hidden="true"></i>
-    <a href="https://danielmangum.com/categories/risc-v-bytes/">RISC-V Bytes</a></div>
+  <i class="fa-solid fa-folder" aria-hidden="true"></i>
+    <a href="https://danielmangum.com/categories/risc-v-bytes/">RISC-v Bytes</a></div>
 
           
         </div>
       </header>
 
+      
+
+
       <div class="post-content">
         
         <blockquote>
 <p>This is part of a series on the blog where we explore
-<a href="https://riscv.org/">RISC-V</a> by breaking down real programs and explaining how
-they work. You can view all posts in this series on the <a href="https://danielmangum.com/categories/risc-v-bytes">RISC-V Bytes
+<a href="https://riscv.org/"  class="external-link" target="_blank" rel="noopener">RISC-V</a> by breaking down real programs and explaining how
+they work. You can view all posts in this series on the <a href="https://danielmangum.com/categories/risc-v-bytes"  class="external-link" target="_blank" rel="noopener">RISC-V Bytes
 page</a>.</p>
 </blockquote>
 <p>So far in this series, we have been looking at the assembly generated when
 compiling relatively simple programs. At this point, we have seen instructions
 that perform a wide variety of operations. Let&rsquo;s take another look at our
-minimal example from the <a href="https://danielmangum.com/posts/risc-v-bytes-passing-on-the-stack/">Passing on the Stack
+minimal example from the <a href="https://danielmangum.com/posts/risc-v-bytes-passing-on-the-stack/"  class="external-link" target="_blank" rel="noopener">Passing on the Stack
 post</a>:</p>
 <p><code>minimal.c</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#0f0;font-weight:bold">#include</span> <span style="color:#0f0;font-weight:bold">&lt;stdio.h&gt;</span><span style="color:#0f0;font-weight:bold">
-</span></span></span><span style="display:flex;"><span><span style="color:#0f0;font-weight:bold"></span>
+</span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">int</span> sum(<span style="color:#fff;font-weight:bold">int</span> one, <span style="color:#fff;font-weight:bold">int</span> two) {
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">return</span> one + two;
 </span></span><span style="display:flex;"><span>}
@@ -209,7 +248,7 @@ a future post we will explore how compression improves code size and why it
 makes our generated assembly look different. You may already notice some
 changes in the output below!</p>
 </blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) disass main
 </span></span><span style="display:flex;"><span>Dump of assembler code for function main:
 </span></span><span style="display:flex;"><span>   0x00000000000100b0 &lt;+0&gt;:         addi        sp,sp,-16
@@ -231,14 +270,14 @@ changes in the output below!</p>
 </span></span><span style="display:flex;"><span>   0x00000000000101b8 &lt;+0&gt;:         addw        a0,a0,a1
 </span></span><span style="display:flex;"><span>   0x00000000000101bc &lt;+4&gt;:         ret
 </span></span><span style="display:flex;"><span>End of assembler dump.
-</span></span></code></pre></div><p><a href="https://godbolt.org/z/najsrcG74">View on Compiler Explorer</a></p>
+</span></span></code></pre></div><p><a href="https://godbolt.org/z/najsrcG74"  class="external-link" target="_blank" rel="noopener">View on Compiler Explorer</a></p>
 <p>In just this small example, we see multiple different types of instructions, and
 their operands do not all look the same. Let&rsquo;s take a look at a few of them:</p>
 <ul>
 <li><code>addi</code>: we are using this in three different places in <code>&lt;main&gt;</code> to add or
 subtract a value from one register and store it in another.</li>
 </ul>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>&lt;+0&gt;:      addi        sp,sp,-16         # increase size of the stack frame by subtracting 16 bytes from stack pointer
 </span></span><span style="display:flex;"><span>...
 </span></span><span style="display:flex;"><span>&lt;+28&gt;:     addi        a0,a0,-192        # add -192 (base 10) to the value currently in a0
@@ -246,10 +285,10 @@ subtract a value from one register and store it in another.</li>
 </span></span><span style="display:flex;"><span>&lt;+44&gt;:     addi        sp,sp,16          # move stack pointer back to its location when we began the procedure
 </span></span></code></pre></div><ul>
 <li><code>sd</code>: we are using this in <code>&lt;main&gt;</code> to store the
-<a href="https://danielmangum.com/posts/risc-v-bytes-caller-callee-registers/">caller-saved</a>
+<a href="https://danielmangum.com/posts/risc-v-bytes-caller-callee-registers/"  class="external-link" target="_blank" rel="noopener">caller-saved</a>
 return address (<code>ra</code>) to a memory location on the stack.</li>
 </ul>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>&lt;+12&gt;:    sd      ra,8(sp)
 </span></span></code></pre></div><ul>
 <li><code>lui</code>: we are using this in <code>&lt;main&gt;</code> to do . . . something?</li>
@@ -257,13 +296,13 @@ return address (<code>ra</code>) to a memory location on the stack.</li>
 <blockquote>
 <p>Don&rsquo;t worry, we are going to define &ldquo;something&rdquo; in a bit.</p>
 </blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>&lt;+14&gt;:    lui     a0,0x21
 </span></span></code></pre></div><ul>
 <li><code>addw</code>: we are using this in <code>&lt;sum&gt;</code> to add the values in <code>a0</code> and <code>a1</code> and
 store the result in <code>a0</code>.</li>
 </ul>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>&lt;+0&gt;:     addw    a0,a0,a1
 </span></span></code></pre></div><p>There are more instructions than these four, but you&rsquo;ll notice something
 interesting about this group: all of them take operands in a slightly different
@@ -282,7 +321,7 @@ tell the processor how to interpret the operands that we provide.</p>
 <h2 id="risc-v-instruction-format-overview">
   RISC-V Instruction Format Overview
   <a class="heading-link" href="#risc-v-instruction-format-overview">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -309,12 +348,12 @@ types of instructions that fall under the same format may seem unrelated, we
 will see later on that they frequently will be implemented using the same
 underlying operations in the Arithmetic Logic Unit (ALU).</p>
 <ul>
-<li><code>R</code>: register-register ALU instructions (<a href="https://danielmangum.com/posts/risc-v-bytes-intro-instruction-formats#r-format">jump to section</a>)</li>
-<li><code>I</code>: ALU immediate instructions, load instructions (<a href="https://danielmangum.com/posts/risc-v-bytes-intro-instruction-formats#i-format">jump to
+<li><code>R</code>: register-register ALU instructions (<a href="https://danielmangum.com/posts/risc-v-bytes-intro-instruction-formats#r-format" >jump to section</a>)</li>
+<li><code>I</code>: ALU immediate instructions, load instructions (<a href="https://danielmangum.com/posts/risc-v-bytes-intro-instruction-formats#i-format" >jump to
 section</a>)</li>
-<li><code>S</code> / <code>B</code>: store instructions, comparison and branch instructions (<a href="https://danielmangum.com/posts/risc-v-bytes-intro-instruction-formats#s-format">jump to
+<li><code>S</code> / <code>B</code>: store instructions, comparison and branch instructions (<a href="https://danielmangum.com/posts/risc-v-bytes-intro-instruction-formats#s-format" >jump to
 section</a>)</li>
-<li><code>U</code> / <code>J</code>: jump instructions, jump and link instructions (<a href="https://danielmangum.com/posts/risc-v-bytes-intro-instruction-formats#u-format">jump to
+<li><code>U</code> / <code>J</code>: jump instructions, jump and link instructions (<a href="https://danielmangum.com/posts/risc-v-bytes-intro-instruction-formats#u-format" >jump to
 section</a>)</li>
 </ul>
 <p>Each of the instructions we saw in our generated assembly adheres to one of
@@ -330,7 +369,7 @@ for different instruction types.</p>
 <h2 id="why-multiple-formats">
   Why Multiple Formats?
   <a class="heading-link" href="#why-multiple-formats">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -344,7 +383,7 @@ do.</p>
 <h4 id="a-metaphor-for-humans">
   A Metaphor for Humans
   <a class="heading-link" href="#a-metaphor-for-humans">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h4>
@@ -352,7 +391,7 @@ do.</p>
 <p>This brief section attempts to draw parallels to how two humans might
 communicate. If you are already familiar with how instructions are represented
 on a machine, or you just don&rsquo;t like metaphors (which, quite frankly,
-typically describes me), you may want to <a href="https://danielmangum.com/posts/risc-v-bytes-intro-instruction-formats#back-to-computers">skip ahead</a>.</p>
+typically describes me), you may want to <a href="https://danielmangum.com/posts/risc-v-bytes-intro-instruction-formats#back-to-computers" >skip ahead</a>.</p>
 </blockquote>
 <p>Imagine you were coordinating a time-sensitive event with a friend, but all
 communication had to happen via individual messages with length of 30
@@ -412,7 +451,7 @@ recipient, and two shorter modifiers.</p>
 <h4 id="back-to-computers">
   Back to Computers
   <a class="heading-link" href="#back-to-computers">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h4>
@@ -443,7 +482,7 @@ types of operations we want to perform.</p>
 <h2 id="r-format">
   R Format
   <a class="heading-link" href="#r-format">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -453,10 +492,10 @@ generally associate with a computer at the lowest level. Arithmetic operations,
 such as adding, subtracting, and bit shifting all fall into this category.</p>
 <p>We picked out <code>addw</code> as an instruction from our example that adheres to the <code>R</code>
 format. Let&rsquo;s take a look at the 4 bytes at that address in binary:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) x/4bt  0x101b8           
 </span></span><span style="display:flex;"><span>0x101b8 &lt;sum&gt;:      00111011    00000101    10110101    00000000
-</span></span></code></pre></div><p>RISC-V is a <a href="https://en.wikipedia.org/wiki/Endianness">little endian
+</span></span></code></pre></div><p>RISC-V is a <a href="https://en.wikipedia.org/wiki/Endianness"  class="external-link" target="_blank" rel="noopener">little endian
 architecture</a>, meaning that the least
 significant byte is stored at the smallest memory address. If we take the 4
 bytes at <code>0x101b8</code>, which is the location of our <code>addw</code> instruction, we can
@@ -477,28 +516,28 @@ exact instruction that should be executed. We will dive into exactly how the
 as an example of how the <code>opcode</code> and <code>funct</code> fields are used to specify an
 instruction, we can compare the three fields for <code>addw</code> and <code>subw</code>:</p>
 <table>
-<thead>
-<tr>
-<th style="text-align:center">Instruction</th>
-<th style="text-align:center">opcode</th>
-<th style="text-align:center">funct3</th>
-<th style="text-align:center">funct7</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:center"><code>addw</code></td>
-<td style="text-align:center"><code>0111011</code></td>
-<td style="text-align:center"><code>000</code></td>
-<td style="text-align:center"><code>0000000</code></td>
-</tr>
-<tr>
-<td style="text-align:center"><code>subw</code></td>
-<td style="text-align:center"><code>0111011</code></td>
-<td style="text-align:center"><code>000</code></td>
-<td style="text-align:center"><code>0100000</code></td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th style="text-align: center">Instruction</th>
+					<th style="text-align: center">opcode</th>
+					<th style="text-align: center">funct3</th>
+					<th style="text-align: center">funct7</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: center"><code>addw</code></td>
+					<td style="text-align: center"><code>0111011</code></td>
+					<td style="text-align: center"><code>000</code></td>
+					<td style="text-align: center"><code>0000000</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><code>subw</code></td>
+					<td style="text-align: center"><code>0111011</code></td>
+					<td style="text-align: center"><code>000</code></td>
+					<td style="text-align: center"><code>0100000</code></td>
+			</tr>
+	</tbody>
 </table>
 <p>As observed, the only difference is a single bit in the <code>funct7</code> field, but this
 is enough to inform the CPU of how to operate on <code>rs1</code>, <code>rs2</code>, and <code>rd</code>. This is
@@ -513,22 +552,22 @@ purpose registers (GPRs) from earlier posts, you&rsquo;ll recognize <code>a0</co
 mnemonic for the first &ldquo;argument register&rdquo;. A truncated version of the table is
 reproduced below as a refresher:</p>
 <table>
-<thead>
-<tr>
-<th>Name</th>
-<th>ABI Mnemonic</th>
-<th>Calling Convention</th>
-<th>Preserved across calls?</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>x10-x17</td>
-<td>a0-a7</td>
-<td>Argument registers</td>
-<td>No</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>ABI Mnemonic</th>
+					<th>Calling Convention</th>
+					<th>Preserved across calls?</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>x10-x17</td>
+					<td>a0-a7</td>
+					<td>Argument registers</td>
+					<td>No</td>
+			</tr>
+	</tbody>
 </table>
 <p>We can see that <code>a0</code> corresponds to GPR <code>x10</code>, and if we convert our <code>rs1</code> and
 <code>rd</code> values (<code>01010</code>) to decimal, we see the value is <code>10</code>!</p>
@@ -540,7 +579,7 @@ corresponding to <code>x11</code>.</p>
 <h2 id="i-format">
   I Format
   <a class="heading-link" href="#i-format">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -553,7 +592,7 @@ both of those here.</p>
 example was <code>addi</code> (&ldquo;add immediate&rdquo;). We&rsquo;ll examine the first instance of the
 instruction, which is used to increase the size of the stack by decrementing the
 stack pointer <code>sp</code>:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) x/4bt 0x100b0 
 </span></span><span style="display:flex;"><span>0x100b0 &lt;main&gt;: 00010011    00000001    00000001    11111111
 </span></span></code></pre></div><p>Rearranging the bits and fitting into the <code>I</code> format gives us the following:</p>
@@ -561,22 +600,22 @@ stack pointer <code>sp</code>:</p>
 <p><img src="../../static/risc_v_inst_intro_3.png" alt="addi I Format"></p>
 <p>Let&rsquo;s again look at a truncated table of RISC-V GPRs:</p>
 <table>
-<thead>
-<tr>
-<th>Name</th>
-<th>ABI Mnemonic</th>
-<th>Calling Convention</th>
-<th>Preserved across calls?</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>x2</td>
-<td>sp</td>
-<td>Stack pointer</td>
-<td>Yes</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>ABI Mnemonic</th>
+					<th>Calling Convention</th>
+					<th>Preserved across calls?</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>x2</td>
+					<td>sp</td>
+					<td>Stack pointer</td>
+					<td>Yes</td>
+			</tr>
+	</tbody>
 </table>
 <p>Unsurprisingly again, our <code>rd</code> and <code>rs1</code> fields are identical, both
 corresponding to the stack pointer register <code>sp</code> (<code>00010</code> is <code>2</code> in decimal,
@@ -585,14 +624,14 @@ strange though. Our instruction specified <code>addi sp,sp,-16</code>, but if we
 <code>111111110000</code> to decimal we get <code>4080</code>?</p>
 <p>We have demonstrated multiple times at this point how decimal numbers can be
 represented in binary, but what if we need to represent a negative number, as we
-do here? RISC-V, and almost every other modern machine, uses <a href="https://en.wikipedia.org/wiki/Two%27s_complement">Two&rsquo;s
+do here? RISC-V, and almost every other modern machine, uses <a href="https://en.wikipedia.org/wiki/Two%27s_complement"  class="external-link" target="_blank" rel="noopener">Two&rsquo;s
 Complement</a>. We will go into
 more depth in a future post about why Two&rsquo;s Complement is friendly to hardware
 designers, but for the purposes of this post, we can make the simple observation
 that any binary number with a <code>1</code> in the most significant bit position
 (<code>imm[11]</code> in this case), is negative, and its decimal value can be ascertained
 by inverting all bits, converting to decimal, and adding 1. Let&rsquo;s do that here:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span># Invert bits
 </span></span><span style="display:flex;"><span>111111110000 =&gt; 000000001111
 </span></span><span style="display:flex;"><span>
@@ -609,7 +648,7 @@ the <code>sp</code> register, and the result be stored in the <code>sp</code> re
 increasing the size of our downward growing stack.</p>
 <p>Before we move on to the next instruction format, let&rsquo;s look at another <code>I</code>
 format instruction from our example that looks fairly different than <code>addi</code>:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>0x00000000000100d4 &lt;+36&gt;:        ld          ra,8(sp)
 </span></span></code></pre></div><p>Here we are loading the contents of the memory location 8 bytes greater than the
 location stored in <code>sp</code> and storing it in the return address register (<code>ra</code>).
@@ -619,7 +658,7 @@ at the binary representation:</p>
 <p>The <code>d</code> in <code>ld</code> stands for &ldquo;doubleword&rdquo; which indicates the size of the data
 at the memory location is 64 bits.</p>
 </blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) x/4bt 0x100d4
 </span></span><span style="display:flex;"><span>0x100d4 &lt;main+36&gt;:  10000011    00110000    10000001    00000000
 </span></span></code></pre></div><p>Rearranged: <code>00000000 10000001 00110000 10000011</code></p>
@@ -637,7 +676,7 @@ indicate to the CPU how fields should be interpreted using our <code>opcode</cod
 <h2 id="s-format">
   S Format
   <a class="heading-link" href="#s-format">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -652,7 +691,7 @@ this strategy and the impact it has on complexity of the hardware design will
 become more apparent.</p>
 <p>Our chosen <code>S</code> format instruction is <code>sd</code> which is used to store a doubleword at
 a location in memory:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) x/4bt 0x100bc
 </span></span><span style="display:flex;"><span>0x100bc &lt;main+12&gt;:  00100011    00110100    00010001    00000000
 </span></span></code></pre></div><p>Rearranged: <code>00000000 00010001 00110100 00100011</code></p>
@@ -686,9 +725,9 @@ are also able to specify larger immediate values because we have 13 bits instead
 of just 12.</p>
 <p>Though we don&rsquo;t have any <code>B</code> format instructions in our example program, let&rsquo;s
 take a look at how we could decode a <code>blt</code> instruction if it existed:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>0x00000000000101b8 &lt;+0&gt;:    blt a1,a0,0x101c4 &lt;sum+12&gt;
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) x/4bt 0x101b8
 </span></span><span style="display:flex;"><span>0x101b8 &lt;sum&gt;:  01100011    11000110    10100101    00000000
 </span></span></code></pre></div><p>Rearranged: <code>00000000 10100101 11000110 01100011</code></p>
@@ -700,7 +739,7 @@ in the least significant bit (<code>imm[0]</code>):</p>
 <p><code>0000000001100</code></p>
 <blockquote>
 <p>In practice, immediate values are
-<a href="https://en.wikipedia.org/wiki/Sign_extension">sign-extended</a>, but we
+<a href="https://en.wikipedia.org/wiki/Sign_extension"  class="external-link" target="_blank" rel="noopener">sign-extended</a>, but we
 represent them without sign-extension in this post to more clearly show the
 mapping of bits in the instruction to bits in the immediate.</p>
 </blockquote>
@@ -710,7 +749,7 @@ current instruction memory address (<code>0x101b8</code>) and <code>0x101c4</cod
 <h2 id="u-format">
   U Format
   <a class="heading-link" href="#u-format">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -727,7 +766,7 @@ address space that could be accessed in a single jump is limited. For this
 reason, conditional branching is frequently used for small, local jumps.</p>
 <p>Before we go farther, let&rsquo;s break our <code>lui</code> instruction down into its <code>U</code> format
 layout:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) x/4bt 0x100c8
 </span></span><span style="display:flex;"><span>0x100c8 &lt;main+24&gt;:  00110111    00010101    00000010    00000000
 </span></span></code></pre></div><p>Rearranged: <code>00000000 00000010 00010101 00110111</code></p>
@@ -742,12 +781,12 @@ the lower bits of that constant using binary addition before using it to access
 that location in memory.</p>
 <p>In fact, in our example, <code>lui</code> is coupled with <code>addi</code> to build up the memory
 address of the format string that we pass to <code>printf</code>.</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>   0x00000000000100c8 &lt;+24&gt;:        lui         a0,0x21
 </span></span><span style="display:flex;"><span>   0x00000000000100cc &lt;+28&gt;:        addi        a0,a0,-192 # 0x20f40
 </span></span><span style="display:flex;"><span>   0x00000000000100d0 &lt;+32&gt;:        jal         ra,0x10418 &lt;printf&gt;
 </span></span></code></pre></div><p>Let&rsquo;s step through these instructions to observe what is happening:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) disass
 </span></span><span style="display:flex;"><span>Dump of assembler code for function main:
 </span></span><span style="display:flex;"><span>   0x00000000000100b0 &lt;+0&gt;: addi    sp,sp,-16
@@ -769,7 +808,7 @@ address of the format string that we pass to <code>printf</code>.</p>
 </span></span></code></pre></div><p>At the start, the content of <code>a0</code> is <code>3</code>, which is the result from our <code>sum</code>
 function. In binary this would look like: <code>00000000000000000000000000000011</code>.
 Now let&rsquo;s step into the <code>lui</code> instruction and examine the contents:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) si
 </span></span><span style="display:flex;"><span>0x00000000000100cc in main ()
 </span></span><span style="display:flex;"><span>(gdb) i r a0
@@ -779,7 +818,7 @@ with the immediate value&rsquo;s bits (<code>0x21</code>), and the lower 12 bits
 with <code>0</code>&rsquo;s. In binary, our immediate was <code>00000000000000100001</code>, and and adding
 12 <code>0</code>&rsquo;s to the end gives us <code>00000000000000100001000000000000</code> (or <code>0x2100</code>).
 Now let&rsquo;s step into the <code>addi</code> instruction:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) si
 </span></span><span style="display:flex;"><span>0x00000000000100d0 in main ()
 </span></span><span style="display:flex;"><span>(gdb) i r a0
@@ -787,7 +826,7 @@ Now let&rsquo;s step into the <code>addi</code> instruction:</p>
 </span></span></code></pre></div><p>We can tell from the changed decimal representation that we have added <code>-192</code> to
 <code>a0</code>, but visualizing the binary addition helps us understand how <code>lui</code> and
 <code>addi</code> are working together:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>  00000000000000100001000000000000 (contents of a0 = 135168)
 </span></span><span style="display:flex;"><span>+ 11111111111111111111111101000000 (sign-extended immediate = -192)
 </span></span><span style="display:flex;"><span>----------------------------------
@@ -795,7 +834,7 @@ Now let&rsquo;s step into the <code>addi</code> instruction:</p>
 </span></span></code></pre></div><p>Now we pass this value in our <code>a0</code> argument register to <code>printf</code>, which points
 to the address of the first character in our format string. We can examine the
 contents of the memory address to be certain:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) x/15bc 0x20f40
 </span></span><span style="display:flex;"><span>0x20f40:    84 &#39;T&#39;  104 &#39;h&#39; 101 &#39;e&#39; 32 &#39; &#39;  115 &#39;s&#39; 117 &#39;u&#39; 109 &#39;m&#39; 32 &#39; &#39;
 </span></span><span style="display:flex;"><span>0x20f48:    105 &#39;i&#39; 115 &#39;s&#39; 58 &#39;:&#39;  32 &#39; &#39;  37 &#39;%&#39;  100 &#39;d&#39; 10 &#39;\n&#39;
@@ -805,7 +844,7 @@ control flow instructions, which must use a memory address that is a multiple of
 2. In our example, <code>jal</code> (&ldquo;jump and link&rdquo;) is our only <code>J</code> format instruction,
 and is actually the only core instruction that uses the <code>J</code> format. Let&rsquo;s
 check out what it is doing:</p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>(gdb) x/4bt 0x100c0
 </span></span><span style="display:flex;"><span>0x100c0 &lt;main+16&gt;:  11101111    00000000    10000000    00001111
 </span></span></code></pre></div><p>Rearranged: <code>00001111 10000000 00000000 11101111</code></p>
@@ -820,7 +859,7 @@ where to return after completing its operations.</p>
 <h2 id="what-is-going-on-with-mv-and-ret">
   What is going on with <code>mv</code> and <code>ret</code>?
   <a class="heading-link" href="#what-is-going-on-with-mv-and-ret">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -849,7 +888,7 @@ ones that you will see often.</p>
 <h2 id="concluding-thoughts">
   Concluding Thoughts
   <a class="heading-link" href="#concluding-thoughts">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
@@ -863,7 +902,7 @@ implemented.</p>
 interested in learning more about RISC-V and low-level software in general. If I
 can do a better job of reaching that goal, or you have any questions or
 comments, please feel free to send me a message
-<a href="https://twitter.com/hasheddan">@hasheddan</a> on Twitter!</p>
+<a href="https://twitter.com/hasheddan"  class="external-link" target="_blank" rel="noopener">@hasheddan</a> on Twitter!</p>
 
       </div>
 
@@ -872,6 +911,10 @@ comments, please feel free to send me a message
         
 
 
+        
+        
+        
+        
         
         
         
@@ -891,7 +934,7 @@ comments, please feel free to send me a message
      Daniel Mangum 
     ·
     
-    Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>
@@ -902,24 +945,34 @@ comments, please feel free to send me a message
 
   
   
-  <script src="https://danielmangum.com/js/coder.min.27afce394fb6284f521b3fbc9f6a8326342333c3092267f3944d770489876fed.js" integrity="sha256-J6/OOU&#43;2KE9SGz&#43;8n2qDJjQjM8MJImfzlE13BImHb&#43;0="></script>
+  <script src="https://danielmangum.com/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
   
 
   
 
   
-<script type="application/javascript">
-var doNotTrack = false;
-if (!doNotTrack) {
-	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-	ga('create', 'UA-116820283-1', 'auto');
-	
-	ga('send', 'pageview');
-}
-</script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 

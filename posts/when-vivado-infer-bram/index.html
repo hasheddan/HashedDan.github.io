@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>
+
+<head>
+  <title>
   When Does Vivado Infer BRAM? · Daniel Mangum
 </title>
-    <meta charset="utf-8">
+  <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 
@@ -12,24 +13,48 @@
 
 
 <meta name="author" content="Daniel Mangum">
-<meta name="description" content="If you are interested in what went into writing this blog post, you can view a replay of the livestream here.
-As I&rsquo;ve been working on the logic design for moss, I have been regularly investigating how Vivado translates the Verilog RTL (Register Transfer Level) source into Basic Elements of Logic (BELs), a process known as synthesis. BELs represent the physical components on an FPGA that can be used to implement a design.">
+<meta name="description" content="
+If you are interested in what went into writing this blog post, you can view a
+replay of the livestream
+here.
+
+
+
+
+
+  
+
+As I&rsquo;ve been working on the logic design for
+moss, I have been regularly investigating
+how Vivado
+translates the Verilog RTL (Register Transfer Level) source into Basic
+Elements of Logic (BELs), a process known as synthesis. BELs represent the
+physical components on an FPGA that can be used to implement a design. One of
+the larger elements that you will find on most FPGAs is some type of Block RAM
+(BRAM). BRAM can be useful when there is a large memory with attributes that
+match the physical component, as well as instances where other resources are
+being used for implementation of the rest of the design.">
 <meta name="keywords" content="blog,developer,personal">
 
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png"/>
 
-<meta name="twitter:title" content="When Does Vivado Infer BRAM?"/>
-<meta name="twitter:description" content="If you are interested in what went into writing this blog post, you can view a replay of the livestream here.
-As I&rsquo;ve been working on the logic design for moss, I have been regularly investigating how Vivado translates the Verilog RTL (Register Transfer Level) source into Basic Elements of Logic (BELs), a process known as synthesis. BELs represent the physical components on an FPGA that can be used to implement a design."/>
 
-<meta property="og:title" content="When Does Vivado Infer BRAM?" />
-<meta property="og:description" content="If you are interested in what went into writing this blog post, you can view a replay of the livestream here.
-As I&rsquo;ve been working on the logic design for moss, I have been regularly investigating how Vivado translates the Verilog RTL (Register Transfer Level) source into Basic Elements of Logic (BELs), a process known as synthesis. BELs represent the physical components on an FPGA that can be used to implement a design." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://danielmangum.com/posts/when-vivado-infer-bram/" /><meta property="og:image" content="https://danielmangum.com/images/twitter-card.png"/><meta property="article:section" content="posts" />
-<meta property="article:published_time" content="2023-10-01T00:10:34-06:00" />
-<meta property="article:modified_time" content="2023-10-01T00:10:34-06:00" />
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://danielmangum.com/images/twitter-card.png">
+	<meta name="twitter:title" content="When Does Vivado Infer BRAM?">
+	<meta name="twitter:description" content="If you are interested in what went into writing this blog post, you can view a replay of the livestream here.
+As I’ve been working on the logic design for moss, I have been regularly investigating how Vivado translates the Verilog RTL (Register Transfer Level) source into Basic Elements of Logic (BELs), a process known as synthesis. BELs represent the physical components on an FPGA that can be used to implement a design. One of the larger elements that you will find on most FPGAs is some type of Block RAM (BRAM). BRAM can be useful when there is a large memory with attributes that match the physical component, as well as instances where other resources are being used for implementation of the rest of the design.">
+
+<meta property="og:url" content="https://danielmangum.com/posts/when-vivado-infer-bram/">
+	<meta property="og:site_name" content="Daniel Mangum">
+	<meta property="og:title" content="When Does Vivado Infer BRAM?">
+	<meta property="og:description" content="If you are interested in what went into writing this blog post, you can view a replay of the livestream here.
+As I’ve been working on the logic design for moss, I have been regularly investigating how Vivado translates the Verilog RTL (Register Transfer Level) source into Basic Elements of Logic (BELs), a process known as synthesis. BELs represent the physical components on an FPGA that can be used to implement a design. One of the larger elements that you will find on most FPGAs is some type of Block RAM (BRAM). BRAM can be useful when there is a large memory with attributes that match the physical component, as well as instances where other resources are being used for implementation of the rest of the design.">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2023-10-01T00:10:34-06:00">
+		<meta property="article:modified_time" content="2023-10-01T00:10:34-06:00">
+		<meta property="og:image" content="https://danielmangum.com/images/twitter-card.png">
 
 
 
@@ -37,12 +62,14 @@ As I&rsquo;ve been working on the logic design for moss, I have been regularly i
 <link rel="canonical" href="https://danielmangum.com/posts/when-vivado-infer-bram/">
 
 
-<link rel="preload" href="https://danielmangum.com/fonts/forkawesome-webfont.woff2?v=1.2.0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://danielmangum.com/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 
   
   
-  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.36f76aaf39a14ecf5c3a3c6250dcaf06c238b3d8365d17d646f95cb1874e852b.css" integrity="sha256-NvdqrzmhTs9cOjxiUNyvBsI4s9g2XRfWRvlcsYdOhSs=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="https://danielmangum.com/css/coder.min.99567d92fecf5fea9cb7334988cf143f47317b7af46c0b00d9d2f887406436ff.css" integrity="sha256-mVZ9kv7PX&#43;qctzNJiM8UP0cxe3r0bAsA2dL4h0BkNv8=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -52,7 +79,7 @@ As I&rsquo;ve been working on the logic design for moss, I have been regularly i
   
     
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.216e36d3eaf6f4cdfd67dc1200c49a8169e6478102977b3e9ac51a064c57054c.css" integrity="sha256-IW420&#43;r29M39Z9wSAMSagWnmR4ECl3s&#43;msUaBkxXBUw=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/coder-dark.min.18009bfd4d743e18b114540e52f4779776386464bc365c00d3717af96f8936b2.css" integrity="sha256-GACb/U10PhixFFQOUvR3l3Y4ZGS8NlwA03F6&#43;W&#43;JNrI=" crossorigin="anonymous" media="screen" />
   
 
 
@@ -60,13 +87,14 @@ As I&rsquo;ve been working on the logic design for moss, I have been regularly i
  
   
     
-    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.7eb906735c986306997653e3c0f049b4c53e1ab1f240f25728f2c1c67d31cd61.css" integrity="sha256-frkGc1yYYwaZdlPjwPBJtMU&#43;GrHyQPJXKPLBxn0xzWE=" crossorigin="anonymous" media="screen" />
+    <link rel="stylesheet" href="https://danielmangum.com/css/custom.min.0a323dfbe34c80271fad4482c4dfdc3cf4cfba74fb483668b41b610b2319f58a.css" integrity="sha256-CjI9&#43;&#43;NMgCcfrUSCxN/cPPTPunT7SDZotBthCyMZ9Yo=" crossorigin="anonymous" media="screen" />
   
 
 
 
 
 
+<link rel="icon" type="image/svg+xml" href="https://danielmangum.com/images/favicon.svg" sizes="any">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="https://danielmangum.com/images/favicon-16x16.png" sizes="16x16">
 
@@ -79,13 +107,12 @@ As I&rsquo;ve been working on the logic design for moss, I have been regularly i
 
 
 
-<meta name="generator" content="Hugo 0.111.3">
 
 
 
 
 
-  </head>
+</head>
 
 
 
@@ -96,7 +123,7 @@ As I&rsquo;ve been working on the logic design for moss, I have been regularly i
   
 <div class="float-container">
     <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa fa-adjust fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
     </a>
 </div>
 
@@ -104,31 +131,50 @@ As I&rsquo;ve been working on the logic design for moss, I have been regularly i
   <main class="wrapper">
     <nav class="navigation">
   <section class="container">
+    
     <a class="navigation-title" href="https://danielmangum.com/">
       Daniel Mangum
     </a>
     
+    
       <input type="checkbox" id="menu-toggle" />
       <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa fa-bars fa-fw" aria-hidden="true"></i>
+        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
       </label>
       <ul class="navigation-list">
         
+        
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/categories/risc-v-bytes/">[RISC-V Bytes]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/categories/risc-v-bytes/">
+                [RISC-V Bytes]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/risc-v-tips/">[RISC-V Tips]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/risc-v-tips/">
+                [RISC-V Tips]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/posts/">[Blog]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/posts/">
+                [Blog]
+	            </a>
             </li>
           
+            
             <li class="navigation-item">
-              <a class="navigation-link" href="https://danielmangum.com/about/">[About]</a>
+            
+              <a class="navigation-link " href="https://danielmangum.com/about/">
+                [About]
+	            </a>
             </li>
           
         
@@ -154,31 +200,34 @@ As I&rsquo;ve been working on the logic design for moss, I have been regularly i
         <div class="post-meta">
           <div class="date">
             <span class="posted-on">
-              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2023-10-01T00:10:34-06:00">
                 October 1, 2023
               </time>
             </span>
             <span class="reading-time">
-              <i class="fa fa-clock-o" aria-hidden="true"></i>
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
               8-minute read
             </span>
           </div>
           
           <div class="categories">
-  <i class="fa fa-folder" aria-hidden="true"></i>
-    <a href="https://danielmangum.com/categories/moss/">moss</a></div>
+  <i class="fa-solid fa-folder" aria-hidden="true"></i>
+    <a href="https://danielmangum.com/categories/moss/">Moss</a></div>
 
           
         </div>
       </header>
+
+      
+
 
       <div class="post-content">
         
         <blockquote>
 <p>If you are interested in what went into writing this blog post, you can view a
 replay of the livestream
-<a href="https://www.youtube.com/live/yGQahCBRhwk?t=843">here</a>.</p>
+<a href="https://www.youtube.com/live/yGQahCBRhwk?t=843"  class="external-link" target="_blank" rel="noopener">here</a>.</p>
 </blockquote>
 
 
@@ -190,8 +239,8 @@ replay of the livestream
   />
 </div>
 <p>As I&rsquo;ve been working on the logic design for
-<a href="https://github.com/mosscomp/moss"><code>moss</code></a>, I have been regularly investigating
-how <a href="https://www.xilinx.com/products/design-tools/vivado.html">Vivado</a>
+<a href="https://github.com/mosscomp/moss"  class="external-link" target="_blank" rel="noopener"><code>moss</code></a>, I have been regularly investigating
+how <a href="https://www.xilinx.com/products/design-tools/vivado.html"  class="external-link" target="_blank" rel="noopener">Vivado</a>
 translates the Verilog <em>RTL (Register Transfer Level)</em> source into <em>Basic
 Elements of Logic (BELs)</em>, a process known as <em>synthesis</em>. BELs represent the
 physical components on an FPGA that can be used to implement a design. One of
@@ -206,7 +255,7 @@ consists of three modules.</p>
 FPGA and connect them to child modules. Every design has a top module that
 represents its entrypoint.</p>
 <p><code>top.v</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-verilog" data-lang="verilog"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">module</span> top(
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-verilog" data-lang="verilog"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">module</span> top(
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">input</span> clk,
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">input</span> [<span style="color:#ff0;font-weight:bold">1</span>:<span style="color:#ff0;font-weight:bold">0</span>] sw,
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">output</span> [<span style="color:#ff0;font-weight:bold">1</span>:<span style="color:#ff0;font-weight:bold">0</span>] led
@@ -222,15 +271,15 @@ represents its entrypoint.</p>
 </span></span><span style="display:flex;"><span>    maybe_bram maybe_bram(.clk(clk), .i_addr(w_addr), .i_data(w_data), .o_addr(r_addr), .write(sw[<span style="color:#ff0;font-weight:bold">0</span>]), .read(sw[<span style="color:#ff0;font-weight:bold">1</span>]), .o_read(r_data));
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#007f7f">// Do something with the data read from bram so that it does not get
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>    <span style="color:#007f7f">// eliminated in synthesis.
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>    <span style="color:#fff;font-weight:bold">assign</span> led[<span style="color:#ff0;font-weight:bold">0</span>] = r_data &gt; <span style="color:#ff0;font-weight:bold">100</span> ? <span style="color:#ff0;font-weight:bold">1</span> : <span style="color:#ff0;font-weight:bold">0</span>;
+</span></span></span><span style="display:flex;"><span>    <span style="color:#007f7f">// eliminated in synthesis.
+</span></span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">assign</span> led[<span style="color:#ff0;font-weight:bold">0</span>] = r_data &gt; <span style="color:#ff0;font-weight:bold">100</span> ? <span style="color:#ff0;font-weight:bold">1</span> : <span style="color:#ff0;font-weight:bold">0</span>;
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">endmodule</span>
 </span></span></code></pre></div><p>The <code>counter</code> module is only serving to manipulate the values of the signals
 that we will be using in our RAM module. It increments each of the passed
 signals on a positive clock edge (<code>posedge</code>) until they reach <code>255</code>, at which
 point they are reset to <code>0</code>.</p>
 <p><code>counter.v</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-verilog" data-lang="verilog"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">module</span> counter(
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-verilog" data-lang="verilog"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">module</span> counter(
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">input</span> clk,
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">output</span> <span style="color:#fff;font-weight:bold">reg</span> [<span style="color:#ff0;font-weight:bold">7</span>:<span style="color:#ff0;font-weight:bold">0</span>] w_data,
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">output</span> <span style="color:#fff;font-weight:bold">reg</span> [<span style="color:#ff0;font-weight:bold">7</span>:<span style="color:#ff0;font-weight:bold">0</span>] w_addr,
@@ -246,15 +295,15 @@ point they are reset to <code>0</code>.</p>
 </span></span></code></pre></div><blockquote>
 <p>Vivado also specifies attributes that can be placed in RTL to indicate that a
 signal should not be removed during optimization.
-<a href="https://docs.xilinx.com/r/en-US/ug901-vivado-synthesis/DONT_TOUCH"><code>DONT_TOUCH</code></a>,
-<a href="https://docs.xilinx.com/r/en-US/ug901-vivado-synthesis/KEEP"><code>KEEP</code></a>, and
-<a href="https://docs.xilinx.com/r/en-US/ug901-vivado-synthesis/KEEP_HIERARCHY"><code>KEEP_HIERARCHY</code></a>
+<a href="https://docs.xilinx.com/r/en-US/ug901-vivado-synthesis/DONT_TOUCH"  class="external-link" target="_blank" rel="noopener"><code>DONT_TOUCH</code></a>,
+<a href="https://docs.xilinx.com/r/en-US/ug901-vivado-synthesis/KEEP"  class="external-link" target="_blank" rel="noopener"><code>KEEP</code></a>, and
+<a href="https://docs.xilinx.com/r/en-US/ug901-vivado-synthesis/KEEP_HIERARCHY"  class="external-link" target="_blank" rel="noopener"><code>KEEP_HIERARCHY</code></a>
 provide variations of this functionality.</p>
 </blockquote>
 <p>The final module, <code>maybe_bram</code>, consists of a 256-register array with 8-bit
 values and can be read from and written to.</p>
 <p><code>maybe_bram.v</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-verilog" data-lang="verilog"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">module</span> maybe_bram(
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-verilog" data-lang="verilog"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">module</span> maybe_bram(
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">input</span> clk,
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">input</span> [<span style="color:#ff0;font-weight:bold">7</span>:<span style="color:#ff0;font-weight:bold">0</span>] i_addr,
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">input</span> [<span style="color:#ff0;font-weight:bold">7</span>:<span style="color:#ff0;font-weight:bold">0</span>] i_data,
@@ -275,16 +324,16 @@ values and can be read from and written to.</p>
 </span></span><span style="display:flex;"><span>       <span style="color:#fff;font-weight:bold">end</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">end</span>
 </span></span><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">endmodule</span>
-</span></span></code></pre></div><p>After synthesizing for the <a href="https://www.xilinx.com/products/silicon-devices/fpga/artix-7.html">Artix
+</span></span></code></pre></div><p>After synthesizing for the <a href="https://www.xilinx.com/products/silicon-devices/fpga/artix-7.html"  class="external-link" target="_blank" rel="noopener">Artix
 7</a> FPGA on my
-<a href="https://digilent.com/reference/programmable-logic/arty-a7/start">Arty A7 development
+<a href="https://digilent.com/reference/programmable-logic/arty-a7/start"  class="external-link" target="_blank" rel="noopener">Arty A7 development
 board</a>, we can
 see that the <code>maybe_bram</code> module consists of a
-<a href="https://docs.xilinx.com/r/en-US/ug953-vivado-7series-libraries/RAMB18E1"><code>RAMB18E1</code></a>
+<a href="https://docs.xilinx.com/r/en-US/ug953-vivado-7series-libraries/RAMB18E1"  class="external-link" target="_blank" rel="noopener"><code>RAMB18E1</code></a>
 primitive, as well as a
-<a href="https://docs.xilinx.com/r/en-US/ug953-vivado-7series-libraries/LUT6"><code>LUT6</code></a>
+<a href="https://docs.xilinx.com/r/en-US/ug953-vivado-7series-libraries/LUT6"  class="external-link" target="_blank" rel="noopener"><code>LUT6</code></a>
 and a
-<a href="https://docs.xilinx.com/r/en-US/ug953-vivado-7series-libraries/LUT3"><code>LUT3</code></a>.</p>
+<a href="https://docs.xilinx.com/r/en-US/ug953-vivado-7series-libraries/LUT3"  class="external-link" target="_blank" rel="noopener"><code>LUT3</code></a>.</p>
 
 
 
@@ -320,63 +369,63 @@ confirm that from any official sources.</p>
 appear to refer directly to any specific functionality. However, newer
 products seem to have similar primitives with a larger <code>x</code> value in <code>Ex</code>. For
 example, the
-<a href="https://www.xilinx.com/products/silicon-devices/acap/versal.html">Versal</a>
+<a href="https://www.xilinx.com/products/silicon-devices/acap/versal.html"  class="external-link" target="_blank" rel="noopener">Versal</a>
 equivalent to the <code>RAMB18E1</code> is the
-<a href="https://docs.xilinx.com/r/en-US/ug1353-versal-architecture-ai-libraries/RAMB18E5"><code>RAMB18E5</code></a>,
-which is still 18K-bit, but offers a variety of other features, such as <a href="https://docs.xilinx.com/r/en-US/am007-versal-memory/Cascadable-Block-RAM">Block
+<a href="https://docs.xilinx.com/r/en-US/ug1353-versal-architecture-ai-libraries/RAMB18E5"  class="external-link" target="_blank" rel="noopener"><code>RAMB18E5</code></a>,
+which is still 18K-bit, but offers a variety of other features, such as <a href="https://docs.xilinx.com/r/en-US/am007-versal-memory/Cascadable-Block-RAM"  class="external-link" target="_blank" rel="noopener">Block
 RAM
 Cascading</a>.
 If you are aware of a more exact definition of the <code>E</code> suffix feel free to
 reach out!</p>
 </blockquote>
-<p><a href="https://github.com/WillGreen">Will Green</a> has put together a great guide on
-<a href="https://projectf.io/posts/fpga-memory-types/">FPGA memory types</a> over at
-<a href="https://projectf.io/posts/fpga-memory-types/">Project F</a> if you&rsquo;re interested
+<p><a href="https://github.com/WillGreen"  class="external-link" target="_blank" rel="noopener">Will Green</a> has put together a great guide on
+<a href="https://projectf.io/posts/fpga-memory-types/"  class="external-link" target="_blank" rel="noopener">FPGA memory types</a> over at
+<a href="https://projectf.io/posts/fpga-memory-types/"  class="external-link" target="_blank" rel="noopener">Project F</a> if you&rsquo;re interested
 in all the variations that different vendors provide. Typically, BRAM and
 <em>Distributed RAM</em> are compared as options for implementing memories for logic
 designs on an FPGA.</p>
 <p>Distributed RAM makes use of <em>Look-Up Table (LUT)</em> BELs, which are the primary
 primitives used to implement custom logic in an FPGA. LUTs typically consist of
-<a href="https://en.wikipedia.org/wiki/Static_random-access_memory"><em>static random access memory
+<a href="https://en.wikipedia.org/wiki/Static_random-access_memory"  class="external-link" target="_blank" rel="noopener"><em>static random access memory
 (SRAM)</em></a> and
-<a href="https://en.wikipedia.org/wiki/Multiplexer">multiplexers</a>, resulting in an
+<a href="https://en.wikipedia.org/wiki/Multiplexer"  class="external-link" target="_blank" rel="noopener">multiplexers</a>, resulting in an
 element that can be configured as any logic function with the specified number
 of inputs (e.g. 6 inputs on a <code>LUT6</code> BEL). BRAM, on the other hand, only acts as
 a memory on its own, making it less flexible than LUTs. For this reason,
 synthesis tools will frequently opt to use BRAM elements for logic that
 implements a memory in order to preserve LUTs for custom logic when possible.
 However, there are cases in which the latter is more appropriate than the
-former. The Xilinx documentation provides <a href="https://docs.xilinx.com/r/en-US/ug901-vivado-synthesis/Choosing-Between-Distributed-RAM-and-Dedicated-Block-RAM">guidance for when to use BRAM or
+former. The Xilinx documentation provides <a href="https://docs.xilinx.com/r/en-US/ug901-vivado-synthesis/Choosing-Between-Distributed-RAM-and-Dedicated-Block-RAM"  class="external-link" target="_blank" rel="noopener">guidance for when to use BRAM or
 Distributed
 RAM</a>,
 which focuses on read and write behavior.</p>
 <table>
-<thead>
-<tr>
-<th>Action</th>
-<th>Distributed RAM</th>
-<th>Block RAM</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Write</td>
-<td>Synchronous</td>
-<td>Synchronous</td>
-</tr>
-<tr>
-<td>Read</td>
-<td>Asynchronous</td>
-<td>Synchronous</td>
-</tr>
-</tbody>
+	<thead>
+			<tr>
+					<th>Action</th>
+					<th>Distributed RAM</th>
+					<th>Block RAM</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Write</td>
+					<td>Synchronous</td>
+					<td>Synchronous</td>
+			</tr>
+			<tr>
+					<td>Read</td>
+					<td>Asynchronous</td>
+					<td>Synchronous</td>
+			</tr>
+	</tbody>
 </table>
 <p>From this information, we can see that there are a number of attributes of our
 design that would make it a strong candidate to use BRAM.</p>
 <h4 id="reading-and-writing-on-the-maybe_bram-module-are-clocked">
   Reading and writing on the <code>maybe_bram</code> module are clocked.
   <a class="heading-link" href="#reading-and-writing-on-the-maybe_bram-module-are-clocked">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h4>
@@ -386,7 +435,7 @@ reads and writes occur on the positive edge of the clock (<code>clk</code>), mea
 are both synchronous. We can test this by converting the read operations to
 asynchronous and re-running synthesis and implementation.</p>
 <p><code>maybe_bram.v</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-verilog" data-lang="verilog"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">module</span> maybe_bram(
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-verilog" data-lang="verilog"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">module</span> maybe_bram(
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">input</span> clk,
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">input</span> [<span style="color:#ff0;font-weight:bold">7</span>:<span style="color:#ff0;font-weight:bold">0</span>] i_addr,
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">input</span> [<span style="color:#ff0;font-weight:bold">7</span>:<span style="color:#ff0;font-weight:bold">0</span>] i_data,
@@ -399,7 +448,7 @@ asynchronous and re-running synthesis and implementation.</p>
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">reg</span> [<span style="color:#ff0;font-weight:bold">7</span>:<span style="color:#ff0;font-weight:bold">0</span>] ram [<span style="color:#ff0;font-weight:bold">255</span>:<span style="color:#ff0;font-weight:bold">0</span>];
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">assign</span> o_read = ram[o_addr]; <span style="color:#007f7f">// asynchronous
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>    
+</span></span></span><span style="display:flex;"><span>    
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">always</span> @(<span style="color:#fff;font-weight:bold">posedge</span> clk) <span style="color:#fff;font-weight:bold">begin</span>
 </span></span><span style="display:flex;"><span>       <span style="color:#fff;font-weight:bold">if</span> (write == <span style="color:#ff0;font-weight:bold">1</span><span style="color:#ff0;font-weight:bold">&#39;b1</span>) <span style="color:#fff;font-weight:bold">begin</span>
 </span></span><span style="display:flex;"><span>	      ram[i_addr] &lt;= i_data;
@@ -428,10 +477,10 @@ elements, which are actually made up of multiple <code>LUT6</code> BELs.</p>
     alt="moss-bram-3"
   />
 </div>
-<h4 id="our-register-array-is-_relatively_-large">
+<h4 id="our-register-array-is-relatively-large">
   Our register array is <em>relatively</em> large.
-  <a class="heading-link" href="#our-register-array-is-_relatively_-large">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+  <a class="heading-link" href="#our-register-array-is-relatively-large">
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h4>
@@ -443,7 +492,7 @@ array down to a depth of two (i.e. <code>[1:0]</code>), the initial synchronous 
 synchronous write design will infer distributed RAM using <code>RAM32M</code> and
 <code>RAM32X1D</code> elements, which are made up of LUTs.</p>
 <p><code>maybe_bram.v</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-verilog" data-lang="verilog"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">module</span> maybe_bram(
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-verilog" data-lang="verilog"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">module</span> maybe_bram(
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">input</span> clk,
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">input</span> [<span style="color:#ff0;font-weight:bold">7</span>:<span style="color:#ff0;font-weight:bold">0</span>] i_addr,
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">input</span> [<span style="color:#ff0;font-weight:bold">7</span>:<span style="color:#ff0;font-weight:bold">0</span>] i_data,
@@ -454,7 +503,7 @@ synchronous write design will infer distributed RAM using <code>RAM32M</code> an
 </span></span><span style="display:flex;"><span>    );
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">reg</span> [<span style="color:#ff0;font-weight:bold">7</span>:<span style="color:#ff0;font-weight:bold">0</span>] ram [<span style="color:#ff0;font-weight:bold">1</span>:<span style="color:#ff0;font-weight:bold">0</span>]; <span style="color:#007f7f">// depth = 2
-</span></span></span><span style="display:flex;"><span><span style="color:#007f7f"></span>    
+</span></span></span><span style="display:flex;"><span>    
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">always</span> @(<span style="color:#fff;font-weight:bold">posedge</span> clk) <span style="color:#fff;font-weight:bold">begin</span>
 </span></span><span style="display:flex;"><span>       <span style="color:#fff;font-weight:bold">if</span> (write == <span style="color:#ff0;font-weight:bold">1</span><span style="color:#ff0;font-weight:bold">&#39;b1</span>) <span style="color:#fff;font-weight:bold">begin</span>
 </span></span><span style="display:flex;"><span>	      ram[i_addr] &lt;= i_data;
@@ -492,18 +541,18 @@ scenarios.</p>
 <h4 id="we-didnt-explicitly-specify-a-ram-style">
   We didn&rsquo;t explicitly specify a RAM style.
   <a class="heading-link" href="#we-didnt-explicitly-specify-a-ram-style">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h4>
 <p>We briefly mentioned some of the attributes supported by Vivado earlier, but one
 that we didn&rsquo;t touch on is
-<a href="https://docs.xilinx.com/r/en-US/ug901-vivado-synthesis/RAM_STYLE?tocId=nMHnr7ZYLVkW6HERNoA9WA"><code>RAM_STYLE</code></a>.
+<a href="https://docs.xilinx.com/r/en-US/ug901-vivado-synthesis/RAM_STYLE?tocId=nMHnr7ZYLVkW6HERNoA9WA"  class="external-link" target="_blank" rel="noopener"><code>RAM_STYLE</code></a>.
 This allows us to guide synthesis in what type of RAM to infer, and if we apply
 the <code>distributed</code> value to our synchronous read / synchronous write example, it
 will use distributed RAM instead of the BRAM it selected without an attribute.</p>
 <p><code>maybe_bram.v</code></p>
-<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-verilog" data-lang="verilog"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">module</span> maybe_bram(
+<div class="highlight"><pre tabindex="0" style="color:#e5e5e5;background-color:#000;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-verilog" data-lang="verilog"><span style="display:flex;"><span><span style="color:#fff;font-weight:bold">module</span> maybe_bram(
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">input</span> clk,
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">input</span> [<span style="color:#ff0;font-weight:bold">7</span>:<span style="color:#ff0;font-weight:bold">0</span>] i_addr,
 </span></span><span style="display:flex;"><span>    <span style="color:#fff;font-weight:bold">input</span> [<span style="color:#ff0;font-weight:bold">7</span>:<span style="color:#ff0;font-weight:bold">0</span>] i_data,
@@ -548,21 +597,21 @@ synchronous write example.</p>
 <h2 id="closing-thoughts">
   Closing Thoughts
   <a class="heading-link" href="#closing-thoughts">
-    <i class="fa fa-link" aria-hidden="true" title="Link to heading"></i>
+    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h2>
 <p>One of the things I consistently hear from folks working on chip design or FPGAs
 is to study how the HDL you write is being translated into actual circuits.
-While I am still in the earlier stages of <a href="https://danielmangum.com/posts/a-three-year-bet-on-chip-design/">my journey to develop expertise in
+While I am still in the earlier stages of <a href="https://danielmangum.com/posts/a-three-year-bet-on-chip-design/"  class="external-link" target="_blank" rel="noopener">my journey to develop expertise in
 chip design</a>, I
 want to make sure that my learnings (and mistakes) in this area are being
 captured for others who come after me. If you&rsquo;re interested in keeping up with
-this content, subscribe to the <a href="https://danielmangum.com/index.xml">RSS feed</a>
+this content, subscribe to the <a href="https://danielmangum.com/index.xml"  class="external-link" target="_blank" rel="noopener">RSS feed</a>
 for this blog, and tune in for my ~weekly
-<a href="https://www.youtube.com/@hasheddan/streams">livestreams</a>.</p>
+<a href="https://www.youtube.com/@hasheddan/streams"  class="external-link" target="_blank" rel="noopener">livestreams</a>.</p>
 <p>As always, if you have feedback, questions, or just want to chat, feel free to
-reach out to <code>@hasheddan</code> on any of the platforms listed on the <a href="https://danielmangum.com/">home
+reach out to <code>@hasheddan</code> on any of the platforms listed on the <a href="https://danielmangum.com/"  class="external-link" target="_blank" rel="noopener">home
 page</a>.</p>
 
       </div>
@@ -572,6 +621,10 @@ page</a>.</p>
         
 
 
+        
+        
+        
+        
         
         
         
@@ -591,7 +644,7 @@ page</a>.</p>
      Daniel Mangum 
     ·
     
-    Powered by <a href="https://gohugo.io/">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/">Coder</a>.
+    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>
@@ -602,24 +655,34 @@ page</a>.</p>
 
   
   
-  <script src="https://danielmangum.com/js/coder.min.27afce394fb6284f521b3fbc9f6a8326342333c3092267f3944d770489876fed.js" integrity="sha256-J6/OOU&#43;2KE9SGz&#43;8n2qDJjQjM8MJImfzlE13BImHb&#43;0="></script>
+  <script src="https://danielmangum.com/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
   
 
   
 
   
-<script type="application/javascript">
-var doNotTrack = false;
-if (!doNotTrack) {
-	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-	ga('create', 'UA-116820283-1', 'auto');
-	
-	ga('send', 'pageview');
-}
-</script>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
 
   
 

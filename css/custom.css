@@ -1,3 +1,14 @@
 .center-img {
   text-align: center;
 }
+
+.center-table {
+  margin: 0 auto;
+  border: solid;
+  width: 100%;
+}
+
+.external-link::after {
+  content: none !important;
+  display: none !important;
+}
